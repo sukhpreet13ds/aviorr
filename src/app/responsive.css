@@ -42,6 +42,9 @@
   .hero-product-img {
     max-height: 54vh;
   }
+      .header-logo-img{
+        height: 70px;
+      }
 }
 
 /* 3. PORTRAIT TABLETS (Separate) */
@@ -76,6 +79,9 @@
   .hero-product-img {
     max-height: 44vh;
   }
+      .header-logo-img{
+        height:60px ;
+      }
 }
 
 /*  4. MOBILE (Separate) */
@@ -105,7 +111,7 @@
   }
 
   .header-logo-img {
-    height: 27px;
+    height: 60px;
   }
 
   .header-nav {
