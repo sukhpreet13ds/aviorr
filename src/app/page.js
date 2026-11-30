@@ -638,8 +638,8 @@ export default function Home() {
         <section className="light-section">
           <div className="section-inner">
             <h2 className="section-heading centered-heading">OUR COLLECTION</h2>
-            <div className="ap-grid-4">
-              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG.slice(0, 3)].map((item, idx) => (
+            <div className="ap-grid-4 our-collection-grid-5">
+              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG].map((item, idx) => (
                 <div key={`grid8-${item.id}-${idx}`} className="best-seller-card">
                   <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                     <img

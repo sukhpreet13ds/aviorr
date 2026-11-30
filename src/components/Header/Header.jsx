@@ -50,17 +50,11 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [langOpen, setLangOpen] = useState(false);
     const [lang, setLang] = useState("EN");
     const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
-
-    useEffect(() => {
-        const onScroll = () => setIsHeaderScrolled(window.scrollY > 20);
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
 
     const filteredProducts = PRODUCTS_CATALOG.filter((item) => {
         const q = searchQuery.trim().toLowerCase();
@@ -73,9 +67,17 @@ export default function Header() {
     });
 
     useEffect(() => {
+        const onScroll = () => setIsHeaderScrolled(window.scrollY > 20);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    useEffect(() => {
         const onKeyDown = (e) => {
             if (e.key === "Escape") {
                 setMenuOpen(false);
+                setLangOpen(false);
                 setSearchOpen(false);
             }
         };
@@ -84,8 +86,7 @@ export default function Header() {
     }, []);
 
     useEffect(() => {
-        const locked = menuOpen || searchOpen;
-        const value = locked ? "hidden" : "";
+        const value = menuOpen || searchOpen ? "hidden" : "";
         document.documentElement.style.overflow = value;
         document.body.style.overflow = value;
         return () => {
@@ -125,17 +126,18 @@ export default function Header() {
                             aria-expanded={menuOpen}
                             onClick={() => setMenuOpen(true)}
                         >
-                            <FiMenu size={20} />
-                            <span className="header-action-text">Menu</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            className="header-action header-search-mobile"
-                            aria-label="Search"
-                            onClick={() => setSearchOpen(true)}
-                        >
-                            <FiSearch size={17} />
+                            <svg
+                                width="26"
+                                height="26"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.9"
+                                strokeLinecap="round"
+                            >
+                                <line x1="3" y1="8" x2="21" y2="8" />
+                                <line x1="3" y1="15" x2="14" y2="15" />
+                            </svg>
                         </button>
 
                         <div className="header-left-links">
@@ -162,31 +164,50 @@ export default function Header() {
                     <nav className="header-nav" aria-label="Header actions">
                         <button
                             type="button"
-                            className="header-action header-search-desktop"
+                            className="header-action"
                             aria-label="Search"
                             onClick={() => setSearchOpen(true)}
                         >
-                            <FiSearch size={20} />
-                            <span className="header-action-text">Search</span>
+                            <FiSearch size={19} />
                         </button>
 
-                        <div className="lang-switcher" role="group" aria-label="Language switcher">
-                            <FiGlobe size={14} className="lang-globe-icon" />
+                        <div className="lang-dropdown-wrap">
                             <button
                                 type="button"
-                                className={`lang-btn ${lang === "EN" ? "is-active" : ""}`}
-                                onClick={() => setLang("EN")}
+                                className="header-action lang-dropdown-trigger"
+                                aria-label="Language switcher"
+                                aria-expanded={langOpen}
+                                onClick={() => setLangOpen((o) => !o)}
                             >
-                                EN
+                                <FiGlobe size={20} />
                             </button>
-                            <span className="lang-divider">/</span>
-                            <button
-                                type="button"
-                                className={`lang-btn ${lang === "AR" ? "is-active" : ""}`}
-                                onClick={() => setLang("AR")}
-                            >
-                                AR
-                            </button>
+
+                            {langOpen && (
+                                <div className="lang-dropdown-menu" role="menu">
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        className={`lang-drop-item ${lang === "EN" ? "is-active" : ""}`}
+                                        onClick={() => {
+                                            setLang("EN");
+                                            setLangOpen(false);
+                                        }}
+                                    >
+                                        English
+                                    </button>
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        className={`lang-drop-item ${lang === "AR" ? "is-active" : ""}`}
+                                        onClick={() => {
+                                            setLang("AR");
+                                            setLangOpen(false);
+                                        }}
+                                    >
+                                        العربية
+                                    </button>
+                                </div>
+                            )}
                         </div>
 
                         <button
@@ -196,7 +217,6 @@ export default function Header() {
                             onClick={() => setCartOpen(true)}
                         >
                             <FiShoppingBag size={20} />
-                            <span className="header-action-text">Cart</span>
                             {totalCount > 0 && <span className="cart-badge-count">{totalCount}</span>}
                         </button>
 
@@ -289,7 +309,7 @@ export default function Header() {
                             </div>
 
                             <div className="mega-menu-lang">
-                                <FiGlobe size={15} />
+                                <FiGlobe size={20} />
                                 <button
                                     type="button"
                                     className={lang === "EN" ? "is-active" : ""}
