@@ -2,6 +2,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "animate.css";
 import "./globals.css";
 import "./responsive.css";
+import "../app/admin/style/admin.css";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/Cart/CartDrawer";
 
