@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiFacebook, FiInstagram, FiYoutube } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -26,6 +27,9 @@ export default function Footer() {
             <a href="#" aria-label="YouTube">
               <FiYoutube size={28} />
             </a>
+            <a href="https://wa.me/97141234567" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <FaWhatsapp size={28} />
+            </a>
           </div>
         </div>
 
@@ -41,8 +45,8 @@ export default function Footer() {
 
           <div className="footer-connect">
             <h4>Let&apos;s Connect</h4>
-            <a href="tel:+917306900600" className="footer-contact-link">
-              +91 730 690 0600
+            <a href="tel:+97141234567" className="footer-contact-link">
+              +971 4 123 4567
             </a>
             <a href="mailto:support@aviorr.com" className="footer-contact-link">
               support@aviorr.com
@@ -63,7 +67,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-newsletter-col">
-          <h3>STAY IN THE LOOP FOR EXCITING OFFERS, COUPONS AND MUCH MORE</h3>
+          <h3>SUBSCRIBE TO OUR NEWSLETTER FOR EXCLUSIVE RELEASES &amp; OFFERS</h3>
           <form
             className="footer-newsletter-form"
             onSubmit={(e) => e.preventDefault()}

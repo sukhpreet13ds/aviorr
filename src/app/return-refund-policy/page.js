@@ -119,7 +119,7 @@ export default function ReturnRefundPolicyPage() {
         <br />
         Email: support@aviorr.com
         <br />
-        Phone: +91 730 690 0600
+        Phone: +971 4 123 4567
       </p>
       <p>
         Please include your order number in all return and refund inquiries so

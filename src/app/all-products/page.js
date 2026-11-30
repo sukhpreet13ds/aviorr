@@ -167,7 +167,7 @@ export default function AllProductsPage() {
       <div className="ap-filter-group">
         <div className="ap-price-head">
           <h4>Price Range</h4>
-          <span>Up to ₹{maxPrice.toLocaleString("en-IN")}</span>
+          <span>Up to AED {maxPrice.toLocaleString("en-AE")}</span>
         </div>
         <input
           type="range"
@@ -180,8 +180,8 @@ export default function AllProductsPage() {
           aria-label="Maximum price"
         />
         <div className="ap-price-bounds">
-          <span>₹1,500</span>
-          <span>₹3,000</span>
+          <span>AED 1,500</span>
+          <span>AED 3,000</span>
         </div>
       </div>
 

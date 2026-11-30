@@ -42,7 +42,7 @@ export default function TermsConditionsPage() {
 
       <h2>3. Pricing and Payments</h2>
       <p>
-        All product prices are displayed in Indian Rupees (INR), unless otherwise
+        All product prices are displayed in UAE Dirhams (AED), unless otherwise
         specified. Applicable taxes, shipping charges, and other fees will be
         displayed during checkout wherever applicable.
       </p>
@@ -139,7 +139,7 @@ export default function TermsConditionsPage() {
 
       <h2>12. Governing Law and Jurisdiction</h2>
       <p>
-        These Terms &amp; Conditions shall be governed by the laws of India. Any
+        These Terms &amp; Conditions shall be governed by the laws of the United Arab Emirates. Any
         disputes shall be subject to the jurisdiction of the competent courts in
         the applicable jurisdiction, subject to applicable law.
       </p>
@@ -150,7 +150,7 @@ export default function TermsConditionsPage() {
         <br />
         Email: support@aviorr.com
         <br />
-        Phone: +91 730 690 0600
+        Phone: +971 4 123 4567
       </p>
     </PolicyPageLayout>
   );

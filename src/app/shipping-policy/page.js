@@ -22,7 +22,7 @@ export default function ShippingPolicyPage() {
       <h2>2. Shipping and Delivery Time</h2>
       <p>Our estimated delivery timelines are:</p>
       <ul>
-        <li>Standard Delivery: 3–7 business days.</li>
+        <li>Standard Delivery: 24 hour UAE delivery.</li>
         <li>
           Remote Locations: Delivery may take additional time depending on the
           serviceability of the location.
@@ -97,7 +97,7 @@ export default function ShippingPolicyPage() {
         <br />
         Email: support@aviorr.com
         <br />
-        Phone: +91 730 690 0600
+        Phone: +971 4 123 4567
       </p>
     </PolicyPageLayout>
   );

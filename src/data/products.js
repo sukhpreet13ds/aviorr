@@ -227,5 +227,5 @@ export const PRODUCTS_CATALOG = [
 ];
 
 export function formatINR(amount) {
-  return `₹${amount.toLocaleString("en-IN")}.00`;
+  return `AED ${amount.toLocaleString("en-AE")}.00`;
 }

@@ -11,9 +11,9 @@ export default function AboutUsPage() {
         <div className="about-container">
           <section className="about-hero">
             <p className="auth-eyebrow">THE AVIORR STORY</p>
-            <h1>Crafted for the Road. Engineered to Last.</h1>
+            <h1>Crafted for Distinction. Engineered to Last.</h1>
             <p className="about-lead">
-              Aviorr is India&apos;s pioneering luxury automotive and personal
+              Aviorr is UAE&apos;s pioneering luxury automotive and personal
               fragrance house—combining 50% pure perfume oil concentration with
               timeless olfactory artistry.
             </p>

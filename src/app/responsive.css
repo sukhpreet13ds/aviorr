@@ -81,7 +81,7 @@
 /*  4. MOBILE (Separate) */
 @media (max-width: 576px) {
   .site-header {
-    height: 60px;
+    height: 66px;
   }
 
   .header-inner {
@@ -94,6 +94,14 @@
 
   .header-action.header-search-mobile {
     display: inline-flex;
+  }
+
+  .header-left-links {
+    display: none;
+  }
+
+  .mega-menu-mobile-only {
+    display: list-item;
   }
 
   .header-logo-img {
@@ -237,7 +245,7 @@
   }
 
   .light-section {
-    padding: 36px 16px;
+    padding: 36px 9px;
   }
 
   .scents-grid {
@@ -290,7 +298,7 @@
   .best-sellers-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 6px;
     overflow: visible;
   }
 
@@ -464,6 +472,27 @@
     padding: 22px 16px;
   }
 
+  .how-works-grid,
+  .craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eight-fragrances-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .quiet-frag-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 12px;
+  }
+
+  .quiet-frag-img {
+    width: 100%;
+    height: 120px;
+  }
+
   .ap-categories-row {
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -485,7 +514,7 @@
   }
 
   .best-sellers-section {
-    width: calc(100% - 24px);
+    width: calc(100% - 9px);
     border-radius: 20px;
   }
 
@@ -634,5 +663,28 @@
   .footer-bottom {
     flex-direction: column;
     gap: 10px;
+  }
+
+  .hero-overlay-content {
+    padding: 0 4px;
+  }
+
+  .white-slider-bar {
+    height: 2px;
+  }
+
+  .how-works-card h3 {
+    font-size: 28px;
+  }
+
+  .how-works-card p {
+    font-size: 14px;
+  }
+
+  .how-works-step-bg {
+    font-size: 113px;
+  }
+  .footer-logo {
+height: 110px;
   }
 }

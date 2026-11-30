@@ -20,11 +20,11 @@ const DEFAULT_USER = {
   firstName: "Aviorr",
   lastName: "Member",
   email: "member@aviorr.com",
-  phone: "+91 98765 43210",
-  country: "India",
-  city: "Mumbai",
-  zipCode: "400001",
-  fullAddress: "12 Marine Drive, Nariman Point",
+  phone: "+971 50 123 4567",
+  country: "United Arab Emirates",
+  city: "Dubai",
+  zipCode: "00000",
+  fullAddress: "Downtown Dubai, Sheikh Mohammed bin Rashid Blvd",
 };
 
 export default function AccountPage() {

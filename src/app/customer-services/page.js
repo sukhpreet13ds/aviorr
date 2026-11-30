@@ -77,7 +77,7 @@ export default function CustomerServicesPage() {
                   required
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
+                  placeholder="+971 50 123 4567"
                 />
               </div>
 
@@ -111,7 +111,7 @@ export default function CustomerServicesPage() {
                   <FiPhone className="cs-info-icon" />
                   <div>
                     <strong>Phone</strong>
-                    <a href="tel:+917306900600">+91 730 690 0600</a>
+                    <a href="tel:+97141234567">+971 4 123 4567</a>
                   </div>
                 </div>
 
@@ -127,7 +127,7 @@ export default function CustomerServicesPage() {
                   <FiClock className="cs-info-icon" />
                   <div>
                     <strong>Support Hours</strong>
-                    <span>Monday – Saturday, 10:00 AM – 7:00 PM IST</span>
+                    <span>Monday – Saturday, 10:00 AM – 7:00 PM GST</span>
                   </div>
                 </div>
 
@@ -135,7 +135,7 @@ export default function CustomerServicesPage() {
                   <FiMapPin className="cs-info-icon" />
                   <div>
                     <strong>Headquarters</strong>
-                    <span>Aviorr Fragrance House, Mumbai, Maharashtra, India</span>
+                    <span>Aviorr Fragrance House, Dubai, United Arab Emirates</span>
                   </div>
                 </div>
               </div>

@@ -5,10 +5,13 @@ import Link from "next/link";
 import {
   FiArrowRight,
   FiArrowUpRight,
+  FiAward,
   FiChevronLeft,
   FiChevronRight,
   FiRefreshCw,
   FiShield,
+  FiSliders,
+  FiMapPin,
   FiStar,
   FiTruck,
 } from "react-icons/fi";
@@ -20,7 +23,11 @@ import { useCart } from "@/context/CartContext";
 const PRODUCTS = [
   {
     images: ["/assets/product1.png"],
-    alt: "Aviorr Signature Product 1",
+    alt: "Aviorr Nexo",
+    name: "Aviorr Nexo",
+    finish: "Matte Titanium",
+    price: "AED 499.00",
+    slug: "apex-prime-av101",
     delay: "0.05s",
   },
   {
@@ -29,12 +36,29 @@ const PRODUCTS = [
       "/assets/product2-1.png",
       "/assets/product2-2.png",
     ],
-    alt: "Aviorr Signature Product 2",
-    delay: "0.2s",
+    alt: "Aviorr Onyx",
+    name: "Aviorr Onyx",
+    finish: "Obsidian Black",
+    price: "AED 549.00",
+    slug: "midnight-ember-av102",
+    delay: "0.15s",
   },
   {
     images: ["/assets/product3.png"],
-    alt: "Aviorr Signature Product 3",
+    alt: "Aviorr Nexo Pro",
+    name: "Aviorr Nexo Pro",
+    finish: "Brushed Rose Gold",
+    price: "AED 649.00",
+    slug: "white-haven-av103",
+    delay: "0.25s",
+  },
+  {
+    images: ["/assets/productnew.jpg"],
+    alt: "Aviorr Onyx Carbon",
+    name: "Aviorr Onyx Carbon",
+    finish: "Forged Carbon",
+    price: "AED 699.00",
+    slug: "golden-noir-av104",
     delay: "0.35s",
   },
 ];
@@ -73,6 +97,38 @@ const SCENTS = [
     title: "WOODY",
     subtitle: "Exotic. Sensual. Subtle.",
     image: "/assets/product3.png",
+  },
+];
+
+const EIGHT_FRAGRANCES = [
+  { name: "Apex Prime", family: "ORIENTAL", notes: ["Bergamot", "Saffron", "Oud"], image: "/assets/productnew.jpg" },
+  { name: "Midnight Ember", family: "WOODY", notes: ["Black Pepper", "Cedarwood", "Tonka"], image: "/assets/product2.png" },
+  { name: "White Haven", family: "FLORAL", notes: ["Neroli", "Jasmine", "Cashmere"], image: "/assets/product2-1.png" },
+  { name: "Golden Noir", family: "AMBER", notes: ["Passion Fruit", "Rose", "Amber"], image: "/assets/product3.png" },
+  { name: "Spiced Silk", family: "FRESH", notes: ["Sicilian Lemon", "Mint", "Vetiver"], image: "/assets/product2-2.png" },
+  { name: "Tuscan Smoke", family: "LEATHER", notes: ["Cardamom", "Incense", "Suede"], image: "/assets/product1.png" },
+  { name: "Velvet Dawn", family: "MUSK", notes: ["White Tea", "Peony", "White Musk"], image: "/assets/product2.png" },
+  { name: "Desert Rain", family: "CITRUS", notes: ["Grapefruit", "Sea Salt", "Driftwood"], image: "/assets/product3.png" },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Choose",
+    desc: "Select your precision-finished Nexo or Onyx diffuser and pair it with your signature Dubai-crafted scent.",
+    icon: "choose",
+  },
+  {
+    step: "02",
+    title: "Place",
+    desc: "Mount effortlessly in your vehicle cabin or personal space for whisper-quiet, balanced micro-mist diffusion.",
+    icon: "place",
+  },
+  {
+    step: "03",
+    title: "Refill",
+    desc: "Swap pure 50% oil cartridges in seconds whenever you want a fresh mood—zero mess, zero waste.",
+    icon: "refill",
   },
 ];
 
@@ -283,7 +339,7 @@ export default function Home() {
         <section className="hero-section">
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
             <p className="hero-eyebrow">THE AVIORR COLLECTION</p>
-            <h1 className="hero-title">Crafted for the Road</h1>
+            <h1 className="hero-title">Crafted for Distinction</h1>
             <p className="hero-subtitle">
               Elevated automotive &amp; personal fragrances engineered for unforgettable journeys.
             </p>
@@ -343,8 +399,16 @@ export default function Home() {
                 <div className="product-hover-curtain-top" aria-hidden="true" />
                 <div className="product-hover-curtain-bottom" aria-hidden="true" />
 
+                <div className="hero-product-meta">
+                  <div>
+                    <h3>{product.name}</h3>
+                    <p>{product.finish}</p>
+                  </div>
+                  <span>{product.price}</span>
+                </div>
+
                 <Link
-                  href={`/products/${PRODUCTS_CATALOG[idx]?.slug || ""}`}
+                  href={`/products/${product.slug}`}
                   className="product-shop-btn"
                 >
                   <span>Shop</span>
@@ -415,57 +479,51 @@ export default function Home() {
           </Link>
         </section>
 
-        {/* Explore Scents */}
-        <section className="light-section explore-scents-section">
+        {/* How It Works: Choose - Place - Refill */}
+        <section className="light-section how-works-section">
           <div className="section-inner">
-            <h2 className="section-heading">EXPLORE SCENTS</h2>
-            <div className="scents-slider-wrap">
-              {scentsCanPrev && (
-                <button
-                  type="button"
-                  className="scents-mobile-arrow prev"
-                  aria-label="Previous scent"
-                  onClick={() => scrollScents(-1)}
-                >
-                  <FiChevronLeft size={26} />
-                </button>
-              )}
+            <h2 className="section-heading centered-heading">HOW IT WORKS</h2>
+            <div className="how-works-grid">
+              {HOW_IT_WORKS.map((item) => (
+                <div key={item.step} className="how-works-card">
+                  <span className="how-works-step-bg" aria-hidden="true">{item.step}</span>
+                  <div className="how-works-top">
+                    <span className="how-works-icon">
+                      {item.icon === "choose" && <FiSliders size={20} />}
+                      {item.icon === "place" && <FiMapPin size={20} />}
+                      {item.icon === "refill" && <FiRefreshCw size={20} />}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <div
-                ref={scentsRef}
-                className="scents-grid"
-                onScroll={handleScentsScroll}
-              >
-                {SCENTS.map((scent) => (
-                  <a key={scent.title} href="#products" className="scent-card">
-                    <img
-                      src={scent.image}
-                      alt={scent.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="scent-card-img"
-                    />
-                    <div className="scent-card-overlay">
-                      <div>
-                        <h3 className="scent-card-title">{scent.title}</h3>
-                        <p className="scent-card-sub">{scent.subtitle}</p>
-                      </div>
-                      <FiArrowRight className="scent-card-arrow" />
-                    </div>
-                  </a>
-                ))}
-              </div>
-
-              {scentsCanNext && (
-                <button
-                  type="button"
-                  className="scents-mobile-arrow next"
-                  aria-label="Next scent"
-                  onClick={() => scrollScents(1)}
-                >
-                  <FiChevronRight size={26} />
-                </button>
-              )}
+        {/* Eight Fragrances: Quiet Grid */}
+        <section id="eight-fragrances" className="light-section eight-fragrances-section">
+          <div className="section-inner">
+            <h2 className="section-heading centered-heading">EIGHT FRAGRANCES</h2>
+            <div className="eight-fragrances-grid">
+              {EIGHT_FRAGRANCES.map((frag) => (
+                <Link key={frag.name} href="/all-products" className="quiet-frag-card">
+                  <img
+                    src={frag.image}
+                    alt={frag.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="quiet-frag-img"
+                  />
+                  <div className="quiet-frag-body">
+                    <span className="quiet-frag-family">{frag.family}</span>
+                    <h3 className="quiet-frag-name">{frag.name}</h3>
+                    <p className="best-seller-origin">Made in Dubai Oil</p>
+                    <p className="quiet-frag-notes">{frag.notes.join(" · ")}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -475,7 +533,7 @@ export default function Home() {
           <section className="light-section best-sellers-section">
           <div className="section-inner">
             <div className="best-sellers-header">
-              <h2 className="section-heading">OUR BEST SELLERS</h2>
+              <h2 className="section-heading">FEATURED PRODUCTS</h2>
               <div className="best-sellers-arrows">
                 <button
                   type="button"
@@ -557,7 +615,7 @@ export default function Home() {
             <div className="stores-banner">
               <div className="stores-banner-left">
                 <h3 className="stores-title">
-                  <span>81 STORES</span> ACROSS INDIA
+                  <span>LUXURY BOUTIQUES</span> ACROSS THE UAE
                 </h3>
                 <a href="#products" className="stores-btn">
                   Locate Our Stores <FiArrowRight />
@@ -565,95 +623,69 @@ export default function Home() {
               </div>
               <div className="stores-banner-right">
                 <p className="stores-desc">
-                  Aviorr is India&apos;s pioneering fragrance house offering top-notch,
+                  Aviorr is the UAE&apos;s pioneering fragrance house offering top-notch,
                   value-for-money scents with exceptional expertise in the art &amp;
                   science of perfumery.
                 </p>
-                <p className="stores-tagline">INDIA&apos;S FIRST PERFUME BAR</p>
+                <p className="stores-tagline">UAE&apos;S FIRST PERFUME BAR</p>
               </div>
             </div>
           </div>
         </section>
         </div>
 
-        {/* From The Journal */}
-        <section className="light-section journal-section">
+        {/* 8 Products 4x4 Showcase */}
+        <section className="light-section">
           <div className="section-inner">
-            <h2 className="section-heading">
-              FROM THE <span>JOURNAL</span>
-            </h2>
-
-            <div className="journal-grid">
-              <a href="#products" className="journal-featured">
-                <img
-                  src="/assets/product2-2.png"
-                  alt="Saffron in Perfume"
-                  loading="lazy"
-                  decoding="async"
-                  className="journal-featured-img"
-                />
-                <div className="journal-featured-overlay">
-                  <h3>
-                    Saffron (Kesar) in Perfume: What It Smells Like and Why It Costs So Much
-                  </h3>
-                  <span>Read more</span>
-                </div>
-              </a>
-
-              <div className="journal-side-list">
-                {JOURNAL_SIDE.map((post) => (
-                  <a key={post.title} href="#products" className="journal-side-card">
+            <h2 className="section-heading centered-heading">OUR COLLECTION</h2>
+            <div className="ap-grid-4">
+              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG.slice(0, 3)].map((item, idx) => (
+                <div key={`grid8-${item.id}-${idx}`} className="best-seller-card">
+                  <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                     <img
-                      src={post.image}
-                      alt={post.title}
+                      src={item.image}
+                      alt={item.name}
                       loading="lazy"
                       decoding="async"
-                      className="journal-side-img"
+                      className="best-seller-img"
                     />
-                    <div className="journal-side-content">
-                      <h4>{post.title}</h4>
-                      <span>Read more</span>
+                  </Link>
+                  <div className="best-seller-body">
+                    <div className="best-seller-title-row">
+                      <Link href={`/products/${item.slug}`} className="best-seller-link">
+                        <h3 className="best-seller-name">{item.name}</h3>
+                      </Link>
+                      <span className="best-seller-rating">
+                        <FiStar className="rating-star" /> {item.rating}
+                      </span>
                     </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Happy Customers */}
-        <section className="light-section reviews-section">
-          <div className="section-inner">
-            <h2 className="section-heading centered-heading">HAPPY CUSTOMERS</h2>
-            <p className="reviews-summary">★★★★★ 4.78 ★ (132,553)</p>
-
-            <div className="reviews-marquee">
-              <div className="reviews-marquee-track">
-                {[...REVIEWS, ...REVIEWS].map((rev, idx) => (
-                  <div
-                    key={`${rev.name}-${idx}`}
-                    className={`review-card ${!rev.image ? "is-text-only" : ""}`}
-                  >
-                    {rev.image && (
-                      <div className="review-img-wrap">
-                        <img
-                          src={rev.image}
-                          alt={rev.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="review-img"
-                        />
-                      </div>
-                    )}
-                    <div className="review-body">
-                      <p className="review-quote">{rev.quote}</p>
-                      <div className="review-stars">★★★★★</div>
-                      <p className="review-name">{rev.name}</p>
-                      <p className="review-product">{rev.product}</p>
+                    <p className="best-seller-notes">{item.notes}</p>
+                    <div className="best-seller-price-row">
+                      <span className="best-seller-price">{formatINR(item.price)}</span>
+                      <span className="best-seller-original">
+                        {formatINR(item.originalPrice)}
+                      </span>
+                      <span className="best-seller-discount">{item.discountLabel}</span>
                     </div>
+                    <button
+                      type="button"
+                      className="quick-add-btn"
+                      onClick={() => {
+                        addToCart(item, "100ml", 1);
+                        setCartOpen(true);
+                      }}
+                    >
+                      Quick Add
+                    </button>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="ap-load-more-wrap">
+              <Link href="/all-products" className="ap-load-more-btn pd-card-link-btn">
+                Explore more
+              </Link>
             </div>
           </div>
         </section>
@@ -671,19 +703,19 @@ export default function Home() {
                       <path d="M2 6C35 1.5 85 1.5 118 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </h4>
-                  <p>Free shipping on orders above ₹599 across India</p>
+                  <p>24 hour UAE delivery</p>
                 </div>
               </div>
               <div className="trust-item">
-                <FiRefreshCw className="trust-icon" />
+                <FiAward className="trust-icon" />
                 <div>
                   <h4>
-                    EASY RETURNS
+                    12 MONTH WARRANTY
                     <svg className="trust-underline" viewBox="0 0 120 8" fill="none">
                       <path d="M2 6C35 1.5 85 1.5 118 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </h4>
-                  <p>Simple return process with the perfumes</p>
+                  <p>12 month warranty on all Aviorr products</p>
                 </div>
               </div>
               <div className="trust-item">

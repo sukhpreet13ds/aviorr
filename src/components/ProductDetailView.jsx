@@ -104,7 +104,7 @@ export default function ProductDetailView({ product }) {
                   />
                 )}
                 <span className="pd-img-caption">
-                  50% PERFUME OIL | BUILT FOR INDIAN WEATHER
+                  50% PERFUME OIL | BUILT FOR UAE WEATHER
                 </span>
               </div>
 
@@ -189,10 +189,10 @@ export default function ProductDetailView({ product }) {
                   <p className="pd-pay-label">PAY IN FULL</p>
                   <div className="pd-price-values">
                     <span className="pd-price-current">
-                      ₹{currentPrice.toLocaleString("en-IN")}
+                      AED {currentPrice.toLocaleString("en-AE")}
                     </span>
                     <span className="pd-price-original">
-                      ₹{currentOriginal.toLocaleString("en-IN")}
+                      AED {currentOriginal.toLocaleString("en-AE")}
                     </span>
                     <span className="pd-discount-pill">{product.discountLabel}</span>
                   </div>
@@ -202,7 +202,7 @@ export default function ProductDetailView({ product }) {
                 <div className="pd-emi-box">
                   <p className="pd-pay-label">OR PAY IN 3</p>
                   <p className="pd-emi-price">
-                    ₹{emiAmount.toLocaleString("en-IN")} <span>× 3</span>
+                    AED {emiAmount.toLocaleString("en-AE")} <span>× 3</span>
                   </p>
                   <p className="pd-tax-note">0% interest</p>
                 </div>
@@ -250,7 +250,7 @@ export default function ProductDetailView({ product }) {
               <div className="pd-perks-list">
                 <p>
                   <FiTruck size={15} />
-                  <span>Free Delivery on order above ₹599</span>
+                  <span>24 hour UAE delivery</span>
                 </p>
                 <p>
                   <FiRefreshCw size={15} />
@@ -271,14 +271,14 @@ export default function ProductDetailView({ product }) {
                   <FiMapPin size={18} />
                   <div>
                     <small>Trust Badge</small>
-                    <strong>75+ Stores Across India</strong>
+                    <strong>24 Hour UAE Delivery</strong>
                   </div>
                 </div>
                 <div className="pd-trust-badge">
                   <FiAward size={18} />
                   <div>
                     <small>Trust Badge</small>
-                    <strong>India&apos;s 1st Perfume Bar</strong>
+                    <strong>UAE&apos;s 1st Perfume Bar</strong>
                   </div>
                 </div>
               </div>
@@ -316,115 +316,6 @@ export default function ProductDetailView({ product }) {
                 </tbody>
               </table>
             </div>
-          </section>
-
-          {/* Clicked Product Reviews */}
-          <section className="pd-reviews-section">
-            <div className="pd-reviews-header">
-              <div>
-                <h2 className="pd-section-heading">CUSTOMER REVIEWS</h2>
-                <p className="pd-reviews-sub">
-                  ★ {product.rating} out of 5 ({product.reviewCount} verified reviews for{" "}
-                  {product.name})
-                </p>
-              </div>
-            </div>
-
-            <div className="pd-reviews-grid">
-              {product.reviews.map((rev) => (
-                <div key={rev.name} className="pd-review-card">
-                  <div className="pd-review-top">
-                    <span className="pd-review-stars">
-                      {"★".repeat(rev.rating)}
-                      {"☆".repeat(5 - rev.rating)}
-                    </span>
-                    <span className="pd-review-date">{rev.date}</span>
-                  </div>
-                  <p className="pd-review-comment">&ldquo;{rev.comment}&rdquo;</p>
-                  <p className="pd-review-author">{rev.name}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Write a Review Form (Frontend Preview) */}
-            <form
-              className="pd-write-review-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setReviewSubmitted(true);
-                setReviewName("");
-                setReviewComment("");
-                setReviewImagePreview("");
-                setReviewRating(5);
-              }}
-            >
-              <h3>Write a Review</h3>
-              {reviewSubmitted && (
-                <p className="pd-review-success">
-                  Thank you! Your review has been submitted (frontend preview).
-                </p>
-              )}
-
-              <div className="pd-review-form-stars" role="group" aria-label="Select rating">
-                <span>Your Rating:</span>
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    className={`pd-star-pick ${star <= reviewRating ? "is-filled" : ""}`}
-                    onClick={() => setReviewRating(star)}
-                    aria-label={`${star} stars`}
-                  >
-                    ★
-                  </button>
-                ))}
-              </div>
-
-              <div className="pd-review-form-row">
-                <input
-                  type="text"
-                  required
-                  value={reviewName}
-                  onChange={(e) => setReviewName(e.target.value)}
-                  placeholder="Your Name"
-                />
-                <label className="pd-review-upload-label">
-                  <span>Upload Image</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        setReviewImagePreview(URL.createObjectURL(file));
-                      }
-                    }}
-                  />
-                </label>
-              </div>
-
-              {reviewImagePreview && (
-                <div className="pd-review-preview-wrap">
-                  <img
-                    src={reviewImagePreview}
-                    alt="Review upload preview"
-                    className="pd-review-preview-img"
-                  />
-                </div>
-              )}
-
-              <textarea
-                rows={3}
-                required
-                value={reviewComment}
-                onChange={(e) => setReviewComment(e.target.value)}
-                placeholder="Share your experience with this fragrance..."
-              />
-
-              <button type="submit" className="pd-review-submit-btn">
-                Submit Review
-              </button>
-            </form>
           </section>
 
           {/* Divided Related Products Section */}

@@ -14,7 +14,7 @@ export default function RegisterPage() {
     firstName: "",
     lastName: "",
     email: "",
-    countryCode: "+91",
+    countryCode: "+971",
     phone: "",
     country: "",
     city: "",

@@ -51,8 +51,16 @@ export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [lang, setLang] = useState("EN");
+    const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
+
+    useEffect(() => {
+        const onScroll = () => setIsHeaderScrolled(window.scrollY > 20);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
     const filteredProducts = PRODUCTS_CATALOG.filter((item) => {
         const q = searchQuery.trim().toLowerCase();
@@ -107,7 +115,7 @@ export default function Header() {
                 </div>
             </Link>
 
-            <header className="site-header">
+            <header className={`site-header ${isHeaderScrolled ? "is-scrolled" : ""}`}>
                 <div className="header-inner">
                     <div className="header-left-group">
                         <button
@@ -117,7 +125,7 @@ export default function Header() {
                             aria-expanded={menuOpen}
                             onClick={() => setMenuOpen(true)}
                         >
-                            <FiMenu size={18} />
+                            <FiMenu size={20} />
                             <span className="header-action-text">Menu</span>
                         </button>
 
@@ -129,6 +137,15 @@ export default function Header() {
                         >
                             <FiSearch size={17} />
                         </button>
+
+                        <div className="header-left-links">
+                            <Link href="/all-products" className="header-action">
+                                Shop
+                            </Link>
+                            <Link href="/#eight-fragrances" className="header-action">
+                                Fragrances
+                            </Link>
+                        </div>
                     </div>
 
                     <a href="/" className="header-logo" aria-label="Aviorr Home">
@@ -149,7 +166,7 @@ export default function Header() {
                             aria-label="Search"
                             onClick={() => setSearchOpen(true)}
                         >
-                            <FiSearch size={17} />
+                            <FiSearch size={20} />
                             <span className="header-action-text">Search</span>
                         </button>
 
@@ -178,7 +195,7 @@ export default function Header() {
                             aria-label="Cart"
                             onClick={() => setCartOpen(true)}
                         >
-                            <FiShoppingBag size={17} />
+                            <FiShoppingBag size={20} />
                             <span className="header-action-text">Cart</span>
                             {totalCount > 0 && <span className="cart-badge-count">{totalCount}</span>}
                         </button>
@@ -188,7 +205,7 @@ export default function Header() {
                             className="header-action header-login-btn"
                             aria-label="Login"
                         >
-                            <FiUser size={16} />
+                            <FiUser size={20} />
                             <span className="header-action-text">Login</span>
                         </Link>
                     </nav>
@@ -213,6 +230,24 @@ export default function Header() {
                         <div className="mega-menu-top">
                             <p className="mega-menu-eyebrow">Featured</p>
                             <ul className="mega-menu-list">
+                                <li className="mega-menu-mobile-only">
+                                    <Link
+                                        href="/all-products"
+                                        className="mega-menu-link"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        Shop
+                                    </Link>
+                                </li>
+                                <li className="mega-menu-mobile-only">
+                                    <Link
+                                        href="/#eight-fragrances"
+                                        className="mega-menu-link"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        Fragrances
+                                    </Link>
+                                </li>
                                 <li>
                                     <Link
                                         href="/offers"
