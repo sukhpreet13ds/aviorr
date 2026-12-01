@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiFacebook, FiInstagram, FiYoutube } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -35,16 +37,15 @@ export default function Footer() {
 
         <div className="footer-links-col">
           <div>
-            <h4>Company Info</h4>
+            <h4>{t.footer.companyInfo}</h4>
             <ul>
-              <li><Link href="/about-us">About Us</Link></li>
-              <li><Link href="/all-products">Products</Link></li>
-              
+              <li><Link href="/about-us">{t.footer.aboutUs}</Link></li>
+              <li><Link href="/all-products">{t.nav.allProducts}</Link></li>
             </ul>
           </div>
 
           <div className="footer-connect">
-            <h4>Let&apos;s Connect</h4>
+            <h4>{t.footer.letsConnect}</h4>
             <a href="tel:+97141234567" className="footer-contact-link">
               +971 4 123 4567
             </a>
@@ -55,27 +56,27 @@ export default function Footer() {
         </div>
 
         <div className="footer-links-col">
-          <h4>Support</h4>
+          <h4>{t.footer.support}</h4>
           <ul>
-            <li><a href="#">FAQs</a></li>
-            <li><Link href="/customer-services">Customer Services</Link></li>
-            <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link href="/terms-conditions">Terms Conditions</Link></li>
-            <li><Link href="/shipping-policy">Shipping Policy</Link></li>
-            <li><Link href="/return-refund-policy">Return and Refund Policy</Link></li>
+            <li><a href="#">{t.footer.faqs}</a></li>
+            <li><Link href="/customer-services">{t.footer.customerServices}</Link></li>
+            <li><Link href="/privacy-policy">{t.footer.privacyPolicy}</Link></li>
+            <li><Link href="/terms-conditions">{t.footer.termsConditions}</Link></li>
+            <li><Link href="/shipping-policy">{t.footer.shippingPolicy}</Link></li>
+            <li><Link href="/return-refund-policy">{t.footer.returnRefund}</Link></li>
           </ul>
         </div>
 
         <div className="footer-newsletter-col">
-          <h3>SUBSCRIBE TO OUR NEWSLETTER FOR EXCLUSIVE RELEASES &amp; OFFERS</h3>
+          <h3>{t.footer.newsletter}</h3>
           <form
             className="footer-newsletter-form"
             onSubmit={(e) => e.preventDefault()}
           >
             <input
               type="email"
-              placeholder="Enter your email"
-              aria-label="Enter your email"
+              placeholder={t.footer.emailPlaceholder}
+              aria-label={t.footer.emailPlaceholder}
             />
             <button type="submit" aria-label="Subscribe">
               <FiArrowRight size={16} />
@@ -85,7 +86,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom" >
-        <p>© 2026 Aviorr. All rights reserved. </p> <p>Designed & Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
+        <p>{t.footer.copyright} </p> <p>Designed &amp; Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
       </div>
     </footer>
   );

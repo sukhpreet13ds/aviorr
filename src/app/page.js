@@ -17,8 +17,9 @@ import {
 } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const PRODUCTS = [
   {
@@ -31,11 +32,7 @@ const PRODUCTS = [
     delay: "0.05s",
   },
   {
-    images: [
-      "/assets/product2.png",
-      "/assets/product2-1.png",
-      "/assets/product2-2.png",
-    ],
+    images: ["/assets/product2.png"],
     alt: "Aviorr Onyx",
     name: "Aviorr Onyx",
     finish: "Obsidian Black",
@@ -226,6 +223,7 @@ export default function Home() {
   const scentsRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const { addToCart, setCartOpen } = useCart();
+  const { lang, t } = useLanguage();
   const [scentsCanPrev, setScentsCanPrev] = useState(false);
   const [scentsCanNext, setScentsCanNext] = useState(true);
 
@@ -255,7 +253,6 @@ export default function Home() {
     el.scrollBy({ left: direction * step, behavior: "smooth" });
   };
   const [showProducts, setShowProducts] = useState(false);
-  const [product2Index, setProduct2Index] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
   const lastScrolledRef = useRef(null);
 
@@ -301,14 +298,6 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (!showProducts) return;
-    const interval = setInterval(() => {
-      setProduct2Index((prev) => (prev + 1) % 3);
-    }, 2800);
-    return () => clearInterval(interval);
-  }, [showProducts]);
-
-  useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % SLIDES.length);
     }, 4500);
@@ -338,11 +327,9 @@ export default function Home() {
         {/* First 100vh: Hero Section */}
         <section className="hero-section">
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
-            <p className="hero-eyebrow">THE AVIORR COLLECTION</p>
-            <h1 className="hero-title">Crafted for Distinction</h1>
-            <p className="hero-subtitle">
-              Elevated automotive &amp; personal fragrances engineered for unforgettable journeys.
-            </p>
+            <p className="hero-eyebrow">{t.hero.eyebrow}</p>
+            <h1 className="hero-title">{t.hero.title}</h1>
+            <p className="hero-subtitle">{t.hero.subtitle}</p>
             <a
               href="#products"
               className="hero-cta"
@@ -351,7 +338,7 @@ export default function Home() {
                 document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              Discover more
+              {t.hero.cta}
             </a>
           </div>
         </section>
@@ -376,25 +363,15 @@ export default function Home() {
                 }`}
                 style={{ animationDelay: product.delay }}
               >
-                {product.images.map((imgSrc, imgIdx) => {
-                  const isActive =
-                    product.images.length === 1 || imgIdx === product2Index;
-                  return (
-                    <img
-                      key={imgSrc}
-                      src={imgSrc}
-                      alt={product.alt}
-                      decoding="async"
-                      className={`hero-product-img ${
-                        product.images.length > 1
-                          ? isActive
-                            ? "is-slide-active"
-                            : "is-slide-inactive"
-                          : ""
-                      }`}
-                    />
-                  );
-                })}
+                {product.images.map((imgSrc) => (
+                  <img
+                    key={imgSrc}
+                    src={imgSrc}
+                    alt={product.alt}
+                    decoding="async"
+                    className="hero-product-img"
+                  />
+                ))}
 
                 <div className="product-hover-curtain-top" aria-hidden="true" />
                 <div className="product-hover-curtain-bottom" aria-hidden="true" />
@@ -411,7 +388,7 @@ export default function Home() {
                   href={`/products/${product.slug}`}
                   className="product-shop-btn"
                 >
-                  <span>Shop</span>
+                  <span>{t.sections.shop}</span>
                   <FiArrowUpRight className="product-shop-arrow" />
                 </Link>
               </div>
@@ -482,9 +459,9 @@ export default function Home() {
         {/* How It Works: Choose - Place - Refill */}
         <section className="light-section how-works-section">
           <div className="section-inner">
-            <h2 className="section-heading centered-heading">HOW IT WORKS</h2>
+            <h2 className="section-heading centered-heading">{t.sections.howItWorks}</h2>
             <div className="how-works-grid">
-              {HOW_IT_WORKS.map((item) => (
+              {t.howItWorks.map((item) => (
                 <div key={item.step} className="how-works-card">
                   <span className="how-works-step-bg" aria-hidden="true">{item.step}</span>
                   <div className="how-works-top">
@@ -505,7 +482,7 @@ export default function Home() {
         {/* Eight Fragrances: Quiet Grid */}
         <section id="eight-fragrances" className="light-section eight-fragrances-section">
           <div className="section-inner">
-            <h2 className="section-heading centered-heading">EIGHT FRAGRANCES</h2>
+            <h2 className="section-heading centered-heading">{t.sections.eightFragrances}</h2>
             <div className="eight-fragrances-grid">
               {EIGHT_FRAGRANCES.map((frag) => (
                 <Link key={frag.name} href="/all-products" className="quiet-frag-card">
@@ -519,7 +496,7 @@ export default function Home() {
                   <div className="quiet-frag-body">
                     <span className="quiet-frag-family">{frag.family}</span>
                     <h3 className="quiet-frag-name">{frag.name}</h3>
-                    <p className="best-seller-origin">Made in Dubai Oil</p>
+                    <p className="best-seller-origin">{t.sections.madeInDubai}</p>
                     <p className="quiet-frag-notes">{frag.notes.join(" · ")}</p>
                   </div>
                 </Link>
@@ -529,11 +506,11 @@ export default function Home() {
         </section>
 
         {/* Our Best Sellers */}
-        <div className="best-sellers-wrapper">
+        <div id="featured-products" className="best-sellers-wrapper">
           <section className="light-section best-sellers-section">
           <div className="section-inner">
             <div className="best-sellers-header">
-              <h2 className="section-heading">FEATURED PRODUCTS</h2>
+              <h2 className="section-heading">{t.sections.featuredProducts}</h2>
               <div className="best-sellers-arrows">
                 <button
                   type="button"
@@ -555,7 +532,9 @@ export default function Home() {
             </div>
 
             <div ref={bestSellersRef} className="best-sellers-grid">
-              {PRODUCTS_CATALOG.map((item) => (
+              {PRODUCTS_CATALOG.map((rawItem) => {
+                const item = getLocalizedProduct(rawItem, lang);
+                return (
                 <div key={item.id} className="best-seller-card">
                   <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                     <img
@@ -577,57 +556,54 @@ export default function Home() {
                     </div>
                     <p className="best-seller-notes">{item.notes}</p>
                     <div className="best-seller-price-row">
-                      <span className="best-seller-price">{formatINR(item.price)}</span>
+                      <span className="best-seller-price">{formatINR(item.price, lang)}</span>
                       <span className="best-seller-original">
-                        {formatINR(item.originalPrice)}
+                        {formatINR(item.originalPrice, lang)}
                       </span>
                       <span className="best-seller-discount">{item.discountLabel}</span>
                     </div>
                     <div className="best-seller-sizes">
                       <span className="size-pill">50ml</span>
                       <span className="size-pill is-active">100ml</span>
-                      <span className="size-pill">Personalized</span>
+                      <span className="size-pill">{t.productDetail.personalized}</span>
                     </div>
                     <button
                       type="button"
                       className="quick-add-btn"
                       onClick={() => {
-                        addToCart(item, "100ml", 1);
+                        addToCart(rawItem, "100ml", 1);
                         setCartOpen(true);
                       }}
                     >
-                      Quick Add
+                      {t.sections.quickAdd}
                     </button>
                     <Link href={`/products/${item.slug}`} className="buy-now-btn pd-card-link-btn">
-                      Buy Now
+                      {t.sections.buyNow}
                     </Link>
                   </div>
                 </div>
-              ))}
+                );
+              })}
 
-              <a href="#products" className="best-seller-card explore-all-card">
-                <span>Explore All</span>
+              <Link href="/all-products" className="best-seller-card explore-all-card">
+                <span>{t.sections.exploreAll}</span>
                 <FiArrowRight size={22} />
-              </a>
+              </Link>
             </div>
 
             {/* Stores Banner */}
             <div className="stores-banner">
               <div className="stores-banner-left">
                 <h3 className="stores-title">
-                  <span>LUXURY BOUTIQUES</span> ACROSS THE UAE
+                  <span>{t.sections.storesTitlePrefix}</span> {t.sections.storesTitleSuffix}
                 </h3>
                 <a href="#products" className="stores-btn">
-                  Locate Our Stores <FiArrowRight />
+                  {t.sections.locateStores} <FiArrowRight />
                 </a>
               </div>
               <div className="stores-banner-right">
-                <p className="stores-desc">
-                  Aviorr is the UAE&apos;s pioneering fragrance house offering top-notch,
-                  value-for-money scents with exceptional expertise in the art &amp;
-                  science of perfumery.
-                </p>
-                <p className="stores-tagline">UAE&apos;S FIRST PERFUME BAR</p>
+                <p className="stores-desc">{t.sections.storesDesc}</p>
+                <p className="stores-tagline">{t.sections.storesTagline}</p>
               </div>
             </div>
           </div>
@@ -637,9 +613,11 @@ export default function Home() {
         {/* 8 Products 4x4 Showcase */}
         <section className="light-section">
           <div className="section-inner">
-            <h2 className="section-heading centered-heading">OUR COLLECTION</h2>
+            <h2 className="section-heading centered-heading">{t.sections.ourCollection}</h2>
             <div className="ap-grid-4 our-collection-grid-5">
-              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG].map((item, idx) => (
+              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG].map((rawItem, idx) => {
+                const item = getLocalizedProduct(rawItem, lang);
+                return (
                 <div key={`grid8-${item.id}-${idx}`} className="best-seller-card">
                   <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                     <img
@@ -661,9 +639,9 @@ export default function Home() {
                     </div>
                     <p className="best-seller-notes">{item.notes}</p>
                     <div className="best-seller-price-row">
-                      <span className="best-seller-price">{formatINR(item.price)}</span>
+                      <span className="best-seller-price">{formatINR(item.price, lang)}</span>
                       <span className="best-seller-original">
-                        {formatINR(item.originalPrice)}
+                        {formatINR(item.originalPrice, lang)}
                       </span>
                       <span className="best-seller-discount">{item.discountLabel}</span>
                     </div>
@@ -671,20 +649,21 @@ export default function Home() {
                       type="button"
                       className="quick-add-btn"
                       onClick={() => {
-                        addToCart(item, "100ml", 1);
+                        addToCart(rawItem, "100ml", 1);
                         setCartOpen(true);
                       }}
                     >
-                      Quick Add
+                      {t.sections.quickAdd}
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="ap-load-more-wrap">
               <Link href="/all-products" className="ap-load-more-btn pd-card-link-btn">
-                Explore more
+                {t.sections.exploreMore}
               </Link>
             </div>
           </div>
@@ -698,36 +677,36 @@ export default function Home() {
                 <FiTruck className="trust-icon" />
                 <div>
                   <h4>
-                    FREE SHIPPING
+                    {t.sections.freeShipping}
                     <svg className="trust-underline" viewBox="0 0 120 8" fill="none">
                       <path d="M2 6C35 1.5 85 1.5 118 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </h4>
-                  <p>24 hour UAE delivery</p>
+                  <p>{t.sections.freeShippingDesc}</p>
                 </div>
               </div>
               <div className="trust-item">
                 <FiAward className="trust-icon" />
                 <div>
                   <h4>
-                    12 MONTH WARRANTY
+                    {t.sections.warranty}
                     <svg className="trust-underline" viewBox="0 0 120 8" fill="none">
                       <path d="M2 6C35 1.5 85 1.5 118 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </h4>
-                  <p>12 month warranty on all Aviorr products</p>
+                  <p>{t.sections.warrantyDesc}</p>
                 </div>
               </div>
               <div className="trust-item">
                 <FiShield className="trust-icon" />
                 <div>
                   <h4>
-                    SECURE PAYMENT
+                    {t.sections.securePayment}
                     <svg className="trust-underline" viewBox="0 0 120 8" fill="none">
                       <path d="M2 6C35 1.5 85 1.5 118 5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </h4>
-                  <p>Your payment information is processed through secure payment gateway</p>
+                  <p>{t.sections.securePaymentDesc}</p>
                 </div>
               </div>
             </div>

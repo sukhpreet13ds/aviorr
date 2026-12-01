@@ -4,6 +4,7 @@ import "./globals.css";
 import "./responsive.css";
 import "../app/admin/style/admin.css";
 import { CartProvider } from "@/context/CartContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import CartDrawer from "@/components/Cart/CartDrawer";
 
 const cormorant = Cormorant_Garamond({
@@ -41,10 +42,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <CartProvider>
-          {children}
-          <CartDrawer />
-        </CartProvider>
+        <LanguageProvider>
+          <CartProvider>
+            {children}
+            <CartDrawer />
+          </CartProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -12,7 +12,7 @@ export default function AdminAddProductPage() {
   const [savedMsg, setSavedMsg] = useState("");
 
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Oriental");
+  const [category, setCategory] = useState("Car Diffusers");
   const [status, setStatus] = useState("Active");
   const [offerLine, setOfferLine] = useState("");
   const [price, setPrice] = useState("");
@@ -50,7 +50,7 @@ export default function AdminAddProductPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSavedMsg("Product saved (ready for backend API integration).");
+    setSavedMsg("Product saved with auto-generated Arabic translation (ready for backend).");
     setTimeout(() => setSavedMsg(""), 3000);
   };
 
@@ -115,13 +115,11 @@ export default function AdminAddProductPage() {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             >
-              {["Oriental", "Woody", "Floral", "Fresh", "Amber", "Leather", "Musk", "Citrus"].map(
-                (c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                )
-              )}
+              {["Car Diffusers", "Fragrances"].map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -345,7 +343,9 @@ export default function AdminAddProductPage() {
 
         {/* Paragraph Description */}
         <div className="auth-field">
-          <label htmlFor="ap-desc">Product Paragraph Description</label>
+          <label htmlFor="ap-desc">
+            Product Paragraph Description (Arabic translation auto-generated on save)
+          </label>
           <textarea
             id="ap-desc"
             rows={3}

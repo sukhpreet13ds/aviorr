@@ -10,11 +10,13 @@ import {
   FiX,
 } from "react-icons/fi";
 import { useCart } from "@/context/CartContext";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { useLanguage } from "@/context/LanguageContext";
+import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
 
 export default function CartDrawer() {
   const { cartItems, cartOpen, setCartOpen, addToCart, updateQuantity, totalAmount } =
     useCart();
+  const { lang, t } = useLanguage();
   const moreRef = useRef(null);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export default function CartDrawer() {
         aria-label="Shopping Cart"
       >
         <div className="cart-drawer-header">
-          <h2>YOUR CART ({cartItems.reduce((s, i) => s + i.quantity, 0)})</h2>
+          <h2>{t.cart.yourCart} ({cartItems.reduce((s, i) => s + i.quantity, 0)})</h2>
           <button
             type="button"
             className="cart-close-btn"
@@ -69,7 +71,7 @@ export default function CartDrawer() {
         <div className="cart-drawer-body">
           {/* Saved Cart Products (Vertical, full width) */}
           {cartItems.length === 0 ? (
-            <p className="cart-empty-text">Your cart is currently empty.</p>
+            <p className="cart-empty-text">{t.cart.empty}</p>
           ) : (
             <div className="cart-items-list">
               {cartItems.map((item) => (
@@ -92,7 +94,7 @@ export default function CartDrawer() {
                     </Link>
                     <p className="cart-item-size">{item.size}</p>
                     <p className="cart-item-price">
-                      {formatINR(item.price * item.quantity)}
+                      {formatINR(item.price * item.quantity, lang)}
                     </p>
                   </div>
 
@@ -121,7 +123,7 @@ export default function CartDrawer() {
           {/* More Products Horizontal Carousel */}
           <div className="cart-more-section">
             <div className="cart-more-header">
-              <h3>MORE PRODUCTS</h3>
+              <h3>{t.cart.moreProducts}</h3>
               <div className="cart-more-arrows">
                 <button
                   type="button"
@@ -141,7 +143,9 @@ export default function CartDrawer() {
             </div>
 
             <div ref={moreRef} className="cart-more-track">
-              {PRODUCTS_CATALOG.map((prod) => (
+              {PRODUCTS_CATALOG.map((rawProd) => {
+                const prod = getLocalizedProduct(rawProd, lang);
+                return (
                 <div key={prod.id} className="cart-more-card">
                   <Link
                     href={`/products/${prod.slug}`}
@@ -152,17 +156,18 @@ export default function CartDrawer() {
                   </Link>
                   <div className="cart-more-info">
                     <p className="cart-more-name">{prod.name}</p>
-                    <p className="cart-more-price">{formatINR(prod.price)}</p>
+                    <p className="cart-more-price">{formatINR(prod.price, lang)}</p>
                     <button
                       type="button"
                       className="cart-more-add-btn"
-                      onClick={() => addToCart(prod, "100ml", 1)}
+                      onClick={() => addToCart(rawProd, "100ml", 1)}
                     >
-                      + Add
+                      {t.cart.add}
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -170,11 +175,11 @@ export default function CartDrawer() {
         {/* Bottom Sum Total */}
         <div className="cart-drawer-footer">
           <div className="cart-total-row">
-            <span>Subtotal</span>
-            <strong>{formatINR(totalAmount)}</strong>
+            <span>{t.cart.subtotal}</span>
+            <strong>{formatINR(totalAmount, lang)}</strong>
           </div>
           <button type="button" className="cart-checkout-btn">
-            Proceed to Checkout
+            {t.cart.checkout}
           </button>
         </div>
       </aside>

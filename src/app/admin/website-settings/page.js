@@ -1,13 +1,234 @@
 "use client";
+
+import { useState } from "react";
+import { FiUpload } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
 
 export default function AdminWebsiteSettingsPage() {
+  const [savedMsg, setSavedMsg] = useState("");
+  const [form, setForm] = useState({
+    heroTitle: "Crafted for the Road",
+    heroSubtitle:
+      "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
+    heroVideoName: "/assets/hero-vide.mp4",
+    phone: "+971 4 123 4567",
+    email: "support@aviorr.com",
+    address: "Aviorr Fragrance House, Dubai, United Arab Emirates",
+    facebook: "https://facebook.com/aviorr",
+    instagram: "https://instagram.com/aviorr",
+    youtube: "https://youtube.com/aviorr",
+    whatsapp: "https://wa.me/97141234567",
+  });
+
+  const [machines, setMachines] = useState([
+    { name: "Aviorr Nexo", subName: "Matte Titanium", price: "AED 499.00", productId: "apex-prime-av101", image: "/assets/product1.png" },
+    { name: "Aviorr Onyx", subName: "Obsidian Black", price: "AED 549.00", productId: "midnight-ember-av102", image: "/assets/product2.png" },
+    { name: "Aviorr Nexo Pro", subName: "Brushed Rose Gold", price: "AED 649.00", productId: "white-haven-av103", image: "/assets/product3.png" },
+    { name: "Aviorr Onyx Carbon", subName: "Forged Carbon", price: "AED 699.00", productId: "golden-noir-av104", image: "/assets/productnew.jpg" },
+  ]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSavedMsg("Website settings saved (ready for backend integration).");
+    setTimeout(() => setSavedMsg(""), 3000);
+  };
+
   return (
     <AdminShell title="Website Setting">
-      <div className="admin-placeholder-card">
-        <h2>Website Setting</h2>
-        <p>Storefront settings module will be connected here.</p>
-      </div>
+      {savedMsg && <div className="admin-toast-popup">{savedMsg}</div>}
+
+      <form className="admin-form-card" onSubmit={handleSubmit}>
+        <h2>Hero Section</h2>
+        <div className="admin-form-grid-2">
+          <div className="auth-field">
+            <label htmlFor="ws-title">Hero Title</label>
+            <input
+              id="ws-title"
+              type="text"
+              value={form.heroTitle}
+              onChange={(e) => setForm({ ...form, heroTitle: e.target.value })}
+            />
+          </div>
+          <div className="auth-field">
+            <label>Hero Background Video</label>
+            <label className="admin-file-drop">
+              <FiUpload size={16} />
+              <span>{form.heroVideoName}</span>
+              <input
+                type="file"
+                accept="video/*"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) setForm({ ...form, heroVideoName: f.name });
+                }}
+              />
+            </label>
+          </div>
+        </div>
+        <div className="auth-field">
+          <label htmlFor="ws-sub">Hero Subtitle</label>
+          <input
+            id="ws-sub"
+            type="text"
+            value={form.heroSubtitle}
+            onChange={(e) => setForm({ ...form, heroSubtitle: e.target.value })}
+          />
+        </div>
+
+        <div className="admin-sub-section">
+          <h3>Contact Information</h3>
+          <div className="admin-form-grid-3">
+            <div className="auth-field">
+              <label htmlFor="ws-phone">Phone Number</label>
+              <input
+                id="ws-phone"
+                type="text"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="ws-email">Support Email</label>
+              <input
+                id="ws-email"
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="ws-addr">Address</label>
+              <input
+                id="ws-addr"
+                type="text"
+                value={form.address}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-sub-section">
+          <h3>Social Media Links</h3>
+          <div className="admin-form-grid-2">
+            <div className="auth-field">
+              <label htmlFor="ws-fb">Facebook URL</label>
+              <input
+                id="ws-fb"
+                type="url"
+                value={form.facebook}
+                onChange={(e) => setForm({ ...form, facebook: e.target.value })}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="ws-ig">Instagram URL</label>
+              <input
+                id="ws-ig"
+                type="url"
+                value={form.instagram}
+                onChange={(e) => setForm({ ...form, instagram: e.target.value })}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="ws-yt">YouTube URL</label>
+              <input
+                id="ws-yt"
+                type="url"
+                value={form.youtube}
+                onChange={(e) => setForm({ ...form, youtube: e.target.value })}
+              />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="ws-wa">WhatsApp Link</label>
+              <input
+                id="ws-wa"
+                type="url"
+                value={form.whatsapp}
+                onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-sub-section">
+          <h3>Four Machines (Home Showcase)</h3>
+          <div className="admin-sizes-grid">
+            {machines.map((m, idx) => (
+              <div key={idx} className="admin-size-row">
+                <div className="admin-product-cell">
+                  <img src={m.image} alt={m.name} className="admin-table-thumb" />
+                  <strong>Machine {idx + 1}</strong>
+                </div>
+                <label className="admin-file-drop">
+                  <FiUpload size={14} />
+                  <span>Change Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) {
+                        const url = URL.createObjectURL(f);
+                        setMachines((prev) =>
+                          prev.map((x, i) => (i === idx ? { ...x, image: url } : x))
+                        );
+                      }
+                    }}
+                  />
+                </label>
+                <input
+                  type="text"
+                  placeholder="Name"
+                  value={m.name}
+                  onChange={(e) =>
+                    setMachines((prev) =>
+                      prev.map((x, i) => (i === idx ? { ...x, name: e.target.value } : x))
+                    )
+                  }
+                />
+                <input
+                  type="text"
+                  placeholder="Sub Name / Finish"
+                  value={m.subName}
+                  onChange={(e) =>
+                    setMachines((prev) =>
+                      prev.map((x, i) => (i === idx ? { ...x, subName: e.target.value } : x))
+                    )
+                  }
+                />
+                <div className="admin-custom-size-inputs">
+                  <input
+                    type="text"
+                    placeholder="Price (AED)"
+                    value={m.price}
+                    onChange={(e) =>
+                      setMachines((prev) =>
+                        prev.map((x, i) => (i === idx ? { ...x, price: e.target.value } : x))
+                      )
+                    }
+                  />
+                  <input
+                    type="text"
+                    placeholder="Product ID / Slug"
+                    value={m.productId}
+                    onChange={(e) =>
+                      setMachines((prev) =>
+                        prev.map((x, i) =>
+                          i === idx ? { ...x, productId: e.target.value } : x
+                        )
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button type="submit" className="auth-submit-btn admin-save-product-btn">
+          Save Website Settings
+        </button>
+      </form>
     </AdminShell>
   );
 }

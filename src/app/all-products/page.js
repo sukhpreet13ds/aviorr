@@ -9,10 +9,9 @@ import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 
 const CATEGORIES = [
-  { key: "ALL", label: "All Scents", image: "/assets/productnew.jpg" },
-  { key: "ORIENTAL", label: "Oriental", image: "/assets/product1.png" },
-  { key: "WOODY", label: "Woody", image: "/assets/product2.png" },
-  { key: "FLORAL", label: "Floral", image: "/assets/product3.png" },
+  { key: "ALL", label: "All Products", image: "/assets/productnew.jpg" },
+  { key: "CAR_DIFFUSERS", label: "Car Diffusers", image: "/assets/product1.png" },
+  { key: "FRAGRANCES", label: "Fragrances", image: "/assets/product2.png" },
 ];
 
 const EXTENDED_PRODUCTS = [
@@ -68,7 +67,12 @@ export default function AllProductsPage() {
   const applyFilters = (list) => {
     let res = list.filter((item) => {
       const notes = item.notes.toUpperCase();
-      if (selectedCat !== "ALL" && !notes.includes(selectedCat)) return false;
+      if (selectedCat === "CAR_DIFFUSERS" && !item.name.includes("NEXO") && !item.id.includes("av101") && !item.id.includes("av102")) {
+        return false;
+      }
+      if (selectedCat === "FRAGRANCES" && (item.id.includes("av101") || item.id.includes("av102"))) {
+        return false;
+      }
       if (
         selectedFamilies.length > 0 &&
         !selectedFamilies.some((f) => notes.includes(f))

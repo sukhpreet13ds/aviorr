@@ -3711,7 +3711,7 @@ body {
 .how-works-step-bg {
   position: absolute;
   top: -28px;
-  right: 16px;
+  inset-inline-end: 16px;
   font-family: var(--font-display), Georgia, serif;
   font-size: 125px;
   font-weight: 700;
@@ -3943,4 +3943,42 @@ body {
   background: #111111;
   color: #ffffff;
   font-weight: 600;
+}
+
+/* RTL Mega Menu & Close Button Alignment */
+[dir="rtl"] .mega-menu-panel {
+  transform: translateX(100%);
+}
+
+[dir="rtl"] .mega-menu-panel.is-open {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .mega-menu-left {
+  border-right: none;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[dir="rtl"] .mega-menu-close {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 576px) {
+  .mega-menu-left {
+    padding-top: 64px;
+  }
+
+  [dir="rtl"] .mega-menu-panel {
+    transform: translateY(-100%);
+  }
+
+  [dir="rtl"] .mega-menu-panel.is-open {
+    transform: translateY(0);
+  }
+
+  [dir="rtl"] .mega-menu-close {
+    left: 16px;
+    right: auto;
+  }
 }

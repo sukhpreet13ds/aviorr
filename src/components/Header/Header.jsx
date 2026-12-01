@@ -12,7 +12,8 @@ import {
     FiGlobe,
 } from "react-icons/fi";
 import { useCart } from "@/context/CartContext";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { useLanguage } from "@/context/LanguageContext";
+import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
 
 const FEATURED_ITEMS = [
     {
@@ -38,12 +39,12 @@ const FEATURED_ITEMS = [
 ];
 
 const MENU_LINKS = [
-    { label: "Aviorr Products & Accessories", href: "/all-products" },
-    { label: "Craftsmanship", href: "/about-us" },
-    { label: "The Aviorr Story", href: "/about-us" },
+    { label: "All Products", href: "/all-products" },
+    { label: "Car Diffusers", href: "/car-diffusers" },
+    { label: "Fragrances", href: "/fragrances" },
+    { label: "Featured Products", href: "/#featured-products" },
     { label: "About Aviorr", href: "/about-us" },
-    { label: "Collections", href: "/all-products" },
-    { label: "Buying & Servicing", href: "/customer-services" },
+    { label: "Contact Us", href: "/customer-services" },
 ];
 
 export default function Header() {
@@ -51,10 +52,38 @@ export default function Header() {
     const [searchOpen, setSearchOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [langOpen, setLangOpen] = useState(false);
-    const [lang, setLang] = useState("EN");
+    const { lang, setLang, t } = useLanguage();
     const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
+    const [marqueeConfig, setMarqueeConfig] = useState({
+        enabled: true,
+        text: "",
+    });
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
+
+    useEffect(() => {
+        const loadMarquee = () => {
+            try {
+                const saved = localStorage.getItem("aviorr_marquee_config");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    setMarqueeConfig((prev) => ({
+                        enabled: typeof parsed.enabled === "boolean" ? parsed.enabled : prev.enabled,
+                        text: parsed.text || prev.text,
+                    }));
+                }
+            } catch {
+                // ignore
+            }
+        };
+        loadMarquee();
+        window.addEventListener("aviorr-marquee-update", loadMarquee);
+        window.addEventListener("storage", loadMarquee);
+        return () => {
+            window.removeEventListener("aviorr-marquee-update", loadMarquee);
+            window.removeEventListener("storage", loadMarquee);
+        };
+    }, []);
 
     const filteredProducts = PRODUCTS_CATALOG.filter((item) => {
         const q = searchQuery.trim().toLowerCase();
@@ -103,18 +132,15 @@ export default function Header() {
 
     return (
         <>
-            <Link href="/offers" className="top-marquee-bar" aria-label="Black Friday Sale">
-                <div className="top-marquee-track">
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                    <span>Black Friday Sale is LIVE! Grab the Deals Before 30 Nov</span>
-                </div>
-            </Link>
+            {marqueeConfig.enabled && (
+                <Link href="/offers" className="top-marquee-bar" aria-label="Black Friday Sale">
+                    <div className="top-marquee-track">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                            <span key={i}>{marqueeConfig.text || t.marqueeDefault}</span>
+                        ))}
+                    </div>
+                </Link>
+            )}
 
             <header className={`site-header ${isHeaderScrolled ? "is-scrolled" : ""}`}>
                 <div className="header-inner">
@@ -139,15 +165,6 @@ export default function Header() {
                                 <line x1="3" y1="15" x2="14" y2="15" />
                             </svg>
                         </button>
-
-                        <div className="header-left-links">
-                            <Link href="/all-products" className="header-action">
-                                Shop
-                            </Link>
-                            <Link href="/#eight-fragrances" className="header-action">
-                                Fragrances
-                            </Link>
-                        </div>
                     </div>
 
                     <a href="/" className="header-logo" aria-label="Aviorr Home">
@@ -226,7 +243,7 @@ export default function Header() {
                             aria-label="Login"
                         >
                             <FiUser size={20} />
-                            <span className="header-action-text">Login</span>
+                            <span className="header-action-text">{t.nav.login}</span>
                         </Link>
                     </nav>
                 </div>
@@ -248,65 +265,24 @@ export default function Header() {
                     {/* Left Navigation Column */}
                     <div className="mega-menu-left">
                         <div className="mega-menu-top">
-                            <p className="mega-menu-eyebrow">Featured</p>
+                            <p className="mega-menu-eyebrow">{t.nav.featured}</p>
                             <ul className="mega-menu-list">
-                                <li className="mega-menu-mobile-only">
-                                    <Link
-                                        href="/all-products"
-                                        className="mega-menu-link"
-                                        onClick={() => setMenuOpen(false)}
-                                    >
-                                        Shop
-                                    </Link>
-                                </li>
-                                <li className="mega-menu-mobile-only">
-                                    <Link
-                                        href="/#eight-fragrances"
-                                        className="mega-menu-link"
-                                        onClick={() => setMenuOpen(false)}
-                                    >
-                                        Fragrances
-                                    </Link>
-                                </li>
+                                <li><Link href="/all-products" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.allProducts}</Link></li>
+                                <li><Link href="/car-diffusers" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.carDiffusers}</Link></li>
+                                <li><Link href="/fragrances" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.fragrances}</Link></li>
+                                <li><Link href="/#featured-products" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.featuredProducts}</Link></li>
+                                <li><Link href="/about-us" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.aboutAviorr}</Link></li>
+                                <li><Link href="/customer-services" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.contactUs}</Link></li>
                                 <li>
                                     <Link
                                         href="/offers"
                                         className="mega-menu-link mega-menu-offers-shine"
                                         onClick={() => setMenuOpen(false)}
                                     >
-                                        Offers
+                                        {t.nav.offers}
                                     </Link>
                                 </li>
-                                 <li>
-                                    <Link
-                                        href="/all-products"
-                                        className="mega-menu-link"
-                                        onClick={() => setMenuOpen(false)}
-                                    >
-                                        All Products
-                                    </Link>
-                                </li>
-                                {MENU_LINKS.map((item) => (
-                                    <li key={item.label}>
-                                        <Link
-                                            href={item.href}
-                                            className="mega-menu-link"
-                                            onClick={() => setMenuOpen(false)}
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    </li>
-                                ))}
                             </ul>
-
-                            <div className="mega-menu-secondary">
-                                <a href="#products" onClick={() => setMenuOpen(false)}>
-                                    Configure your Aviorr
-                                </a>
-                                <a href="#products" onClick={() => setMenuOpen(false)}>
-                                    Contact us
-                                </a>
-                            </div>
 
                             <div className="mega-menu-lang">
                                 <FiGlobe size={20} />
@@ -331,7 +307,7 @@ export default function Header() {
 
                     {/* Center Featured Products Grid */}
                     <div className="mega-menu-right">
-                        <p className="mega-menu-grid-title">Featured products</p>
+                        <p className="mega-menu-grid-title">{t.nav.featuredProductsTitle}</p>
                         <div className="mega-menu-grid">
                             {FEATURED_ITEMS.map((item) => (
                                 <a
@@ -383,7 +359,7 @@ export default function Header() {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder="Search perfumes, notes, collections..."
+                            placeholder={t.search.placeholder}
                             aria-label="Search perfumes"
                         />
                         <button
@@ -398,14 +374,16 @@ export default function Header() {
 
                     <div className="search-suggestions">
                         <p className="search-suggestions-label">
-                            {searchQuery.trim() ? "Suggested Products" : "Popular Fragrances"}
+                            {searchQuery.trim() ? t.search.suggested : t.search.popular}
                         </p>
 
                         {filteredProducts.length === 0 ? (
-                            <p className="search-empty">No products found matching &ldquo;{searchQuery}&rdquo;.</p>
+                            <p className="search-empty">{t.search.empty} &ldquo;{searchQuery}&rdquo;.</p>
                         ) : (
                             <div className="search-suggestions-list">
-                                {filteredProducts.map((item) => (
+                                {filteredProducts.map((rawItem) => {
+                                    const item = getLocalizedProduct(rawItem, lang);
+                                    return (
                                     <Link
                                         key={item.id}
                                         href={`/products/${item.slug}`}
@@ -422,11 +400,12 @@ export default function Header() {
                                             <p>{item.notes}</p>
                                         </div>
                                         <div className="search-suggestion-price">
-                                            <span>{formatINR(item.price)}</span>
-                                            <small>{formatINR(item.originalPrice)}</small>
+                                            <span>{formatINR(item.price, lang)}</span>
+                                            <small>{formatINR(item.originalPrice, lang)}</small>
                                         </div>
                                     </Link>
-                                ))}
+                                    );
+                                })}
                             </div>
                         )}
                     </div>

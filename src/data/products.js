@@ -3,12 +3,15 @@ export const PRODUCTS_CATALOG = [
     id: "av101",
     slug: "apex-prime-av101",
     name: "APEX PRIME",
+    nameAr: "أبيكس برايم",
     notes: "ORIENTAL | ALLDAY | UNISEX",
+    notesAr: "شرقي | طوال اليوم | للجنسين",
     rating: "4.8",
     reviewCount: 216,
     price: 2099,
     originalPrice: 2799,
     discountLabel: "25% OFF",
+    discountLabelAr: "خصم 25%",
     image: "/assets/productnew.jpg",
     gallery: [
       "/assets/productnew.jpg",
@@ -17,6 +20,8 @@ export const PRODUCTS_CATALOG = [
     ],
     description:
       "Apex Prime is a bold, long-lasting oriental blend crafted with 50% pure perfume oil concentration. Designed for all-day presence in warm climates, it opens with vibrant citrus spice and settles into a rich amber-woody trail.",
+    descriptionAr:
+      "أبيكس برايم هو مزيج شرقي جريء يدوم طويلاً بتركيز 50% من الزيوت العطرية النقية. مصمم للأجواء الدافئة ليمنحك ثباتاً طوال اليوم بلمسة من العنبر والعود.",
     specs: [
       { label: "Fragrance Family", value: "Oriental & Woody" },
       { label: "Top Notes", value: "Bergamot, Saffron, Pink Pepper" },
@@ -26,6 +31,16 @@ export const PRODUCTS_CATALOG = [
       { label: "Longevity", value: "10–12 Hours" },
       { label: "Ideal For", value: "Unisex / All-Day & Evening" },
       { label: "Net Volume", value: "100 ml / 3.4 fl. oz." },
+    ],
+    specsAr: [
+      { label: "العائلة العطرية", value: "شرقي وخشبي" },
+      { label: "الافتتاحية", value: "برغموت، زعفران، فلفل وردي" },
+      { label: "قلب العطر", value: "عنبر، ورد تركي، هيل" },
+      { label: "القاعدة", value: "عود، خشب الصندل، مسك أبيض" },
+      { label: "التركيز", value: "50% إكستريت دو بارفان" },
+      { label: "الثبات", value: "10–12 ساعة" },
+      { label: "مناسب لـ", value: "للجنسين / طوال اليوم والمساء" },
+      { label: "الحجم الصافي", value: "100 مل" },
     ],
     reviews: [
       {
@@ -55,12 +70,15 @@ export const PRODUCTS_CATALOG = [
     id: "av102",
     slug: "midnight-ember-av102",
     name: "MIDNIGHT EMBER",
+    nameAr: "ميدنايت إمبر",
     notes: "WOODY | ALLDAY | UNISEX",
+    notesAr: "خشبي | طوال اليوم | للجنسين",
     rating: "4.6",
     reviewCount: 184,
     price: 2099,
     originalPrice: 2699,
     discountLabel: "22% OFF",
+    discountLabelAr: "خصم 22%",
     image: "/assets/product2.png",
     gallery: [
       "/assets/product2.png",
@@ -69,6 +87,8 @@ export const PRODUCTS_CATALOG = [
     ],
     description:
       "Midnight Ember captures smoky cedarwood, roasted tonka, and dark vanilla in a high-oil-concentration formula built for evening drives and lasting impressions.",
+    descriptionAr:
+      "يجسد ميدنايت إمبر خشب الأرز المدخن وحبوب التونكا المحمصة والفانيليا الداكنة بتركيز عالٍ يدوم طويلاً.",
     specs: [
       { label: "Fragrance Family", value: "Smoky Woody" },
       { label: "Top Notes", value: "Black Pepper, Smoked Plum" },
@@ -78,6 +98,16 @@ export const PRODUCTS_CATALOG = [
       { label: "Longevity", value: "10–12 Hours" },
       { label: "Ideal For", value: "Unisex / Night & Formal" },
       { label: "Net Volume", value: "100 ml / 3.4 fl. oz." },
+    ],
+    specsAr: [
+      { label: "العائلة العطرية", value: "خشبي مدخن" },
+      { label: "الافتتاحية", value: "فلفل أسود، برقوق مدخن" },
+      { label: "قلب العطر", value: "خشب الأرز، خزامى، بخور" },
+      { label: "القاعدة", value: "تونكا، فانيليا داكنة، نجيل الهند" },
+      { label: "التركيز", value: "50% إكستريت دو بارفان" },
+      { label: "الثبات", value: "10–12 ساعة" },
+      { label: "مناسب لـ", value: "للجنسين / المساء والمناسبات" },
+      { label: "الحجم الصافي", value: "100 مل" },
     ],
     reviews: [
       {
@@ -100,12 +130,15 @@ export const PRODUCTS_CATALOG = [
     id: "av103",
     slug: "white-haven-av103",
     name: "WHITE HAVEN",
+    nameAr: "وايت هافن",
     notes: "FLORAL | ALLDAY | UNISEX",
+    notesAr: "زهري | طوال اليوم | للجنسين",
     rating: "4.7",
     reviewCount: 162,
     price: 2099,
     originalPrice: 2599,
     discountLabel: "19% OFF",
+    discountLabelAr: "خصم 19%",
     image: "/assets/product2-1.png",
     gallery: [
       "/assets/product2-1.png",
@@ -114,6 +147,8 @@ export const PRODUCTS_CATALOG = [
     ],
     description:
       "White Haven balances crisp neroli and white jasmine over a clean cashmere-musk base. Effortlessly refreshing from morning commute to late dinner.",
+    descriptionAr:
+      "يوازن وايت هافن بين النيرولي المنعش والياسمين الأبيض على قاعدة من الكشمير والمسك النقي.",
     specs: [
       { label: "Fragrance Family", value: "Fresh Floral" },
       { label: "Top Notes", value: "Neroli, White Tea, Pear" },
@@ -123,6 +158,16 @@ export const PRODUCTS_CATALOG = [
       { label: "Longevity", value: "8–10 Hours" },
       { label: "Ideal For", value: "Unisex / Daytime & Office" },
       { label: "Net Volume", value: "100 ml / 3.4 fl. oz." },
+    ],
+    specsAr: [
+      { label: "العائلة العطرية", value: "زهري منعش" },
+      { label: "الافتتاحية", value: "نيرولي، شاي أبيض، كمثرى" },
+      { label: "قلب العطر", value: "ياسمين، فاوانيا" },
+      { label: "القاعدة", value: "خشب الكشمير، مسك نقي" },
+      { label: "التركيز", value: "50% إكستريت دو بارفان" },
+      { label: "الثبات", value: "8–10 ساعات" },
+      { label: "مناسب لـ", value: "للجنسين / النهار والعمل" },
+      { label: "الحجم الصافي", value: "100 مل" },
     ],
     reviews: [
       {
@@ -145,12 +190,15 @@ export const PRODUCTS_CATALOG = [
     id: "av104",
     slug: "golden-noir-av104",
     name: "GOLDEN NOIR",
+    nameAr: "جولدن نوار",
     notes: "FLORAL | ALLDAY | WOMEN",
+    notesAr: "زهري | طوال اليوم | للنساء",
     rating: "4.5",
     reviewCount: 149,
     price: 1799,
     originalPrice: 2399,
     discountLabel: "25% OFF",
+    discountLabelAr: "خصم 25%",
     image: "/assets/product3.png",
     gallery: [
       "/assets/product3.png",
@@ -159,6 +207,8 @@ export const PRODUCTS_CATALOG = [
     ],
     description:
       "Golden Noir pairs luscious passion fruit and velvet rose with warm amber and cedar. Crafted for luminous, confident everyday wear.",
+    descriptionAr:
+      "يجمع جولدن نوار بين الباشن فروت والورد المخملي مع العنبر الدافئ وخشب الأرز لإطلالة واثقة.",
     specs: [
       { label: "Fragrance Family", value: "Fruity Floral" },
       { label: "Top Notes", value: "Passion Fruit, Red Berry, Mandarin" },
@@ -168,6 +218,16 @@ export const PRODUCTS_CATALOG = [
       { label: "Longevity", value: "8–10 Hours" },
       { label: "Ideal For", value: "Women / All-Day" },
       { label: "Net Volume", value: "100 ml / 3.4 fl. oz." },
+    ],
+    specsAr: [
+      { label: "العائلة العطرية", value: "زهري فاكهي" },
+      { label: "الافتتاحية", value: "باشن فروت، توت أحمر، يوسفي" },
+      { label: "قلب العطر", value: "فاوانيا، ورد دمشقي، زنبق" },
+      { label: "القاعدة", value: "عنبر ذهبي، أرز، مسك" },
+      { label: "التركيز", value: "50% إكستريت دو بارفان" },
+      { label: "الثبات", value: "8–10 ساعات" },
+      { label: "مناسب لـ", value: "للنساء / طوال اليوم" },
+      { label: "الحجم الصافي", value: "100 مل" },
     ],
     reviews: [
       {
@@ -190,12 +250,15 @@ export const PRODUCTS_CATALOG = [
     id: "av105",
     slug: "spiced-silk-av105",
     name: "SPICED SILK",
+    nameAr: "سبايسد سيلك",
     notes: "FRESH | ALLDAY | MEN",
+    notesAr: "منعش | طوال اليوم | للرجال",
     rating: "4.7",
     reviewCount: 138,
     price: 1899,
     originalPrice: 2499,
     discountLabel: "24% OFF",
+    discountLabelAr: "خصم 24%",
     image: "/assets/product2-2.png",
     gallery: [
       "/assets/product2-2.png",
@@ -204,6 +267,8 @@ export const PRODUCTS_CATALOG = [
     ],
     description:
       "Spiced Silk blends crisp crushed mint and Sicilian lemon with warm nutmeg and vetiver for an energetic, sharp signature.",
+    descriptionAr:
+      "يمزج سبايسد سيلك بين النعناع المنعش والليمون الصقلي مع جوزة الطيب الدافئة ونجيل الهند.",
     specs: [
       { label: "Fragrance Family", value: "Fresh Aromatic" },
       { label: "Top Notes", value: "Sicilian Lemon, Crushed Mint" },
@@ -213,6 +278,16 @@ export const PRODUCTS_CATALOG = [
       { label: "Longevity", value: "9–11 Hours" },
       { label: "Ideal For", value: "Men / All-Day & Travel" },
       { label: "Net Volume", value: "100 ml / 3.4 fl. oz." },
+    ],
+    specsAr: [
+      { label: "العائلة العطرية", value: "منعش عطري" },
+      { label: "الافتتاحية", value: "ليمون صقلي، نعناع طازج" },
+      { label: "قلب العطر", value: "جوزة الطيب، إبرة الراعي، ميرمية" },
+      { label: "القاعدة", value: "نجيل الهند، باتشولي" },
+      { label: "التركيز", value: "50% إكستريت دو بارفان" },
+      { label: "الثبات", value: "9–11 ساعة" },
+      { label: "مناسب لـ", value: "للرجال / طوال اليوم والسفر" },
+      { label: "الحجم الصافي", value: "100 مل" },
     ],
     reviews: [
       {
@@ -226,6 +301,21 @@ export const PRODUCTS_CATALOG = [
   },
 ];
 
-export function formatINR(amount) {
+export function formatINR(amount, lang = "EN") {
+  if (lang === "AR") {
+    return `${amount.toLocaleString("en-AE")}.00 د.إ`;
+  }
   return `AED ${amount.toLocaleString("en-AE")}.00`;
+}
+
+export function getLocalizedProduct(product, lang = "EN") {
+  if (lang !== "AR") return product;
+  return {
+    ...product,
+    name: product.nameAr || product.name,
+    notes: product.notesAr || product.notes,
+    discountLabel: product.discountLabelAr || product.discountLabel,
+    description: product.descriptionAr || product.description,
+    specs: product.specsAr || product.specs,
+  };
 }

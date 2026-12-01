@@ -1,0 +1,292 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { FiSliders, FiStar, FiX } from "react-icons/fi";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { useCart } from "@/context/CartContext";
+
+export default function CategoryProductsView({ title, categoryKey }) {
+  const [selectedFamilies, setSelectedFamilies] = useState([]);
+  const [maxPrice, setMaxPrice] = useState(3000);
+  const [idealFor, setIdealFor] = useState("ALL");
+  const [minRating, setMinRating] = useState(0);
+  const [minDiscount, setMinDiscount] = useState(0);
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [selectedSizes, setSelectedSizes] = useState([]);
+  const [sortBy, setSortBy] = useState("FEATURED");
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  const { addToCart, setCartOpen } = useCart();
+
+  const baseList = PRODUCTS_CATALOG.filter((item) => {
+    if (categoryKey === "CAR_DIFFUSERS") {
+      return item.id === "av101" || item.id === "av102";
+    }
+    return item.id !== "av101" && item.id !== "av102";
+  });
+
+  const toggleFamily = (fam) => {
+    setSelectedFamilies((prev) =>
+      prev.includes(fam) ? prev.filter((f) => f !== fam) : [...prev, fam]
+    );
+  };
+
+  const toggleSize = (sz) => {
+    setSelectedSizes((prev) =>
+      prev.includes(sz) ? prev.filter((s) => s !== sz) : [...prev, sz]
+    );
+  };
+
+  const resetFilters = () => {
+    setSelectedFamilies([]);
+    setMaxPrice(3000);
+    setIdealFor("ALL");
+    setMinRating(0);
+    setMinDiscount(0);
+    setInStockOnly(false);
+    setSelectedSizes([]);
+    setSortBy("FEATURED");
+  };
+
+  let filtered = baseList.filter((item) => {
+    const notes = item.notes.toUpperCase();
+    if (
+      selectedFamilies.length > 0 &&
+      !selectedFamilies.some((f) => notes.includes(f))
+    ) {
+      return false;
+    }
+    if (item.price > maxPrice) return false;
+    if (idealFor !== "ALL" && !notes.includes(idealFor)) return false;
+    if (parseFloat(item.rating) < minRating) return false;
+    const discNum = parseInt(item.discountLabel, 10) || 0;
+    if (discNum < minDiscount) return false;
+    return true;
+  });
+
+  if (sortBy === "PRICE_ASC") filtered = [...filtered].sort((a, b) => a.price - b.price);
+  if (sortBy === "PRICE_DESC") filtered = [...filtered].sort((a, b) => b.price - a.price);
+  if (sortBy === "RATING") {
+    filtered = [...filtered].sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+  }
+
+  const filterPanelContent = (
+    <div className="ap-filter-inner">
+      <div className="ap-filter-top">
+        <h3>FILTERS</h3>
+        <button type="button" className="ap-filter-reset" onClick={resetFilters}>
+          Reset
+        </button>
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>{categoryKey === "CAR_DIFFUSERS" ? "Diffuser Type" : "Scent Family"}</h4>
+        {(categoryKey === "CAR_DIFFUSERS"
+          ? ["ORIENTAL", "WOODY"]
+          : ["FLORAL", "FRESH"]
+        ).map((fam) => (
+          <label key={fam} className="ap-filter-check">
+            <input
+              type="checkbox"
+              checked={selectedFamilies.includes(fam)}
+              onChange={() => toggleFamily(fam)}
+            />
+            <span>{fam.charAt(0) + fam.slice(1).toLowerCase()}</span>
+          </label>
+        ))}
+      </div>
+
+      <div className="ap-filter-group">
+        <div className="ap-price-head">
+          <h4>Price Range</h4>
+          <span>Up to AED {maxPrice.toLocaleString("en-AE")}</span>
+        </div>
+        <input
+          type="range"
+          min={1500}
+          max={3000}
+          step={50}
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(Number(e.target.value))}
+          className="ap-price-slider"
+        />
+        <div className="ap-price-bounds">
+          <span>AED 1,500</span>
+          <span>AED 3,000</span>
+        </div>
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>Discount</h4>
+        {[
+          { val: 0, label: "All Offers" },
+          { val: 20, label: "20% OFF or more" },
+          { val: 24, label: "24% OFF or more" },
+        ].map((d) => (
+          <label key={d.val} className="ap-filter-check">
+            <input
+              type="radio"
+              name="catMinDiscount"
+              checked={minDiscount === d.val}
+              onChange={() => setMinDiscount(d.val)}
+            />
+            <span>{d.label}</span>
+          </label>
+        ))}
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>Pack Size</h4>
+        {["50ml", "100ml", "Personalized"].map((sz) => (
+          <label key={sz} className="ap-filter-check">
+            <input
+              type="checkbox"
+              checked={selectedSizes.includes(sz)}
+              onChange={() => toggleSize(sz)}
+            />
+            <span>{sz}</span>
+          </label>
+        ))}
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>Availability</h4>
+        <label className="ap-filter-check">
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={(e) => setInStockOnly(e.target.checked)}
+          />
+          <span>In Stock Only</span>
+        </label>
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>Ideal For</h4>
+        {["ALL", "UNISEX", "MEN", "WOMEN"].map((g) => (
+          <label key={g} className="ap-filter-check">
+            <input
+              type="radio"
+              name="catIdealFor"
+              checked={idealFor === g}
+              onChange={() => setIdealFor(g)}
+            />
+            <span>{g === "ALL" ? "Everyone" : g.charAt(0) + g.slice(1).toLowerCase()}</span>
+          </label>
+        ))}
+      </div>
+
+      <div className="ap-filter-group">
+        <h4>Sort By</h4>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="ap-filter-select"
+        >
+          <option value="FEATURED">Featured</option>
+          <option value="PRICE_ASC">Price: Low to High</option>
+          <option value="PRICE_DESC">Price: High to Low</option>
+          <option value="RATING">Top Rated</option>
+        </select>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <Header />
+      <main className="all-products-page">
+        <div className="all-products-container">
+          <h1 className="ap-page-title">{title}</h1>
+
+          <div className="ap-mobile-filter-bar">
+            <button
+              type="button"
+              className="ap-mobile-filter-btn"
+              onClick={() => setMobileFilterOpen(true)}
+            >
+              <FiSliders size={16} />
+              <span>Filter &amp; Sort</span>
+            </button>
+          </div>
+
+          <div className="ap-main-layout">
+            <aside className="ap-desktop-sidebar">{filterPanelContent}</aside>
+
+            <div className="ap-right-content">
+              <div className="ap-grid-3">
+                {filtered.map((item) => (
+                  <div key={item.id} className="best-seller-card">
+                    <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="best-seller-img"
+                      />
+                    </Link>
+                    <div className="best-seller-body">
+                      <div className="best-seller-title-row">
+                        <Link href={`/products/${item.slug}`} className="best-seller-link">
+                          <h3 className="best-seller-name">{item.name}</h3>
+                        </Link>
+                        <span className="best-seller-rating">
+                          <FiStar className="rating-star" /> {item.rating}
+                        </span>
+                      </div>
+                      <p className="best-seller-notes">{item.notes}</p>
+                      <div className="best-seller-price-row">
+                        <span className="best-seller-price">{formatINR(item.price)}</span>
+                        <span className="best-seller-original">
+                          {formatINR(item.originalPrice)}
+                        </span>
+                        <span className="best-seller-discount">{item.discountLabel}</span>
+                      </div>
+                      <button
+                        type="button"
+                        className="quick-add-btn"
+                        onClick={() => {
+                          addToCart(item, "100ml", 1);
+                          setCartOpen(true);
+                        }}
+                      >
+                        Quick Add
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {mobileFilterOpen && (
+        <div className="ap-mobile-filter-overlay" role="dialog" aria-modal="true">
+          <div className="ap-mobile-filter-head">
+            <span>FILTER &amp; SORT</span>
+            <button type="button" onClick={() => setMobileFilterOpen(false)}>
+              <FiX size={20} />
+            </button>
+          </div>
+          <div className="ap-mobile-filter-body">{filterPanelContent}</div>
+          <div className="ap-mobile-filter-foot">
+            <button
+              type="button"
+              className="auth-submit-btn"
+              onClick={() => setMobileFilterOpen(false)}
+            >
+              Apply Filters
+            </button>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </>
+  );
+}

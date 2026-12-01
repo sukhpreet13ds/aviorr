@@ -18,8 +18,9 @@ import {
 } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const SIZES = [
   { label: "50ml", multiplier: 0.65 },
@@ -27,8 +28,10 @@ const SIZES = [
   { label: "Personalized", multiplier: 1.15 },
 ];
 
-export default function ProductDetailView({ product }) {
+export default function ProductDetailView({ product: rawProduct }) {
   const { addToCart, setCartOpen } = useCart();
+  const { lang, t } = useLanguage();
+  const product = getLocalizedProduct(rawProduct, lang);
   const [selectedSize, setSelectedSize] = useState("100ml");
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(product.gallery[0]);
@@ -166,7 +169,7 @@ export default function ProductDetailView({ product }) {
               </div>
 
               <div className="pd-size-block">
-                <p className="pd-size-label">Size:</p>
+                <p className="pd-size-label">{t.productDetail.size}</p>
                 <div className="pd-size-options">
                   {SIZES.map((sz) => (
                     <button
@@ -177,8 +180,14 @@ export default function ProductDetailView({ product }) {
                       }`}
                       onClick={() => setSelectedSize(sz.label)}
                     >
-                      {sz.badge && <span className="pd-size-badge">{sz.badge}</span>}
-                      <span>{sz.label}</span>
+                      {sz.badge && (
+                        <span className="pd-size-badge">{t.productDetail.moreValue}</span>
+                      )}
+                      <span>
+                        {sz.label === "Personalized"
+                          ? t.productDetail.personalized
+                          : sz.label}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -186,25 +195,25 @@ export default function ProductDetailView({ product }) {
 
               <div className="pd-price-grid">
                 <div>
-                  <p className="pd-pay-label">PAY IN FULL</p>
+                  <p className="pd-pay-label">{t.productDetail.payInFull}</p>
                   <div className="pd-price-values">
                     <span className="pd-price-current">
-                      AED {currentPrice.toLocaleString("en-AE")}
+                      {formatINR(currentPrice, lang)}
                     </span>
                     <span className="pd-price-original">
-                      AED {currentOriginal.toLocaleString("en-AE")}
+                      {formatINR(currentOriginal, lang)}
                     </span>
                     <span className="pd-discount-pill">{product.discountLabel}</span>
                   </div>
-                  <p className="pd-tax-note">Incl. of all taxes</p>
+                  <p className="pd-tax-note">{t.productDetail.inclTaxes}</p>
                 </div>
 
                 <div className="pd-emi-box">
-                  <p className="pd-pay-label">OR PAY IN 3</p>
+                  <p className="pd-pay-label">{t.productDetail.orPayIn3}</p>
                   <p className="pd-emi-price">
-                    AED {emiAmount.toLocaleString("en-AE")} <span>× 3</span>
+                    {formatINR(emiAmount, lang)} <span>× 3</span>
                   </p>
-                  <p className="pd-tax-note">0% interest</p>
+                  <p className="pd-tax-note">{t.productDetail.zeroInterest}</p>
                 </div>
               </div>
 
@@ -232,29 +241,29 @@ export default function ProductDetailView({ product }) {
                   className="pd-add-cart-btn"
                   onClick={() => {
                     addToCart(
-                      { ...product, price: currentPrice },
+                      { ...rawProduct, price: currentPrice },
                       selectedSize,
                       quantity
                     );
                     setCartOpen(true);
                   }}
                 >
-                  Add to cart
+                  {t.productDetail.addToCart}
                 </button>
               </div>
 
               <button type="button" className="pd-buy-now-btn">
-                Buy it Now
+                {t.productDetail.buyItNow}
               </button>
 
               <div className="pd-perks-list">
                 <p>
                   <FiTruck size={15} />
-                  <span>24 hour UAE delivery</span>
+                  <span>{t.productDetail.deliveryPerk}</span>
                 </p>
                 <p>
                   <FiRefreshCw size={15} />
-                  <span>14 Days Replacement T&amp;C</span>
+                  <span>{t.productDetail.replacementPerk}</span>
                 </p>
               </div>
 
@@ -263,36 +272,36 @@ export default function ProductDetailView({ product }) {
                 <div className="pd-trust-badge">
                   <FiShield size={18} />
                   <div>
-                    <small>Trust Badge</small>
-                    <strong>Secure Payment</strong>
+                    <small>{t.productDetail.trustBadge}</small>
+                    <strong>{t.productDetail.trust1}</strong>
                   </div>
                 </div>
                 <div className="pd-trust-badge">
                   <FiMapPin size={18} />
                   <div>
-                    <small>Trust Badge</small>
-                    <strong>24 Hour UAE Delivery</strong>
+                    <small>{t.productDetail.trustBadge}</small>
+                    <strong>{t.productDetail.trust2}</strong>
                   </div>
                 </div>
                 <div className="pd-trust-badge">
                   <FiAward size={18} />
                   <div>
-                    <small>Trust Badge</small>
-                    <strong>UAE&apos;s 1st Perfume Bar</strong>
+                    <small>{t.productDetail.trustBadge}</small>
+                    <strong>{t.productDetail.trust3}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Super Saver Deal */}
               <div className="pd-saver-wrap">
-                <p className="pd-saver-heading">Super Saver Deal</p>
+                <p className="pd-saver-heading">{t.productDetail.superSaver}</p>
                 <div className="pd-saver-box">
                   <div className="pd-saver-left">
                     <FiTag size={16} />
-                    <span>PACK OF 5 AT 3999</span>
+                    <span>{t.productDetail.packOf5}</span>
                   </div>
                   <button type="button" className="pd-saver-btn">
-                    BUY NOW
+                    {t.sections.buyNow}
                   </button>
                 </div>
               </div>
@@ -301,7 +310,7 @@ export default function ProductDetailView({ product }) {
 
           {/* Product Information: Paragraph + Tabular Form */}
           <section className="pd-details-section">
-            <h2 className="pd-section-heading">PRODUCT INFORMATION</h2>
+            <h2 className="pd-section-heading">{t.productDetail.productInfo}</h2>
             <p className="pd-description">{product.description}</p>
 
             <div className="pd-table-wrap">
