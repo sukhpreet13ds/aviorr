@@ -1,0 +1,41 @@
+[
+  {
+    "id": "av588869",
+    "slug": "apex-prime-av588869",
+    "name": "APEX PRIME",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4.5",
+    "reviewCount": 1,
+    "price": 99,
+    "originalPrice": 199,
+    "discountLabel": "50% OFF",
+    "offerLine": "",
+    "image": "/uploads/prod_1796205485889_nuont.jpeg",
+    "gallery": [
+      "/uploads/prod_1796205485889_nuont.jpeg",
+      "/uploads/prod_1796208204199_br5gy.webp",
+      "/uploads/prod_1796208204201_r5mk4.webp"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "Bergamot, Black Currant, Apple,  Lemon, Pink Pepper",
+    "bullets": [
+      "Pineapple",
+      "Patchouli",
+      "Moroccan Jasmine"
+    ],
+    "specs": [],
+    "stock": 48,
+    "soldQty": 2,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  }
+]

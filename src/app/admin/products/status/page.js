@@ -1,29 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminShell from "@/components/Admin/AdminShell";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
-
-const INITIAL = PRODUCTS_CATALOG.map((p, idx) => ({
-  ...p,
-  status: idx === 4 ? "Draft" : "Active",
-}));
+import { formatINR } from "@/data/products";
+import { fetchProducts, updateProduct } from "@/lib/api";
 
 export default function AdminProductStatusPage() {
-  const [items, setItems] = useState(INITIAL);
+  const [items, setItems] = useState([]);
   const [tab, setTab] = useState("Active");
 
-  const toggleStatus = (id) => {
+  useEffect(() => {
+    fetchProducts().then(setItems);
+  }, []);
+
+  const toggleStatus = async (item) => {
+    const nextStatus = item.status === "Active" ? "Draft" : "Active";
+    await updateProduct({ id: item.id, status: nextStatus });
     setItems((prev) =>
-      prev.map((p) =>
-        p.id === id
-          ? { ...p, status: p.status === "Active" ? "Draft" : "Active" }
-          : p
-      )
+      prev.map((p) => (p.id === item.id ? { ...p, status: nextStatus } : p))
     );
   };
 
-  const visible = items.filter((p) => p.status === tab);
+  const visible = items.filter((p) => (p.status || "Active") === tab);
 
   return (
     <AdminShell title="Active / Draft Products">
@@ -34,7 +32,7 @@ export default function AdminProductStatusPage() {
             className={`admin-status-tab ${tab === "Active" ? "is-active" : ""}`}
             onClick={() => setTab("Active")}
           >
-            Active ({items.filter((i) => i.status === "Active").length})
+            Active ({items.filter((i) => (i.status || "Active") === "Active").length})
           </button>
           <button
             type="button"
@@ -76,14 +74,14 @@ export default function AdminProductStatusPage() {
                         item.status === "Active" ? "is-active" : "is-draft"
                       }`}
                     >
-                      {item.status}
+                      {item.status || "Active"}
                     </span>
                   </td>
                   <td>
                     <button
                       type="button"
                       className="admin-small-btn"
-                      onClick={() => toggleStatus(item.id)}
+                      onClick={() => toggleStatus(item)}
                     >
                       Move to {item.status === "Active" ? "Draft" : "Active"}
                     </button>

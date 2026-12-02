@@ -1,61 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMoreHorizontal, FiSearch, FiX } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
 import { formatINR } from "@/data/products";
 
-const CUSTOMERS = [
-  {
-    id: "CUST-101",
-    firstName: "Zayd",
-    lastName: "Al Maktoum",
-    email: "zayd.m@emirates.ae",
-    phone: "+971 50 482 1190",
-    country: "United Arab Emirates",
-    city: "Dubai",
-    zipCode: "00000",
-    address: "Villa 14, Jumeirah Beach Road, Dubai",
-    ordersCount: 4,
-    totalSpent: 8496,
-  },
-  {
-    id: "CUST-102",
-    firstName: "Aisha",
-    lastName: "Al Mansoori",
-    email: "aisha.mansoori@ad.ae",
-    phone: "+971 55 910 3342",
-    country: "United Arab Emirates",
-    city: "Abu Dhabi",
-    zipCode: "00000",
-    address: "Al Bateen Towers, Corniche West, Abu Dhabi",
-    ordersCount: 2,
-    totalSpent: 4198,
-  },
-  {
-    id: "CUST-103",
-    firstName: "Omar",
-    lastName: "Hassan",
-    email: "omar.hassan@gmail.com",
-    phone: "+971 52 773 8821",
-    country: "United Arab Emirates",
-    city: "Sharjah",
-    zipCode: "00000",
-    address: "Al Majaz Waterfront, Building 6, Sharjah",
-    ordersCount: 1,
-    totalSpent: 2598,
-  },
-];
-
 export default function AdminCustomersPage() {
+  const [customers, setCustomers] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
-  const filtered = CUSTOMERS.filter(
+  useEffect(() => {
+    fetch("/api/auth", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setCustomers(d.customers || []))
+      .catch(() => setCustomers([]));
+  }, []);
+
+  const filtered = customers.filter(
     (c) =>
       !search.trim() ||
       `${c.firstName} ${c.lastName}`.toLowerCase().includes(search.toLowerCase()) ||
-      c.email.toLowerCase().includes(search.toLowerCase())
+      (c.email || "").toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -82,40 +48,74 @@ export default function AdminCustomersPage() {
                 <th>Email</th>
                 <th>City</th>
                 <th>Orders</th>
+                <th>Payment Status</th>
                 <th>Details</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((cust, idx) => (
-                <tr
-                  key={cust.id}
-                  className="admin-clickable-row"
-                  onClick={() => setSelectedCustomer(cust)}
-                >
-                  <td>{idx + 1}</td>
-                  <td>
-                    <strong>
-                      {cust.firstName} {cust.lastName}
-                    </strong>
-                  </td>
-                  <td>{cust.email}</td>
-                  <td>{cust.city}</td>
-                  <td>{cust.ordersCount}</td>
-                  <td>
-                    <button
-                      type="button"
-                      className="admin-icon-btn"
-                      aria-label="View customer details"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedCustomer(cust);
-                      }}
-                    >
-                      <FiMoreHorizontal size={16} />
-                    </button>
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={7} style={{ textAlign: "center", padding: "28px" }}>
+                    No registered customers yet.
                   </td>
                 </tr>
-              ))}
+              ) : (
+                filtered.map((cust, idx) => {
+                  const paySt = cust.paymentStatus || (cust.ordersCount > 0 ? "Paid" : "Registered");
+                  const badgeStyle =
+                    paySt === "Paid"
+                      ? { background: "#dcfce7", color: "#15803d" }
+                      : paySt === "Cancelled"
+                      ? { background: "#fee2e2", color: "#b91c1c" }
+                      : paySt === "Pending"
+                      ? { background: "#fef3c7", color: "#b45309" }
+                      : { background: "#f3f4f6", color: "#4b5563" };
+                  return (
+                    <tr
+                      key={cust.id}
+                      className="admin-clickable-row"
+                      onClick={() => setSelectedCustomer(cust)}
+                    >
+                      <td>{idx + 1}</td>
+                      <td>
+                        <strong>
+                          {cust.firstName} {cust.lastName}
+                        </strong>
+                      </td>
+                      <td>{cust.email}</td>
+                      <td>{cust.city || "—"}</td>
+                      <td>{cust.ordersCount ?? 0}</td>
+                      <td>
+                        <span
+                          style={{
+                            ...badgeStyle,
+                            padding: "3px 10px",
+                            borderRadius: "999px",
+                            fontSize: "11px",
+                            fontWeight: 600,
+                            display: "inline-block",
+                          }}
+                        >
+                          {paySt}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="admin-icon-btn"
+                          aria-label="View customer details"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedCustomer(cust);
+                          }}
+                        >
+                          <FiMoreHorizontal size={16} />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
@@ -145,13 +145,14 @@ export default function AdminCustomersPage() {
             <div className="admin-modal-details">
               <p><strong>Customer ID:</strong> {selectedCustomer.id}</p>
               <p><strong>Email:</strong> {selectedCustomer.email}</p>
-              <p><strong>Phone:</strong> {selectedCustomer.phone}</p>
+              <p><strong>Phone:</strong> {selectedCustomer.countryCode} {selectedCustomer.phone}</p>
               <p><strong>Country:</strong> {selectedCustomer.country}</p>
               <p><strong>City:</strong> {selectedCustomer.city}</p>
               <p><strong>Zip Code:</strong> {selectedCustomer.zipCode}</p>
-              <p><strong>Full Address:</strong> {selectedCustomer.address}</p>
-              <p><strong>Total Orders:</strong> {selectedCustomer.ordersCount}</p>
-              <p><strong>Total Spent:</strong> {formatINR(selectedCustomer.totalSpent)}</p>
+              <p><strong>Full Address:</strong> {selectedCustomer.fullAddress}</p>
+              <p><strong>Payment Status:</strong> {selectedCustomer.paymentStatus || "Registered"}</p>
+              <p><strong>Total Orders:</strong> {selectedCustomer.ordersCount ?? 0}</p>
+              <p><strong>Total Spent:</strong> {formatINR(selectedCustomer.totalSpent ?? 0)}</p>
             </div>
           </div>
         </div>

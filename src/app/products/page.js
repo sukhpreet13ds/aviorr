@@ -1,6 +1,5 @@
-import ProductDetailView from "@/components/ProductDetailView";
-import { PRODUCTS_CATALOG } from "@/data/products";
+import { redirect } from "next/navigation";
 
 export default function ProductsIndexPage() {
-  return <ProductDetailView product={PRODUCTS_CATALOG[0]} />;
+  redirect("/all-products");
 }

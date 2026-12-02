@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { COUNTRY_CODES } from "@/data/countryCodes";
+import { authRequest } from "@/lib/api";
 
 const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -30,7 +31,7 @@ export default function RegisterPage() {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     setSuccessMsg("");
@@ -47,7 +48,16 @@ export default function RegisterPage() {
       return;
     }
 
-    setSuccessMsg("Registration submitted successfully (ready for backend integration).");
+    try {
+      const res = await authRequest({ action: "register", ...form });
+      localStorage.setItem("aviorr_user", JSON.stringify(res.user));
+      setSuccessMsg("Registration successful! Redirecting to your account...");
+      setTimeout(() => {
+        window.location.href = "/account";
+      }, 900);
+    } catch (err) {
+      setErrorMsg(err.message || "Registration failed.");
+    }
   };
 
   return (

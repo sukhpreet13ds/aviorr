@@ -1,23 +1,30 @@
 import { Suspense } from "react";
+import fs from "fs/promises";
+import path from "path";
 import { notFound } from "next/navigation";
 import ProductDetailView from "@/components/ProductDetailView";
-import { PRODUCTS_CATALOG } from "@/data/products";
 
-export function generateStaticParams() {
-  return PRODUCTS_CATALOG.map((product) => ({
-    slug: product.slug,
-  }));
+async function readBackendProducts() {
+  try {
+    const filePath = path.join(process.cwd(), "php-backend", "data", "products.json");
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }
 
 async function ProductDetails({ params }) {
   const { slug } = await params;
-  const product = PRODUCTS_CATALOG.find((p) => p.slug === slug);
+  const allProducts = await readBackendProducts();
+  const product = allProducts.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
   }
 
-  return <ProductDetailView product={product} />;
+  return <ProductDetailView product={product} allProducts={allProducts} />;
 }
 
 export default function ProductSlugPage({ params }) {

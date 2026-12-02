@@ -1,15 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { FiPlus, FiTrash2, FiUpload } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
+import {
+  createProduct,
+  fetchCategories,
+  fetchProducts,
+  updateProduct,
+} from "@/lib/api";
 
 const DEFAULT_SIZES = ["20ml", "50ml", "100ml"];
 
-export default function AdminAddProductPage() {
+function AddOrEditProductForm() {
+  const searchParams = useSearchParams();
+  const editId = searchParams.get("id") || "";
+
   const [showImport, setShowImport] = useState(false);
   const [importFileName, setImportFileName] = useState("");
   const [savedMsg, setSavedMsg] = useState("");
+  const [categories, setCategories] = useState(["Car Diffusers", "Fragrances"]);
 
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Car Diffusers");
@@ -19,15 +30,19 @@ export default function AdminAddProductPage() {
   const [originalPrice, setOriginalPrice] = useState("");
 
   const [sizes, setSizes] = useState({
-    "20ml": { enabled: true, price: "" },
-    "50ml": { enabled: true, price: "" },
+    "20ml": { enabled: false, price: "" },
+    "50ml": { enabled: false, price: "" },
     "100ml": { enabled: true, price: "" },
   });
   const [customEnabled, setCustomEnabled] = useState(false);
   const [customSizes, setCustomSizes] = useState([{ label: "", price: "" }]);
 
+  const [mainImageFile, setMainImageFile] = useState(null);
+  const [mainImageUrl, setMainImageUrl] = useState("");
   const [mainImagePreview, setMainImagePreview] = useState("");
-  const [miniPreviews, setMiniPreviews] = useState([]);
+  const [miniItems, setMiniItems] = useState([]);
+  const [miniImageUrlInput, setMiniImageUrlInput] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const [paragraph, setParagraph] = useState("");
   const [bullets, setBullets] = useState([""]);
@@ -38,6 +53,76 @@ export default function AdminAddProductPage() {
   const [enableReview, setEnableReview] = useState(true);
   const [ratingValue, setRatingValue] = useState("4.5");
 
+  useEffect(() => {
+    fetchCategories().then((cats) => {
+      if (cats.length) setCategories(cats);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!editId) return;
+    fetchProducts().then((list) => {
+      const found = list.find((p) => p.id === editId);
+      if (!found) return;
+
+      setTitle(found.name || "");
+      setCategory(found.category || "Car Diffusers");
+      setStatus(found.status || "Active");
+      setOfferLine(found.offerLine || "");
+      setPrice(found.price != null ? String(found.price) : "");
+      setOriginalPrice(
+        found.originalPrice != null ? String(found.originalPrice) : ""
+      );
+      setParagraph(found.description || "");
+      setBullets(found.bullets?.length ? found.bullets : [""]);
+      setSpecs(
+        found.specs?.length
+          ? found.specs
+          : [{ label: "Fragrance Family", value: "" }]
+      );
+      setIsFeatured(Boolean(found.isFeatured));
+      setIsPopular(Boolean(found.isPopular));
+      setEnableReview(found.enableReview !== false);
+      setRatingValue(String(found.rating || "4.5"));
+
+      if (found.image) {
+        setMainImagePreview(found.image);
+        setMainImageUrl(found.image);
+      }
+      if (Array.isArray(found.gallery) && found.gallery.length > 1) {
+        const minis = found.gallery.slice(1).filter(Boolean);
+        setMiniItems(minis.map((u) => ({ type: "url", url: u, preview: u })));
+      }
+
+      if (Array.isArray(found.sizes) && found.sizes.length > 0) {
+        const nextSizes = {
+          "20ml": { enabled: false, price: "" },
+          "50ml": { enabled: false, price: "" },
+          "100ml": { enabled: false, price: "" },
+        };
+        const customs = [];
+        for (const sz of found.sizes) {
+          if (DEFAULT_SIZES.includes(sz.label)) {
+            nextSizes[sz.label] = {
+              enabled: true,
+              price: sz.price != null ? String(sz.price) : "",
+            };
+          } else if (sz.label) {
+            customs.push({
+              label: sz.label,
+              price: sz.price != null ? String(sz.price) : "",
+            });
+          }
+        }
+        setSizes(nextSizes);
+        if (customs.length > 0) {
+          setCustomEnabled(true);
+          setCustomSizes(customs);
+        }
+      }
+    });
+  }, [editId]);
+
   const numPrice = parseFloat(price) || 0;
   const numOrig = parseFloat(originalPrice) || 0;
   const calcDiscount = () =>
@@ -45,17 +130,80 @@ export default function AdminAddProductPage() {
       ? Math.round(((numOrig - numPrice) / numOrig) * 100)
       : 0;
   const discountPct = calcDiscount();
-
   const numericRating = Math.max(1, Math.min(5, parseFloat(ratingValue) || 1));
 
-  const handleSubmit = (e) => {
+  const compiledSizes = [
+    ...Object.entries(sizes)
+      .filter(([, v]) => v.enabled)
+      .map(([label, v]) => ({ label, price: v.price })),
+    ...(customEnabled ? customSizes.filter((c) => c.label.trim()) : []),
+  ];
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSavedMsg("Product saved with auto-generated Arabic translation (ready for backend).");
-    setTimeout(() => setSavedMsg(""), 3000);
+    setSubmitting(true);
+    try {
+      const fd = new FormData();
+      if (editId) fd.append("id", editId);
+      fd.append("name", title);
+      fd.append("category", category);
+      fd.append("status", status);
+      fd.append("offerLine", offerLine);
+      fd.append("price", String(numPrice));
+      fd.append("originalPrice", String(numOrig || numPrice));
+      fd.append("description", paragraph);
+      fd.append("rating", String(numericRating));
+      fd.append("enableReview", String(enableReview));
+      fd.append("isFeatured", String(isFeatured));
+      fd.append("isPopular", String(isPopular));
+      fd.append("bullets", JSON.stringify(bullets.filter(Boolean)));
+      fd.append("specs", JSON.stringify(specs.filter((s) => s.label && s.value)));
+      fd.append("sizes", JSON.stringify(compiledSizes));
+      if (mainImageFile) fd.append("mainImage", mainImageFile);
+      if (mainImageUrl.trim()) fd.append("imageUrl", mainImageUrl.trim());
+      const pendingMiniUrl = miniImageUrlInput.trim();
+      const finalMiniUrls = miniItems
+        .filter((item) => item.type === "url")
+        .map((item) => item.url);
+      if (pendingMiniUrl) {
+        finalMiniUrls.push(pendingMiniUrl);
+        setMiniImageUrlInput("");
+      }
+      miniItems
+        .filter((item) => item.type === "file")
+        .forEach((item) => fd.append("miniImages", item.file));
+      fd.append("miniImageUrls", JSON.stringify(finalMiniUrls));
+
+      if (editId) {
+        const updated = await updateProduct(fd);
+        if (updated && Array.isArray(updated.gallery)) {
+          const minis = updated.gallery.slice(1).filter(Boolean);
+          setMiniItems(minis.map((u) => ({ type: "url", url: u, preview: u })));
+        }
+        setSavedMsg("Product updated successfully!");
+      } else {
+        await createProduct(fd);
+        setSavedMsg("Product uploaded and saved to backend!");
+        setTitle("");
+        setPrice("");
+        setOriginalPrice("");
+        setOfferLine("");
+        setParagraph("");
+        setMainImageFile(null);
+        setMainImageUrl("");
+        setMainImagePreview("");
+        setMiniItems([]);
+      }
+    } catch (err) {
+      setSavedMsg(err.message || "Failed to save product.");
+    } finally {
+      setSubmitting(false);
+      setTimeout(() => setSavedMsg(""), 3000);
+    }
   };
 
   return (
-    <AdminShell title="Add Product">
+    <AdminShell title={editId ? "Edit Product" : "Add Product"}>
       <div className="admin-add-header">
         <button
           type="button"
@@ -93,8 +241,6 @@ export default function AdminAddProductPage() {
       )}
 
       <form className="admin-form-card" onSubmit={handleSubmit}>
-
-        {/* Basic Details */}
         <div className="admin-form-grid-3">
           <div className="auth-field">
             <label htmlFor="ap-title">Product Title</label>
@@ -115,7 +261,7 @@ export default function AdminAddProductPage() {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
             >
-              {["Car Diffusers", "Fragrances"].map((c) => (
+              {categories.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
@@ -136,7 +282,6 @@ export default function AdminAddProductPage() {
           </div>
         </div>
 
-        {/* Pricing & Auto Discount */}
         <div className="admin-form-grid-4">
           <div className="auth-field">
             <label htmlFor="ap-price">Price (AED)</label>
@@ -192,7 +337,6 @@ export default function AdminAddProductPage() {
           </div>
         </div>
 
-        {/* Sizes & Per-ml Price */}
         <div className="admin-sub-section">
           <h3>Sizes &amp; Pricing</h3>
           <div className="admin-sizes-grid">
@@ -282,10 +426,9 @@ export default function AdminAddProductPage() {
           </div>
         </div>
 
-        {/* Images Upload */}
         <div className="admin-form-grid-2">
           <div className="auth-field">
-            <label>Main Image</label>
+            <label>Main Image (Upload or URL)</label>
             <label className="admin-file-drop">
               <FiUpload size={16} />
               <span>Upload Main Image</span>
@@ -294,17 +437,29 @@ export default function AdminAddProductPage() {
                 accept="image/*"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
-                  if (f) setMainImagePreview(URL.createObjectURL(f));
+                  if (f) {
+                    setMainImageFile(f);
+                    setMainImagePreview(URL.createObjectURL(f));
+                  }
                 }}
               />
             </label>
+            <input
+              type="text"
+              placeholder="Or paste Main Image URL (https://...)"
+              value={mainImageUrl}
+              onChange={(e) => {
+                setMainImageUrl(e.target.value);
+                if (e.target.value.trim()) setMainImagePreview(e.target.value.trim());
+              }}
+            />
             {mainImagePreview && (
               <img src={mainImagePreview} alt="Main preview" className="admin-img-preview" />
             )}
           </div>
 
           <div className="auth-field">
-            <label>Mini Images</label>
+            <label>Mini Images (Upload or URL)</label>
             <label className="admin-file-drop">
               <FiUpload size={16} />
               <span>Add Mini Images</span>
@@ -314,23 +469,51 @@ export default function AdminAddProductPage() {
                 multiple
                 onChange={(e) => {
                   const files = Array.from(e.target.files || []);
-                  const urls = files.map((f) => URL.createObjectURL(f));
-                  setMiniPreviews((prev) => [...prev, ...urls]);
+                  if (files.length === 0) return;
+                  setMiniItems((prev) => [
+                    ...prev,
+                    ...files.map((file) => ({
+                      type: "file",
+                      file,
+                      preview: URL.createObjectURL(file),
+                    })),
+                  ]);
+                  e.target.value = "";
                 }}
               />
             </label>
-            {miniPreviews.length > 0 && (
+            <div className="admin-discount-row">
+              <input
+                type="text"
+                placeholder="Or paste Mini Image URL"
+                value={miniImageUrlInput}
+                onChange={(e) => setMiniImageUrlInput(e.target.value)}
+              />
+              <button
+                type="button"
+                className="admin-small-btn"
+                onClick={() => {
+                  const u = miniImageUrlInput.trim();
+                  if (!u) return;
+                  setMiniItems((prev) => [...prev, { type: "url", url: u, preview: u }]);
+                  setMiniImageUrlInput("");
+                }}
+              >
+                Add URL
+              </button>
+            </div>
+            {miniItems.length > 0 && (
               <div className="admin-mini-previews">
-                {miniPreviews.map((src, i) => (
+                {miniItems.map((item, i) => (
                   <div key={i} className="admin-mini-preview-item">
-                    <img src={src} alt={`Mini ${i + 1}`} className="admin-img-preview-sm" />
+                    <img src={item.preview} alt={`Mini ${i + 1}`} className="admin-img-preview-sm" />
                     <button
                       type="button"
                       className="admin-mini-remove"
                       aria-label="Remove image"
-                      onClick={() =>
-                        setMiniPreviews((prev) => prev.filter((_, idx) => idx !== i))
-                      }
+                      onClick={() => {
+                        setMiniItems((prev) => prev.filter((_, idx) => idx !== i));
+                      }}
                     >
                       ×
                     </button>
@@ -341,7 +524,6 @@ export default function AdminAddProductPage() {
           </div>
         </div>
 
-        {/* Paragraph Description */}
         <div className="auth-field">
           <label htmlFor="ap-desc">
             Product Paragraph Description (Arabic translation auto-generated on save)
@@ -355,7 +537,6 @@ export default function AdminAddProductPage() {
           />
         </div>
 
-        {/* Bullet Points */}
         <div className="admin-sub-section">
           <div className="admin-sub-head">
             <h3>Bullet Points</h3>
@@ -390,7 +571,6 @@ export default function AdminAddProductPage() {
           ))}
         </div>
 
-        {/* Tabular Specifications */}
         <div className="admin-sub-section">
           <div className="admin-sub-head">
             <h3>Product Information (Tabular)</h3>
@@ -437,7 +617,6 @@ export default function AdminAddProductPage() {
           ))}
         </div>
 
-        {/* Visibility Toggles & Non-Editable Star Rating */}
         <div className="admin-form-grid-3">
           <label className="admin-toggle-card">
             <input
@@ -507,10 +686,22 @@ export default function AdminAddProductPage() {
           )}
         </div>
 
-        <button type="submit" className="auth-submit-btn admin-save-product-btn">
-          Save Product
+        <button
+          type="submit"
+          disabled={submitting}
+          className="auth-submit-btn admin-save-product-btn"
+        >
+          {submitting ? "Saving..." : editId ? "Update Product" : "Save Product"}
         </button>
       </form>
     </AdminShell>
+  );
+}
+
+export default function AdminAddProductPage() {
+  return (
+    <Suspense fallback={<div className="admin-loading">Loading...</div>}>
+      <AddOrEditProductForm />
+    </Suspense>
   );
 }

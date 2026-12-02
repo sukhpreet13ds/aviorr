@@ -1,14 +1,23 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FiStar, FiTag } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { formatINR } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
 export default function OffersPage() {
   const { addToCart, setCartOpen } = useCart();
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setProducts(list.filter((p) => (p.status || "Active") === "Active"))
+    );
+  }, []);
 
   return (
     <>
@@ -27,7 +36,7 @@ export default function OffersPage() {
           </div>
 
           <div className="offers-grid">
-            {PRODUCTS_CATALOG.map((item) => (
+            {products.map((item) => (
               <div key={item.id} className="best-seller-card">
                 <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                   <img

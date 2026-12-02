@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   FiChevronLeft,
@@ -11,13 +11,21 @@ import {
 } from "react-icons/fi";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
+import { formatINR, getLocalizedProduct } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 
 export default function CartDrawer() {
   const { cartItems, cartOpen, setCartOpen, addToCart, updateQuantity, totalAmount } =
     useCart();
   const { lang, t } = useLanguage();
   const moreRef = useRef(null);
+  const [moreProducts, setMoreProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setMoreProducts(list.filter((p) => (p.status || "Active") === "Active"))
+    );
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -143,7 +151,7 @@ export default function CartDrawer() {
             </div>
 
             <div ref={moreRef} className="cart-more-track">
-              {PRODUCTS_CATALOG.map((rawProd) => {
+              {moreProducts.map((rawProd) => {
                 const prod = getLocalizedProduct(rawProd, lang);
                 return (
                 <div key={prod.id} className="cart-more-card">
@@ -178,9 +186,14 @@ export default function CartDrawer() {
             <span>{t.cart.subtotal}</span>
             <strong>{formatINR(totalAmount, lang)}</strong>
           </div>
-          <button type="button" className="cart-checkout-btn">
+          <Link
+            href="/checkout"
+            className="cart-checkout-btn pd-card-link-btn"
+            style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
+            onClick={() => setCartOpen(false)}
+          >
             {t.cart.checkout}
-          </button>
+          </Link>
         </div>
       </aside>
     </div>

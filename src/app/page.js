@@ -17,7 +17,8 @@ import {
 } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
+import { formatINR, getLocalizedProduct } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -222,8 +223,15 @@ export default function Home() {
   const bestSellersRef = useRef(null);
   const scentsRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [catalogProducts, setCatalogProducts] = useState([]);
   const { addToCart, setCartOpen } = useCart();
   const { lang, t } = useLanguage();
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setCatalogProducts(list.filter((p) => (p.status || "Active") === "Active"))
+    );
+  }, []);
   const [scentsCanPrev, setScentsCanPrev] = useState(false);
   const [scentsCanNext, setScentsCanNext] = useState(true);
 
@@ -532,7 +540,7 @@ export default function Home() {
             </div>
 
             <div ref={bestSellersRef} className="best-sellers-grid">
-              {PRODUCTS_CATALOG.map((rawItem) => {
+              {catalogProducts.map((rawItem) => {
                 const item = getLocalizedProduct(rawItem, lang);
                 return (
                 <div key={item.id} className="best-seller-card">
@@ -615,7 +623,7 @@ export default function Home() {
           <div className="section-inner">
             <h2 className="section-heading centered-heading">{t.sections.ourCollection}</h2>
             <div className="ap-grid-4 our-collection-grid-5">
-              {[...PRODUCTS_CATALOG, ...PRODUCTS_CATALOG].map((rawItem, idx) => {
+              {catalogProducts.map((rawItem, idx) => {
                 const item = getLocalizedProduct(rawItem, lang);
                 return (
                 <div key={`grid8-${item.id}-${idx}`} className="best-seller-card">

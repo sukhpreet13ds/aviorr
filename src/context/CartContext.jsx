@@ -5,26 +5,7 @@ import { PRODUCTS_CATALOG } from "@/data/products";
 
 const CartContext = createContext(null);
 
-const DEFAULT_CART = [
-  {
-    id: PRODUCTS_CATALOG[0].id,
-    slug: PRODUCTS_CATALOG[0].slug,
-    name: PRODUCTS_CATALOG[0].name,
-    price: PRODUCTS_CATALOG[0].price,
-    image: PRODUCTS_CATALOG[0].image,
-    size: "100ml",
-    quantity: 1,
-  },
-  {
-    id: PRODUCTS_CATALOG[1].id,
-    slug: PRODUCTS_CATALOG[1].slug,
-    name: PRODUCTS_CATALOG[1].name,
-    price: PRODUCTS_CATALOG[1].price,
-    image: PRODUCTS_CATALOG[1].image,
-    size: "100ml",
-    quantity: 1,
-  },
-];
+const DEFAULT_CART = [];
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(DEFAULT_CART);

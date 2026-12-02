@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FiChevronLeft, FiChevronRight, FiSliders, FiStar, FiX } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { formatINR } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
 const CATEGORIES = [
@@ -14,16 +15,14 @@ const CATEGORIES = [
   { key: "FRAGRANCES", label: "Fragrances", image: "/assets/product2.png" },
 ];
 
-const EXTENDED_PRODUCTS = [
-  ...PRODUCTS_CATALOG,
-  ...PRODUCTS_CATALOG.map((p, i) => ({
-    ...p,
-    id: `${p.id}-ext-${i}`,
-    name: `${p.name} EDITION II`,
-  })),
-];
-
 export default function AllProductsPage() {
+  const [liveProducts, setLiveProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setLiveProducts(list.filter((p) => (p.status || "Active") === "Active"))
+    );
+  }, []);
   const [selectedCat, setSelectedCat] = useState("ALL");
   const [selectedFamilies, setSelectedFamilies] = useState([]);
   const [maxPrice, setMaxPrice] = useState(3000);
@@ -95,8 +94,8 @@ export default function AllProductsPage() {
     return res;
   };
 
-  const filteredPopular = applyFilters(PRODUCTS_CATALOG);
-  const filteredAll = applyFilters(EXTENDED_PRODUCTS);
+  const filteredPopular = applyFilters(liveProducts);
+  const filteredAll = applyFilters(liveProducts);
   const visibleAllProducts = filteredAll.slice(0, visibleCount);
 
   const scrollRow = (ref, dir) => {
@@ -380,7 +379,7 @@ export default function AllProductsPage() {
                   </div>
                 </div>
                 <div ref={picksRef} className="ap-horizontal-3">
-                  {PRODUCTS_CATALOG.map((item) =>
+                  {liveProducts.map((item) =>
                     renderCard({ ...item, id: `pick-${item.id}` }, "ap-h-card ap-pick-card")
                   )}
                 </div>

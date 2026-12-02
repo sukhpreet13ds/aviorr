@@ -1,0 +1,46 @@
+[
+  {
+    "id": "CUST-989",
+    "firstName": "Sukhpreet",
+    "lastName": "Singh",
+    "email": "sukhpreet@gmail.com",
+    "countryCode": "",
+    "phone": "87887987",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "zipCode": "00000",
+    "fullAddress": "Tesing the status task for paid and unpaid",
+    "ordersCount": 0,
+    "totalSpent": 0,
+    "lastOrderId": "ORD-7389",
+    "paymentStatus": "Pending"
+  },
+  {
+    "id": "CUST-725",
+    "firstName": "Palwinder",
+    "lastName": "Singh",
+    "email": "palwinder@gmail.com",
+    "countryCode": "",
+    "phone": "7388993338",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "zipCode": "00000",
+    "fullAddress": "Testing the payment method with stripe testing keys",
+    "ordersCount": 1,
+    "totalSpent": 99
+  },
+  {
+    "id": "CUST-866",
+    "firstName": "Testing",
+    "lastName": "Singh",
+    "email": "testing@gmail.com",
+    "countryCode": "",
+    "phone": "7388993339",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "zipCode": "00000",
+    "fullAddress": "Burj Khalifa 200 floor room number 3",
+    "ordersCount": 1,
+    "totalSpent": 99
+  }
+]

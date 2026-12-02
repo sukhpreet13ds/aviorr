@@ -13,7 +13,8 @@ import {
 } from "react-icons/fi";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
+import { formatINR, getLocalizedProduct } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 
 const FEATURED_ITEMS = [
     {
@@ -60,6 +61,13 @@ export default function Header() {
     });
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
+    const [catalogProducts, setCatalogProducts] = useState([]);
+
+    useEffect(() => {
+        fetchProducts().then((list) =>
+            setCatalogProducts(list.filter((p) => (p.status || "Active") === "Active"))
+        );
+    }, []);
 
     useEffect(() => {
         const loadMarquee = () => {
@@ -85,7 +93,7 @@ export default function Header() {
         };
     }, []);
 
-    const filteredProducts = PRODUCTS_CATALOG.filter((item) => {
+    const filteredProducts = catalogProducts.filter((item) => {
         const q = searchQuery.trim().toLowerCase();
         if (!q) return true;
         return (

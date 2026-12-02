@@ -1,40 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
-import { PRODUCTS_CATALOG } from "@/data/products";
-
-const INITIAL_STOCK = PRODUCTS_CATALOG.map((p, idx) => ({
-  id: p.id,
-  name: p.name,
-  image: p.image,
-  category: idx < 2 ? "Car Diffusers" : "Fragrances",
-  totalStock: [200, 160, 120, 180, 90][idx % 5],
-  soldQty: [60, 65, 58, 62, 42][idx % 5],
-}));
+import { fetchProducts, updateProduct } from "@/lib/api";
 
 export default function AdminStockPage() {
-  const [rows, setRows] = useState(INITIAL_STOCK);
+  const [rows, setRows] = useState([]);
 
-  const updateTotalStock = (id, value) => {
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setRows(
+        list.map((p) => ({
+          id: p.id,
+          name: p.name,
+          image: p.image,
+          category: p.category || "Fragrances",
+          totalStock: p.stock ?? 50,
+          soldQty: p.soldQty ?? 0,
+        }))
+      )
+    );
+  }, []);
+
+  const updateTotalStock = async (id, value) => {
     const num = Math.max(0, parseInt(value, 10) || 0);
     setRows((prev) =>
       prev.map((r) => (r.id === id ? { ...r, totalStock: num } : r))
     );
+    await updateProduct({ id, stock: num });
   };
 
-  const adjustSold = (id, delta) => {
+  const adjustSold = async (id, delta) => {
+    const target = rows.find((r) => r.id === id);
+    if (!target) return;
+    const nextSold = Math.max(0, Math.min(target.totalStock, target.soldQty + delta));
     setRows((prev) =>
-      prev.map((r) =>
-        r.id === id
-          ? {
-              ...r,
-              soldQty: Math.max(0, Math.min(r.totalStock, r.soldQty + delta)),
-            }
-          : r
-      )
+      prev.map((r) => (r.id === id ? { ...r, soldQty: nextSold } : r))
     );
+    await updateProduct({ id, soldQty: nextSold });
   };
 
   return (

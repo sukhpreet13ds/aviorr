@@ -1,0 +1,288 @@
+"use client";
+
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { Country, State } from "country-state-city";
+import { FiCreditCard, FiLock } from "react-icons/fi";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
+import { useCart } from "@/context/CartContext";
+import { formatINR } from "@/data/products";
+
+function CheckoutContent() {
+  const searchParams = useSearchParams();
+  const isDirect = searchParams.get("mode") === "direct";
+  const cancelled = searchParams.get("cancelled") === "true";
+  const cancelledOrderId = searchParams.get("orderId") || "";
+
+  const { cartItems } = useCart();
+  const [items, setItems] = useState([]);
+  const [paymentMethod] = useState("stripe");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const allCountries = useMemo(() => Country.getAllCountries(), []);
+  const [countryCode, setCountryCode] = useState("AE");
+  const statesForCountry = useMemo(
+    () => State.getStatesOfCountry(countryCode),
+    [countryCode]
+  );
+
+  const [customer, setCustomer] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    country: "United Arab Emirates",
+    city: "Dubai",
+    address: "",
+  });
+
+  useEffect(() => {
+    if (cancelled && cancelledOrderId) {
+      fetch("/api/checkout", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "cancel", orderId: cancelledOrderId }),
+      }).catch(() => {});
+    }
+  }, [cancelled, cancelledOrderId]);
+
+  const handleCountryChange = (code) => {
+    setCountryCode(code);
+    const found = allCountries.find((c) => c.isoCode === code);
+    const nextStates = State.getStatesOfCountry(code);
+    const defaultCity =
+      code === "AE"
+        ? "Dubai"
+        : nextStates.length > 0
+        ? nextStates[0].name
+        : "";
+    setCustomer((prev) => ({
+      ...prev,
+      country: found ? found.name : code,
+      city: defaultCity,
+    }));
+  };
+
+  useEffect(() => {
+    if (isDirect) {
+      try {
+        const direct = JSON.parse(
+          localStorage.getItem("aviorr_direct_checkout") || "[]"
+        );
+        setItems(Array.isArray(direct) ? direct : []);
+        return;
+      } catch {
+        setItems([]);
+        return;
+      }
+    }
+    setItems(cartItems);
+  }, [isDirect, cartItems]);
+
+  const subtotal = items.reduce(
+    (s, i) => s + (Number(i.price) || 0) * (Number(i.quantity) || 1),
+    0
+  );
+
+  const handleCheckout = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customer, items, paymentMethod }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Checkout failed");
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch (err) {
+      setError(err.message || "Unable to process checkout.");
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Header />
+      <main className="cs-page">
+        <div className="cs-container">
+          <div className="cs-header">
+            <p className="auth-eyebrow">GUEST CHECKOUT</p>
+            <h1>Delivery &amp; Payment</h1>
+            {cancelled && (
+              <p className="auth-error" style={{ marginTop: 12 }}>
+                Payment was cancelled. You can retry below.
+              </p>
+            )}
+          </div>
+
+          {items.length === 0 ? (
+            <div className="cs-form-card">
+              <p>No items selected for checkout.</p>
+              <Link href="/all-products" className="auth-submit-btn pd-card-link-btn" style={{ paddingTop: 12 }}>
+                Browse Products
+              </Link>
+            </div>
+          ) : (
+            <div className="cs-grid">
+              <form className="cs-form-card" onSubmit={handleCheckout}>
+                <h2>Delivery Information</h2>
+                {error && <p className="auth-error">{error}</p>}
+
+                <div className="auth-field">
+                  <label htmlFor="chk-name">Full Name</label>
+                  <input
+                    id="chk-name"
+                    type="text"
+                    required
+                    value={customer.name}
+                    onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
+                    placeholder="Your full name"
+                  />
+                </div>
+
+                <div className="auth-grid-2">
+                  <div className="auth-field">
+                    <label htmlFor="chk-email">Email ID</label>
+                    <input
+                      id="chk-email"
+                      type="email"
+                      required
+                      value={customer.email}
+                      onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                  <div className="auth-field">
+                    <label htmlFor="chk-phone">Phone Number</label>
+                    <input
+                      id="chk-phone"
+                      type="tel"
+                      required
+                      value={customer.phone}
+                      onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
+                      placeholder="+971 50 123 4567"
+                    />
+                  </div>
+                </div>
+
+                <div className="auth-grid-2">
+                  <div className="auth-field">
+                    <label htmlFor="chk-country">Country</label>
+                    <select
+                      id="chk-country"
+                      required
+                      value={countryCode}
+                      onChange={(e) => handleCountryChange(e.target.value)}
+                    >
+                      {allCountries.map((c) => (
+                        <option key={c.isoCode} value={c.isoCode}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="auth-field">
+                    <label htmlFor="chk-city">State / Emirate / City</label>
+                    {statesForCountry.length > 0 ? (
+                      <select
+                        id="chk-city"
+                        required
+                        value={customer.city}
+                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                      >
+                        {statesForCountry.map((st) => (
+                          <option key={`${st.countryCode}-${st.isoCode}`} value={st.name}>
+                            {st.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        id="chk-city"
+                        type="text"
+                        required
+                        value={customer.city}
+                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                        placeholder="Enter state or city"
+                      />
+                    )}
+                  </div>
+                </div>
+
+                <div className="auth-field">
+                  <label htmlFor="chk-addr">Full Delivery Address</label>
+                  <textarea
+                    id="chk-addr"
+                    rows={3}
+                    required
+                    value={customer.address}
+                    onChange={(e) => setCustomer({ ...customer, address: e.target.value })}
+                    placeholder="Building, Street, Apartment / Villa No."
+                  />
+                </div>
+
+                <div className="admin-sub-section">
+                  <h3>Payment Method</h3>
+                  <div className="admin-toggle-card" style={{ cursor: "default" }}>
+                    <FiCreditCard size={16} />
+                    <span>Online Payment (Stripe Secure Card Checkout)</span>
+                  </div>
+                </div>
+
+                <button type="submit" disabled={loading} className="auth-submit-btn">
+                  <FiLock size={14} style={{ marginRight: 6 }} />
+                  {loading
+                    ? "Processing..."
+                    : `Pay ${formatINR(subtotal)} with Stripe`}
+                </button>
+              </form>
+
+              <aside className="cs-info-card">
+                <h2>Order Summary</h2>
+                <div className="cart-items-list">
+                  {items.map((item, idx) => (
+                    <div key={`${item.id}-${idx}`} className="cart-item-row">
+                      <div className="cart-item-img-wrap">
+                        <img src={item.image} alt={item.name} className="cart-item-img" />
+                      </div>
+                      <div className="cart-item-info">
+                        <p className="cart-item-title">{item.name}</p>
+                        <p className="cart-item-size">
+                          {item.size || "100ml"} × {item.quantity || 1}
+                        </p>
+                      </div>
+                      <strong>
+                        {formatINR((Number(item.price) || 0) * (Number(item.quantity) || 1))}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="cart-total-row" style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #eee" }}>
+                  <span>Total</span>
+                  <strong>{formatINR(subtotal)}</strong>
+                </div>
+              </aside>
+            </div>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div className="admin-loading">Loading Checkout...</div>}>
+      <CheckoutContent />
+    </Suspense>
+  );
+}

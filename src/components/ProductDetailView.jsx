@@ -28,20 +28,33 @@ const SIZES = [
   { label: "Personalized", multiplier: 1.15 },
 ];
 
-export default function ProductDetailView({ product: rawProduct }) {
+export default function ProductDetailView({ product: rawProduct, allProducts = [] }) {
   const { addToCart, setCartOpen } = useCart();
   const { lang, t } = useLanguage();
   const product = getLocalizedProduct(rawProduct, lang);
-  const [selectedSize, setSelectedSize] = useState("100ml");
+  const availableSizes =
+    Array.isArray(product.sizes) && product.sizes.length > 0
+      ? product.sizes.map((s) => ({
+          label: s.label,
+          price: Number(s.price) || Number(product.price) || 0,
+        }))
+      : [
+          {
+            label: "100ml",
+            price: Number(product.price) || 0,
+          },
+        ];
+
+  const galleryImages =
+    Array.isArray(product.gallery) && product.gallery.length > 0
+      ? product.gallery
+      : [product.image];
+
+  const [selectedSize, setSelectedSize] = useState(availableSizes[0].label);
   const [quantity, setQuantity] = useState(1);
-  const [activeImage, setActiveImage] = useState(product.gallery[0]);
+  const [activeImage, setActiveImage] = useState(galleryImages[0]);
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewName, setReviewName] = useState("");
-  const [reviewComment, setReviewComment] = useState("");
-  const [reviewImagePreview, setReviewImagePreview] = useState("");
-  const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const relatedRef = useRef(null);
   const thumbsRef = useRef(null);
 
@@ -59,12 +72,12 @@ export default function ProductDetailView({ product: rawProduct }) {
     el.scrollBy({ left: direction * 180, behavior: "smooth" });
   };
 
-  const currentSizeObj = SIZES.find((s) => s.label === selectedSize) || SIZES[1];
-  const currentPrice = Math.round(product.price * currentSizeObj.multiplier);
-  const currentOriginal = Math.round(product.originalPrice * currentSizeObj.multiplier);
-  const emiAmount = Math.round(currentPrice / 3);
+  const currentSizeObj =
+    availableSizes.find((s) => s.label === selectedSize) || availableSizes[0];
+  const currentPrice = currentSizeObj.price || Number(product.price) || 0;
+  const currentOriginal = Number(product.originalPrice) || currentPrice;
 
-  const relatedProducts = PRODUCTS_CATALOG.filter((p) => p.slug !== product.slug);
+  const relatedProducts = allProducts.filter((p) => p.slug !== product.slug);
 
   const scrollRelated = (direction) => {
     const el = relatedRef.current;
@@ -106,13 +119,11 @@ export default function ProductDetailView({ product: rawProduct }) {
                     aria-hidden="true"
                   />
                 )}
-                <span className="pd-img-caption">
-                  50% PERFUME OIL | BUILT FOR UAE WEATHER
-                </span>
+                
               </div>
 
               <div className="pd-thumbs-bar">
-                {product.gallery.length > 3 && (
+                {galleryImages.length > 3 && (
                   <button
                     type="button"
                     className="pd-thumbs-arrow prev"
@@ -124,7 +135,7 @@ export default function ProductDetailView({ product: rawProduct }) {
                 )}
 
                 <div ref={thumbsRef} className="pd-thumbs-track">
-                  {product.gallery.map((imgSrc, idx) => (
+                  {galleryImages.map((imgSrc, idx) => (
                     <button
                       key={`${imgSrc}-${idx}`}
                       type="button"
@@ -142,7 +153,7 @@ export default function ProductDetailView({ product: rawProduct }) {
                   ))}
                 </div>
 
-                {product.gallery.length > 3 && (
+                {galleryImages.length > 3 && (
                   <button
                     type="button"
                     className="pd-thumbs-arrow next"
@@ -171,7 +182,7 @@ export default function ProductDetailView({ product: rawProduct }) {
               <div className="pd-size-block">
                 <p className="pd-size-label">{t.productDetail.size}</p>
                 <div className="pd-size-options">
-                  {SIZES.map((sz) => (
+                  {availableSizes.map((sz) => (
                     <button
                       key={sz.label}
                       type="button"
@@ -180,14 +191,7 @@ export default function ProductDetailView({ product: rawProduct }) {
                       }`}
                       onClick={() => setSelectedSize(sz.label)}
                     >
-                      {sz.badge && (
-                        <span className="pd-size-badge">{t.productDetail.moreValue}</span>
-                      )}
-                      <span>
-                        {sz.label === "Personalized"
-                          ? t.productDetail.personalized
-                          : sz.label}
-                      </span>
+                      <span>{sz.label}</span>
                     </button>
                   ))}
                 </div>
@@ -200,20 +204,16 @@ export default function ProductDetailView({ product: rawProduct }) {
                     <span className="pd-price-current">
                       {formatINR(currentPrice, lang)}
                     </span>
-                    <span className="pd-price-original">
-                      {formatINR(currentOriginal, lang)}
-                    </span>
-                    <span className="pd-discount-pill">{product.discountLabel}</span>
+                    {currentOriginal > currentPrice && (
+                      <span className="pd-price-original">
+                        {formatINR(currentOriginal, lang)}
+                      </span>
+                    )}
+                    {product.discountLabel && (
+                      <span className="pd-discount-pill">{product.discountLabel}</span>
+                    )}
                   </div>
                   <p className="pd-tax-note">{t.productDetail.inclTaxes}</p>
-                </div>
-
-                <div className="pd-emi-box">
-                  <p className="pd-pay-label">{t.productDetail.orPayIn3}</p>
-                  <p className="pd-emi-price">
-                    {formatINR(emiAmount, lang)} <span>× 3</span>
-                  </p>
-                  <p className="pd-tax-note">{t.productDetail.zeroInterest}</p>
                 </div>
               </div>
 
@@ -252,7 +252,31 @@ export default function ProductDetailView({ product: rawProduct }) {
                 </button>
               </div>
 
-              <button type="button" className="pd-buy-now-btn">
+              <button
+                type="button"
+                className="pd-buy-now-btn"
+                onClick={() => {
+                  try {
+                    localStorage.setItem(
+                      "aviorr_direct_checkout",
+                      JSON.stringify([
+                        {
+                          id: rawProduct.id,
+                          slug: rawProduct.slug,
+                          name: rawProduct.name,
+                          price: currentPrice,
+                          image: rawProduct.image,
+                          size: selectedSize,
+                          quantity,
+                        },
+                      ])
+                    );
+                  } catch {
+                    // ignore
+                  }
+                  window.location.href = "/checkout?mode=direct";
+                }}
+              >
                 {t.productDetail.buyItNow}
               </button>
 
@@ -292,19 +316,32 @@ export default function ProductDetailView({ product: rawProduct }) {
                 </div>
               </div>
 
-              {/* Super Saver Deal */}
-              <div className="pd-saver-wrap">
-                <p className="pd-saver-heading">{t.productDetail.superSaver}</p>
-                <div className="pd-saver-box">
-                  <div className="pd-saver-left">
-                    <FiTag size={16} />
-                    <span>{t.productDetail.packOf5}</span>
+              {/* Super Saver Deal - only when Admin added an offerLine */}
+              {product.offerLine && product.offerLine.trim() !== "" && (
+                <div className="pd-saver-wrap">
+                  <p className="pd-saver-heading">{t.productDetail.superSaver}</p>
+                  <div className="pd-saver-box">
+                    <div className="pd-saver-left">
+                      <FiTag size={16} />
+                      <span>{product.offerLine}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="pd-saver-btn"
+                      onClick={() => {
+                        addToCart(
+                          { ...rawProduct, price: currentPrice },
+                          selectedSize,
+                          quantity
+                        );
+                        setCartOpen(true);
+                      }}
+                    >
+                      {t.sections.buyNow}
+                    </button>
                   </div>
-                  <button type="button" className="pd-saver-btn">
-                    {t.sections.buyNow}
-                  </button>
                 </div>
-              </div>
+              )}
             </div>
           </section>
 

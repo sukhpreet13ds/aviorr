@@ -3,16 +3,8 @@
 import { useEffect, useState } from "react";
 import { FiClock, FiMail, FiUpload, FiX } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
-
-const INITIAL_OFFERS = PRODUCTS_CATALOG.map((p) => ({
-  ...p,
-  offerEnabled: false,
-  offerLine: p.discountLabel,
-  offerDiscount: parseInt(p.discountLabel, 10) || 20,
-  days: 2,
-  time: "12:00",
-}));
+import { formatINR } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 
 export default function AdminOffersPage() {
   const [marqueeEnabled, setMarqueeEnabled] = useState(true);
@@ -21,7 +13,22 @@ export default function AdminOffersPage() {
   );
   const [toast, setToast] = useState("");
 
-  const [products, setProducts] = useState(INITIAL_OFFERS);
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setProducts(
+        list.map((p) => ({
+          ...p,
+          offerEnabled: false,
+          offerLine: p.offerLine || p.discountLabel || "",
+          offerDiscount: parseInt(p.discountLabel, 10) || 20,
+          days: 2,
+          time: "12:00",
+        }))
+      )
+    );
+  }, []);
   const [modalProduct, setModalProduct] = useState(null);
   const [slides, setSlides] = useState([
     "/assets/slide1.jpg",

@@ -1,34 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiPlus, FiTrash2 } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
-
-const INITIAL_CATEGORIES = ["Car Diffusers", "Fragrances"];
-
-const PRODUCT_ROWS = PRODUCTS_CATALOG.map((p, idx) => ({
-  ...p,
-  category: idx < 2 ? "Car Diffusers" : "Fragrances",
-}));
+import { formatINR } from "@/data/products";
+import { addCategory, fetchCategories, fetchProducts } from "@/lib/api";
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState(INITIAL_CATEGORIES);
+  const [categories, setCategories] = useState(["Car Diffusers", "Fragrances"]);
+  const [productRows, setProductRows] = useState([]);
   const [newCat, setNewCat] = useState("");
   const [activeFilter, setActiveFilter] = useState("ALL");
 
-  const handleAddCategory = (e) => {
+  useEffect(() => {
+    fetchCategories().then(setCategories);
+    fetchProducts().then(setProductRows);
+  }, []);
+
+  const handleAddCategory = async (e) => {
     e.preventDefault();
     const trimmed = newCat.trim();
-    if (!trimmed || categories.includes(trimmed)) return;
-    setCategories((prev) => [...prev, trimmed]);
+    if (!trimmed) return;
+    if (!categories.includes(trimmed)) {
+      setCategories((prev) => [...prev, trimmed]);
+      try {
+        const updated = await addCategory(trimmed);
+        if (Array.isArray(updated) && updated.length > 0) {
+          setCategories(updated);
+        }
+      } catch {
+        // keep optimistic state
+      }
+    }
     setNewCat("");
   };
 
   const visibleProducts =
     activeFilter === "ALL"
-      ? PRODUCT_ROWS
-      : PRODUCT_ROWS.filter((p) => p.category === activeFilter);
+      ? productRows
+      : productRows.filter((p) => p.category === activeFilter);
 
   return (
     <AdminShell title="Categories">
@@ -40,7 +50,7 @@ export default function AdminCategoriesPage() {
               className={`admin-status-tab ${activeFilter === "ALL" ? "is-active" : ""}`}
               onClick={() => setActiveFilter("ALL")}
             >
-              All ({PRODUCT_ROWS.length})
+              All ({productRows.length})
             </button>
             {categories.map((cat) => (
               <button
@@ -49,7 +59,7 @@ export default function AdminCategoriesPage() {
                 className={`admin-status-tab ${activeFilter === cat ? "is-active" : ""}`}
                 onClick={() => setActiveFilter(cat)}
               >
-                {cat} ({PRODUCT_ROWS.filter((p) => p.category === cat).length})
+                {cat} ({productRows.filter((p) => p.category === cat).length})
               </button>
             ))}
           </div>

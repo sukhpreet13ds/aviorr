@@ -1,14 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FiSliders, FiStar, FiX } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { PRODUCTS_CATALOG, formatINR } from "@/data/products";
+import { formatINR } from "@/data/products";
+import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
 export default function CategoryProductsView({ title, categoryKey }) {
+  const [liveProducts, setLiveProducts] = useState([]);
+
+  useEffect(() => {
+    fetchProducts().then((list) =>
+      setLiveProducts(list.filter((p) => (p.status || "Active") === "Active"))
+    );
+  }, []);
   const [selectedFamilies, setSelectedFamilies] = useState([]);
   const [maxPrice, setMaxPrice] = useState(3000);
   const [idealFor, setIdealFor] = useState("ALL");
@@ -21,11 +29,12 @@ export default function CategoryProductsView({ title, categoryKey }) {
 
   const { addToCart, setCartOpen } = useCart();
 
-  const baseList = PRODUCTS_CATALOG.filter((item) => {
+  const baseList = liveProducts.filter((item) => {
+    const cat = (item.category || "").toUpperCase();
     if (categoryKey === "CAR_DIFFUSERS") {
-      return item.id === "av101" || item.id === "av102";
+      return cat.includes("DIFFUSER");
     }
-    return item.id !== "av101" && item.id !== "av102";
+    return !cat.includes("DIFFUSER");
   });
 
   const toggleFamily = (fam) => {

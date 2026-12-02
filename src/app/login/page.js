@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import { authRequest } from "@/lib/api";
 
 const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -22,19 +23,16 @@ export default function LoginPage() {
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleLoginSubmit = (e) => {
+  const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     try {
-      const existing = JSON.parse(localStorage.getItem("aviorr_user") || "{}");
-      localStorage.setItem(
-        "aviorr_user",
-        JSON.stringify({ ...existing, email })
-      );
-    } catch {
-      // ignore
+      const res = await authRequest({ action: "login", email, password });
+      localStorage.setItem("aviorr_user", JSON.stringify(res.user));
+      window.location.href = "/account";
+    } catch (err) {
+      setErrorMsg(err.message || "Invalid email or password.");
     }
-    window.location.href = "/account";
   };
 
   const handleSendOtp = (e) => {
