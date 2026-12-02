@@ -1,18 +1,11 @@
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
+import { readDataJson, writeDataJson } from "@/lib/storage";
 
-const DATA_FILE = path.join(process.cwd(), "php-backend", "data", "categories.json");
 const DEFAULT_CATS = ["Car Diffusers", "Fragrances"];
 
 async function readCats() {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_CATS;
-  } catch {
-    return DEFAULT_CATS;
-  }
+  const parsed = await readDataJson("categories.json", DEFAULT_CATS);
+  return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_CATS;
 }
 
 export async function GET() {
@@ -29,8 +22,7 @@ export async function POST(req) {
   const categories = await readCats();
   if (!categories.includes(name)) {
     categories.push(name);
-    await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-    await fs.writeFile(DATA_FILE, JSON.stringify(categories, null, 2), "utf8");
+    await writeDataJson("categories.json", categories);
   }
   return NextResponse.json({ categories }, { status: 201 });
 }

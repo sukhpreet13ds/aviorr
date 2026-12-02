@@ -1,22 +1,13 @@
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
-
-const USERS_FILE = path.join(process.cwd(), "php-backend", "data", "users.json");
+import { readDataJson, writeDataJson } from "@/lib/storage";
 
 async function readUsers() {
-  try {
-    const raw = await fs.readFile(USERS_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  const parsed = await readDataJson("users.json", []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function writeUsers(users) {
-  await fs.mkdir(path.dirname(USERS_FILE), { recursive: true });
-  await fs.writeFile(USERS_FILE, JSON.stringify(users, null, 2), "utf8");
+  await writeDataJson("users.json", users);
 }
 
 export async function POST(req) {

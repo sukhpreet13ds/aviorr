@@ -1,18 +1,12 @@
 import { Suspense } from "react";
-import fs from "fs/promises";
-import path from "path";
 import { notFound } from "next/navigation";
 import ProductDetailView from "@/components/ProductDetailView";
+import { PageLoader } from "@/components/PageLoader";
+import { readDataJson } from "@/lib/storage";
 
 async function readBackendProducts() {
-  try {
-    const filePath = path.join(process.cwd(), "php-backend", "data", "products.json");
-    const raw = await fs.readFile(filePath, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  const parsed = await readDataJson("products.json", []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function ProductDetails({ params }) {
@@ -29,7 +23,7 @@ async function ProductDetails({ params }) {
 
 export default function ProductSlugPage({ params }) {
   return (
-    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#fff" }} />}>
+    <Suspense fallback={<PageLoader />}>
       <ProductDetails params={params} />
     </Suspense>
   );

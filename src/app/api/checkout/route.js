@@ -1,26 +1,18 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import fs from "fs/promises";
-import path from "path";
+import { readDataJson, writeDataJson } from "@/lib/storage";
 
-const DATA_DIR = path.join(process.cwd(), "php-backend", "data");
-const USERS_FILE = path.join(DATA_DIR, "users.json");
-const ORDERS_FILE = path.join(DATA_DIR, "orders.json");
-const PRODUCTS_FILE = path.join(DATA_DIR, "products.json");
+const USERS_FILE = "users.json";
+const ORDERS_FILE = "orders.json";
+const PRODUCTS_FILE = "products.json";
 
-async function readJson(filePath, fallback = []) {
-  try {
-    const raw = await fs.readFile(filePath, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : fallback;
-  } catch {
-    return fallback;
-  }
+async function readJson(filename, fallback = []) {
+  const parsed = await readDataJson(filename, fallback);
+  return Array.isArray(parsed) ? parsed : fallback;
 }
 
-async function writeJson(filePath, data) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
+async function writeJson(filename, data) {
+  await writeDataJson(filename, data);
 }
 
 export async function POST(req) {

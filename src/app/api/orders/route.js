@@ -1,17 +1,9 @@
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
-
-const ORDERS_FILE = path.join(process.cwd(), "php-backend", "data", "orders.json");
+import { readDataJson, writeDataJson } from "@/lib/storage";
 
 async function readOrders() {
-  try {
-    const raw = await fs.readFile(ORDERS_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  const parsed = await readDataJson("orders.json", []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export async function GET() {
@@ -25,7 +17,6 @@ export async function PATCH(req) {
   const next = orders.map((o) =>
     o.id === body.id ? { ...o, status: body.status } : o
   );
-  await fs.mkdir(path.dirname(ORDERS_FILE), { recursive: true });
-  await fs.writeFile(ORDERS_FILE, JSON.stringify(next, null, 2), "utf8");
+  await writeDataJson("orders.json", next);
   return NextResponse.json({ updated: true });
 }

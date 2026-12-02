@@ -3982,3 +3982,31 @@ body {
     right: auto;
   }
 }
+
+
+/* Centered Route / Action Loading Circle */
+.aviorr-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aviorr-loader-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3.5px solid rgba(17, 17, 17, 0.14);
+  border-top-color: #111111;
+  animation: aviorr-spin 0.7s linear infinite;
+}
+
+@keyframes aviorr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

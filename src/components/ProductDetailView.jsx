@@ -274,6 +274,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                   } catch {
                     // ignore
                   }
+                  window.dispatchEvent(new Event("aviorr:nav-start"));
                   window.location.href = "/checkout?mode=direct";
                 }}
               >

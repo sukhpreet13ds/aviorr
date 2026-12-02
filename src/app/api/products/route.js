@@ -1,33 +1,17 @@
 import { NextResponse } from "next/server";
-import fs from "fs/promises";
-import path from "path";
-
-const DATA_FILE = path.join(process.cwd(), "php-backend", "data", "products.json");
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+import { readDataJson, saveUploadedImage, writeDataJson } from "@/lib/storage";
 
 async function readProducts() {
-  try {
-    const raw = await fs.readFile(DATA_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+  const parsed = await readDataJson("products.json", []);
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 async function writeProducts(list) {
-  await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(list, null, 2), "utf8");
+  await writeDataJson("products.json", list);
 }
 
 async function saveUploadedFile(file) {
-  if (!file || typeof file === "string" || !file.size) return null;
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const ext = path.extname(file.name || "") || ".png";
-  const filename = `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${ext}`;
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
-  return `/uploads/${filename}`;
+  return saveUploadedImage(file);
 }
 
 export async function GET(req) {
@@ -145,8 +129,9 @@ export async function POST(req) {
 }
 
 export async function PATCH(req) {
-  const contentType = req.headers.get("content-type") || "";
-  const isMultipart = contentType.includes("multipart/form-data");
+  try {
+    const contentType = req.headers.get("content-type") || "";
+    const isMultipart = contentType.includes("multipart/form-data");
 
   if (isMultipart) {
     const formData = await req.formData();
@@ -244,6 +229,12 @@ export async function PATCH(req) {
   }
   await writeProducts(next);
   return NextResponse.json({ product: updatedItem });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err.message || "Failed to update product" },
+      { status: 500 }
+    );
+  }
 }
 
 export async function DELETE(req) {

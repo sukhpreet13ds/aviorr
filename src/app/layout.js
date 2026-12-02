@@ -6,6 +6,7 @@ import "../app/admin/style/admin.css";
 import { CartProvider } from "@/context/CartContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import CartDrawer from "@/components/Cart/CartDrawer";
+import GlobalNavLoader from "@/components/PageLoader";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
       <body>
         <LanguageProvider>
           <CartProvider>
+            <GlobalNavLoader />
             {children}
             <CartDrawer />
           </CartProvider>

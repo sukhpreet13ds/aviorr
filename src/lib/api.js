@@ -7,12 +7,22 @@ export function getEndpoint(name) {
   return `/api/${name}`;
 }
 
+async function safeJson(res) {
+  const text = await res.text();
+  if (!text) return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { error: text.slice(0, 200) };
+  }
+}
+
 export async function fetchProducts(slug = "") {
   const base = getEndpoint("products");
   const url = slug ? `${base}?slug=${encodeURIComponent(slug)}` : base;
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) return slug ? null : [];
-  const data = await res.json();
+  const data = await safeJson(res);
   return slug ? data.product || null : data.products || [];
 }
 
@@ -21,7 +31,7 @@ export async function createProduct(formData) {
     method: "POST",
     body: formData,
   });
-  const data = await res.json();
+  const data = await safeJson(res);
   if (!res.ok) throw new Error(data.error || "Failed to save product");
   return data.product;
 }
@@ -37,7 +47,7 @@ export async function updateProduct(payload) {
           body: JSON.stringify(payload),
         }),
   });
-  const data = await res.json();
+  const data = await safeJson(res);
   if (!res.ok) throw new Error(data.error || "Failed to update product");
   return data.product;
 }
@@ -53,7 +63,7 @@ export async function deleteProduct(id) {
 export async function fetchCategories() {
   const res = await fetch(getEndpoint("categories"), { cache: "no-store" });
   if (!res.ok) return ["Car Diffusers", "Fragrances"];
-  const data = await res.json();
+  const data = await safeJson(res);
   return data.categories || ["Car Diffusers", "Fragrances"];
 }
 
@@ -63,7 +73,7 @@ export async function addCategory(name) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name }),
   });
-  const data = await res.json();
+  const data = await safeJson(res);
   return data.categories || [];
 }
 
@@ -73,7 +83,7 @@ export async function authRequest(payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const data = await res.json();
+  const data = await safeJson(res);
   if (!res.ok) throw new Error(data.error || "Authentication failed");
   return data;
 }
