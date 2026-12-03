@@ -194,6 +194,17 @@ export default function AdminShell({ title, children }) {
           </Link>
 
           <Link
+            href="/admin/subscribers"
+            className={`admin-nav-item ${
+              pathname === "/admin/subscribers" ? "is-active" : ""
+            }`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <FiUsers size={17} />
+            <span>Subscribers</span>
+          </Link>
+
+          <Link
             href="/admin/offers"
             className={`admin-nav-item ${
               pathname === "/admin/offers" ? "is-active" : ""

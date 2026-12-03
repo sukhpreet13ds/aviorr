@@ -29,6 +29,7 @@ function CheckoutContent() {
     [countryCode]
   );
 
+  const [loggedUser, setLoggedUser] = useState(null);
   const [customer, setCustomer] = useState({
     name: "",
     email: "",
@@ -37,6 +38,40 @@ function CheckoutContent() {
     city: "Dubai",
     address: "",
   });
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("aviorr_user");
+      if (!raw) return;
+      const u = JSON.parse(raw);
+      if (!u || !u.email) return;
+      setLoggedUser(u);
+
+      const matchedCountry = allCountries.find(
+        (c) =>
+          c.name.toLowerCase() === (u.country || "").trim().toLowerCase() ||
+          c.isoCode.toLowerCase() === (u.country || "").trim().toLowerCase()
+      );
+      const nextCode = matchedCountry ? matchedCountry.isoCode : "AE";
+      const nextStates = State.getStatesOfCountry(nextCode);
+      const matchedState = nextStates.find(
+        (s) => s.name.toLowerCase() === (u.city || "").trim().toLowerCase()
+      );
+      setCountryCode(nextCode);
+      setCustomer({
+        name: `${u.firstName || ""} ${u.lastName || ""}`.trim(),
+        email: u.email || "",
+        phone: `${u.countryCode || ""}${u.phone || ""}`.trim(),
+        country: matchedCountry ? matchedCountry.name : "United Arab Emirates",
+        city: matchedState
+          ? matchedState.name
+          : u.city || (nextCode === "AE" ? "Dubai" : nextStates[0]?.name || ""),
+        address: u.fullAddress || "",
+      });
+    } catch {
+      // ignore invalid localStorage
+    }
+  }, [allCountries]);
 
   useEffect(() => {
     if (cancelled && cancelledOrderId) {
@@ -113,8 +148,15 @@ function CheckoutContent() {
       <main className="cs-page">
         <div className="cs-container">
           <div className="cs-header">
-            <p className="auth-eyebrow">GUEST CHECKOUT</p>
+            <p className="auth-eyebrow">
+              {loggedUser ? "ACCOUNT CHECKOUT" : "GUEST CHECKOUT"}
+            </p>
             <h1>Delivery &amp; Payment</h1>
+            {loggedUser && (
+              <p style={{ fontSize: 13, color: "#555", marginTop: 6 }}>
+                Signed in as <strong>{loggedUser.email}</strong> — your saved delivery details are pre-filled (editable).
+              </p>
+            )}
             {cancelled && (
               <p className="auth-error" style={{ marginTop: 12 }}>
                 Payment was cancelled. You can retry below.

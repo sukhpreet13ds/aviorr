@@ -24,7 +24,7 @@ export const TRANSLATIONS = {
       title: "Crafted for Distinction",
       subtitle:
         "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
-      cta: "Discover more",
+      cta: "Aviorr Products",
     },
     sections: {
       shop: "Shop",

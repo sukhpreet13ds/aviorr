@@ -1,21 +1,21 @@
 [
   {
-    "id": "av588869",
-    "slug": "apex-prime-av588869",
-    "name": "APEX PRIME",
-    "category": "Fragrances",
-    "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4.5",
-    "reviewCount": 1,
-    "price": 99,
-    "originalPrice": 199,
-    "discountLabel": "50% OFF",
+    "id": "av-nexo-black",
+    "slug": "aviorr-nexo-black-smart-car-diffuser",
+    "name": "AVIORR NEXO BLACK",
+    "category": "Car Diffusers",
+    "notes": "CAR DIFFUSERS | SMART APP | 20ML",
+    "rating": "4.8",
+    "reviewCount": 0,
+    "price": 333,
+    "originalPrice": 333,
+    "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796205485889_nuont.jpeg",
+    "image": "/assets/product1.png",
     "gallery": [
-      "/uploads/prod_1796205485889_nuont.jpeg",
-      "/uploads/prod_1796208204199_br5gy.webp",
-      "/uploads/prod_1796208204201_r5mk4.webp"
+      "/assets/product1.png",
+      "/assets/product2.png",
+      "/assets/product3.png"
     ],
     "sizes": [
       {
@@ -23,18 +23,774 @@
         "price": ""
       }
     ],
-    "description": "Bergamot, Black Currant, Apple,  Lemon, Pink Pepper",
+    "description": "Experience a refined fragrance atmosphere with the AVIORR Nexo Black Smart Car Diffuser. Designed with smart app control, adjustable fragrance intensity and ambient lighting, it brings a personalised scent experience to your car or home.\n\nThe AVIORR Nexo Black is a smart aroma diffuser designed for convenient and controlled fragrance distribution. Connect the diffuser to the Scent Lab mobile app through Bluetooth to manage its operation, adjust misting intervals and customise your fragrance experience.",
     "bullets": [
-      "Pineapple",
-      "Patchouli",
-      "Moroccan Jasmine"
+      "Smart app control through Scent Lab (Bluetooth)",
+      "Adjustable fragrance intensity with three levels (Low, Medium, High)",
+      "Customisable operating schedules & misting/pause intervals",
+      "Ambient lighting with breathing effects, Vehicle Mode & Home Mode",
+      "Easy refillable 20ml oil bottle & Type-C powered operation",
+      "Includes: Nexo Black diffuser, Tuscan Smoke 20ml bottle, Type-C cable, warranty card & manual"
     ],
-    "specs": [],
-    "stock": 48,
-    "soldQty": 2,
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Nexo"
+      },
+      {
+        "label": "Colour",
+        "value": "Black"
+      },
+      {
+        "label": "Dimensions",
+        "value": "73 × 73 × 151 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "0.3 kg"
+      },
+      {
+        "label": "Power & Input",
+        "value": "5W · Type-C, 5V"
+      },
+      {
+        "label": "Oil Capacity",
+        "value": "20ml"
+      },
+      {
+        "label": "Coverage",
+        "value": "10–50 m²"
+      },
+      {
+        "label": "Connectivity & App",
+        "value": "Bluetooth · Scent Lab"
+      },
+      {
+        "label": "Included Fragrance",
+        "value": "Tuscan Smoke"
+      },
+      {
+        "label": "Warranty",
+        "value": "12 months"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-nexo-white",
+    "slug": "aviorr-nexo-white-smart-car-diffuser",
+    "name": "AVIORR NEXO WHITE",
+    "category": "Car Diffusers",
+    "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
+    "rating": "4",
+    "reviewCount": 0,
+    "price": 333,
+    "originalPrice": 333,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301995412_q2ybk.jpg",
+    "gallery": [
+      "/uploads/prod_1796301995412_q2ybk.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "Bring a clean and elegant fragrance experience to your surroundings with the AVIORR Nexo White Smart Car Diffuser. Featuring Bluetooth app connectivity, adjustable scent intensity and ambient lighting, it combines modern design with convenient fragrance control.\r\n\r\nThe AVIORR Nexo White combines a minimalist white finish with intelligent fragrance technology. Using the Scent Lab app, you can manage the diffuser, customise its operating schedule, switch lighting effects and select your preferred fragrance intensity.",
+    "bullets": [
+      "Bluetooth connectivity with Scent Lab app",
+      "Three adjustable fragrance intensity levels (Low, Medium, High)",
+      "Custom fragrance schedules & adjustable misting/pause intervals",
+      "Ambient breathing light effects, Vehicle Mode & Home Mode",
+      "Refillable 20ml fragrance bottle & Type-C power connection",
+      "Includes: Nexo White diffuser, White Haven 20ml bottle, Type-C cable, warranty card & manual"
+    ],
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Nexo"
+      },
+      {
+        "label": "Colour",
+        "value": "White"
+      },
+      {
+        "label": "Dimensions",
+        "value": "73 × 73 × 151 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "0.3 kg"
+      },
+      {
+        "label": "Power & Input",
+        "value": "5W · Type-C, 5V"
+      },
+      {
+        "label": "Oil Capacity",
+        "value": "20ml"
+      },
+      {
+        "label": "Coverage",
+        "value": "10–50 m²"
+      },
+      {
+        "label": "Connectivity & App",
+        "value": "Bluetooth · Scent Lab"
+      },
+      {
+        "label": "Included Fragrance",
+        "value": "White Haven"
+      },
+      {
+        "label": "Warranty",
+        "value": "12 months"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-onyx-black",
+    "slug": "aviorr-onyx-black-smart-car-diffuser",
+    "name": "AVIORR ONYX BLACK",
+    "category": "Car Diffusers",
+    "notes": "CAR DIFFUSERS | SMART APP | 20ML",
+    "rating": "4.7",
+    "reviewCount": 0,
+    "price": 288,
+    "originalPrice": 288,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/assets/product3.png",
+    "gallery": [
+      "/assets/product3.png",
+      "/assets/product1.png",
+      "/assets/productnew.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "Enjoy a personalised fragrance experience with the AVIORR Onyx Black Smart Car Diffuser. Its compact design, smart Bluetooth control and adjustable scent settings make it a practical addition to your car or home.\n\nConnect through the Scent Lab app to control the device, adjust fragrance intensity, schedule operation and manage lighting effects. With its refillable 20ml bottle and convenient Type-C power connection, the Onyx Black offers an easy-to-manage fragrance solution.",
+    "bullets": [
+      "Smart Bluetooth app connectivity via Scent Lab",
+      "Three adjustable fragrance intensity levels",
+      "Customisable operating schedules & misting/pause times",
+      "Ambient lighting with breathing effects, Vehicle Mode & Home Mode",
+      "Easy-to-refill 20ml oil bottle & Type-C powered operation",
+      "Includes: Onyx Black diffuser, Apex Prime 20ml bottle, Type-C cable, warranty card & manual"
+    ],
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Onyx"
+      },
+      {
+        "label": "Colour",
+        "value": "Black"
+      },
+      {
+        "label": "Dimensions",
+        "value": "73 × 73 × 151 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "0.33 kg"
+      },
+      {
+        "label": "Power & Input",
+        "value": "5W · Type-C, 5V"
+      },
+      {
+        "label": "Oil Capacity",
+        "value": "20ml"
+      },
+      {
+        "label": "Coverage",
+        "value": "10–50 m²"
+      },
+      {
+        "label": "Connectivity & App",
+        "value": "Bluetooth · Scent Lab"
+      },
+      {
+        "label": "Included Fragrance",
+        "value": "Apex Prime"
+      },
+      {
+        "label": "Warranty",
+        "value": "12 months"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-onyx-silver",
+    "slug": "aviorr-onyx-silver-smart-car-diffuser",
+    "name": "AVIORR ONYX SILVER",
+    "category": "Car Diffusers",
+    "notes": "CAR DIFFUSERS | SMART APP | 20ML",
+    "rating": "4.7",
+    "reviewCount": 0,
+    "price": 288,
+    "originalPrice": 288,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/assets/productnew.jpg",
+    "gallery": [
+      "/assets/productnew.jpg",
+      "/assets/product2.png",
+      "/assets/product3.png"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "Add a sophisticated touch to your car or home with the AVIORR Onyx Silver Smart Car Diffuser. Featuring intelligent scent control, adjustable fragrance intensity and elegant ambient lighting, it offers a personalised aroma experience.\n\nWith Bluetooth connectivity and the Scent Lab mobile app, you can manage the diffuser, switch between operating modes and control ambient lighting.",
+    "bullets": [
+      "Bluetooth app control through Scent Lab",
+      "Three adjustable fragrance intensity levels",
+      "Customisable operating schedules & adjustable misting/pause intervals",
+      "Ambient lighting effects, Vehicle Mode & Home Mode",
+      "Refillable 20ml fragrance bottle & Type-C power connection",
+      "Includes: Onyx Silver diffuser, Midnight Ember 20ml bottle, Type-C cable, warranty card & manual"
+    ],
+    "specs": [
+      {
+        "label": "Model",
+        "value": "Onyx"
+      },
+      {
+        "label": "Colour",
+        "value": "Silver"
+      },
+      {
+        "label": "Dimensions",
+        "value": "73 × 73 × 151 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "0.33 kg"
+      },
+      {
+        "label": "Power & Input",
+        "value": "5W · Type-C, 5V"
+      },
+      {
+        "label": "Oil Capacity",
+        "value": "20ml"
+      },
+      {
+        "label": "Coverage",
+        "value": "10–50 m²"
+      },
+      {
+        "label": "Connectivity & App",
+        "value": "Bluetooth · Scent Lab"
+      },
+      {
+        "label": "Included Fragrance",
+        "value": "Midnight Ember"
+      },
+      {
+        "label": "Warranty",
+        "value": "12 months"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-white-haven",
+    "slug": "aviorr-white-haven-aroma-oil-refill",
+    "name": "AVIORR WHITE HAVEN",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301409912_8u5xq.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301409912_8u5xq.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A fresh and elegant fragrance blending crisp white tea, refreshing citrus and delicate floral notes for a clean and soothing aroma.\r\n\r\nIt opens with crisp white tea, bergamot, apple and cucumber, develops into a soft floral blend of white rose, jasmine, aloe and fig, and finishes warmly with cedarwood, sandalwood and musk.",
+    "bullets": [
+      "Top Notes: White tea, bergamot, crisp apple, cucumber",
+      "Middle Notes: White rose, jasmine, aloe, fig",
+      "Base Notes: Cedarwood, sandalwood, musk"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-tuscan-smoke",
+    "slug": "aviorr-tuscan-smoke-aroma-oil-refill",
+    "name": "AVIORR TUSCAN SMOKE",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "5",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301457937_vvup4.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301457937_vvup4.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A bold and distinctive fragrance combining juicy raspberry, warm saffron and aromatic thyme with rich leather and woody undertones.\r\n\r\nFrankincense and jasmine create an aromatic floral heart, while leather, suede and woody notes deliver a rich, warm and lasting character.",
+    "bullets": [
+      "Top Notes: Raspberry, saffron, thyme",
+      "Middle Notes: Frankincense, jasmine",
+      "Base Notes: Leather, suede, woody notes"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-midnight-ember",
+    "slug": "aviorr-midnight-ember-aroma-oil-refill",
+    "name": "AVIORR MIDNIGHT EMBER",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301517117_mit4a.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301517117_mit4a.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A warm and luxurious fragrance featuring delicate rose, juicy apricot and patchouli, complemented by rich amber, vanilla, musk and oud.\r\n\r\nIts heart blends frankincense, raspberry and leather, while the base of amber, vanilla, musk and oud adds warmth, depth and sophistication.",
+    "bullets": [
+      "Top Notes: Rose, apricot, patchouli",
+      "Middle Notes: Frankincense, raspberry, leather",
+      "Base Notes: Amber, vanilla, musk, oud"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-apex-prime",
+    "slug": "aviorr-apex-prime-aroma-oil-refill",
+    "name": "AVIORR APEX PRIME",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4.5",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 149,
+    "discountLabel": "34% OFF",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301228001_bdwkn.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301228001_bdwkn.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A bold and modern fragrance blending fresh bergamot, blackcurrant and crisp apple with warm woods, patchouli and musk.\r\n\r\nPineapple, patchouli and Moroccan jasmine form the heart, settling into a warm base of birch, musk, oak moss and cedarwood.",
+    "bullets": [
+      "Top Notes: Bergamot, blackcurrant, apple, lemon, pink pepper",
+      "Middle Notes: Pineapple, patchouli, Moroccan jasmine",
+      "Base Notes: Birch, musk, oak moss, cedarwood"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": true,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-velvet-dawn",
+    "slug": "aviorr-velvet-dawn-aroma-oil-refill",
+    "name": "AVIORR VELVET DAWN",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301553149_42x7m.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301553149_42x7m.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A fresh and delicate fragrance combining green apple, bergamot and mandarin with soft florals, warm musk and elegant vetiver.\r\n\r\nJasmine sambac, magnolia, rose and hyacinth create a floral heart, while musk, vanilla, patchouli and vetiver provide a smooth and warm finish.",
+    "bullets": [
+      "Top Notes: Green apple, bergamot, mandarin, ivy",
+      "Middle Notes: Jasmine sambac, magnolia, rose, hyacinth",
+      "Base Notes: Musk, vanilla, patchouli, vetiver"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": false,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-spiced-silk",
+    "slug": "aviorr-spiced-silk-aroma-oil-refill",
+    "name": "AVIORR SPICED SILK",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | 20ML | MADE IN DUBAI",
+    "rating": "4.7",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/assets/product2-2.png",
+    "gallery": [
+      "/assets/product2-2.png",
+      "/assets/product2-1.png"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A rich and expressive fragrance combining juicy plum, neroli and star anise with delicate florals, amber and musk.\n\nIts heart features jasmine, rose, orange blossom and cashmere, while amber and musk form a warm and elegant finish.",
+    "bullets": [
+      "Top Notes: Plum, neroli, star anise, cardamom, green notes",
+      "Middle Notes: Jasmine, rose, orange blossom, cashmere",
+      "Base Notes: Amber, musk"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": false,
+    "isPopular": false,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-golden-noir",
+    "slug": "aviorr-golden-noir-aroma-oil-refill",
+    "name": "AVIORR GOLDEN NOIR",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "5",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301599254_qxkvg.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301599254_qxkvg.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A warm and luxurious fragrance featuring saffron and jasmine, enriched with amberwood, ambergris and hedione.\r\n\r\nBuilt around warm amber accords and elegant aromatic notes, Golden Noir finishes with fir resin, cedar, sugar and oakmoss.",
+    "bullets": [
+      "Top Notes: Saffron, jasmine",
+      "Middle Notes: Amberwood, ambergris, hedione",
+      "Base Notes: Fir resin, cedar, sugar, oakmoss"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": false,
+    "isPopular": true,
+    "status": "Active",
+    "reviews": []
+  },
+  {
+    "id": "av-desert-rain",
+    "slug": "aviorr-desert-rain-aroma-oil-refill",
+    "name": "AVIORR DESERT RAIN",
+    "category": "Fragrances",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4",
+    "reviewCount": 0,
+    "price": 99,
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
+    "image": "/uploads/prod_1796301621081_pbhir.jpeg",
+    "gallery": [
+      "/uploads/prod_1796301621081_pbhir.jpeg"
+    ],
+    "sizes": [
+      {
+        "label": "20ml",
+        "price": ""
+      }
+    ],
+    "description": "A refreshing yet earthy fragrance blending bergamot, pink pepper and davana with aromatic woods, rosemary and warm musk.\r\n\r\nA heart of agarwood, rosemary and white amber adds aromatic depth and warmth, finishing with leather, Haitian vetiver and musk.",
+    "bullets": [
+      "Top Notes: Bergamot, pink pepper, davana",
+      "Middle Notes: Agarwood, rosemary, white amber",
+      "Base Notes: Leather, Haitian vetiver, musk"
+    ],
+    "specs": [
+      {
+        "label": "Brand",
+        "value": "AVIORR"
+      },
+      {
+        "label": "Type",
+        "value": "Aroma Oil Refill"
+      },
+      {
+        "label": "Volume",
+        "value": "20ml"
+      },
+      {
+        "label": "Origin",
+        "value": "Made in Dubai"
+      },
+      {
+        "label": "Suitable For",
+        "value": "Compatible AVIORR scent diffusers"
+      }
+    ],
+    "stock": 50,
+    "soldQty": 0,
+    "enableReview": true,
+    "isFeatured": false,
+    "isPopular": false,
     "status": "Active",
     "reviews": []
   }

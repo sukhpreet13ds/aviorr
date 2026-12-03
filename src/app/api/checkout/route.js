@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { readDataJson, writeDataJson } from "@/lib/storage";
+import { sendOrderEmails } from "@/lib/brevo";
 
 const USERS_FILE = "users.json";
 const ORDERS_FILE = "orders.json";
@@ -268,6 +269,19 @@ export async function PATCH(req) {
           return u;
         });
         await writeJson(USERS_FILE, updatedUsers);
+
+        // Send Brevo order confirmation to customer & alert to admin
+        if (!matchedOrder.emailSent) {
+          try {
+            await sendOrderEmails(matchedOrder);
+            const withEmailFlag = updatedOrders.map((o) =>
+              o.id === resolvedOrderId ? { ...o, emailSent: true } : o
+            );
+            await writeJson(ORDERS_FILE, withEmailFlag);
+          } catch {
+            // Do not fail order verification if email service has a transient error
+          }
+        }
       }
 
       return NextResponse.json({ ok: true, paid: true, order: matchedOrder });

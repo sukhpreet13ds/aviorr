@@ -74,11 +74,29 @@ export default function AdminSettingsPage() {
 
       <form
         className="admin-form-card"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          setOfferSubject("");
-          setOfferBody("");
-          showToast("Customer email notification sent (ready for backend).");
+          if (!emailNotifications) {
+            showToast("Enable customer email notifications first.");
+            return;
+          }
+          try {
+            const res = await fetch("/api/broadcast", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                subject: offerSubject,
+                message: offerBody,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to send");
+            setOfferSubject("");
+            setOfferBody("");
+            showToast(data.message || "Customer email notification sent via Brevo.");
+          } catch (err) {
+            showToast(err.message || "Failed to send broadcast emails.");
+          }
         }}
       >
         <h2>Customer Email Notifications</h2>

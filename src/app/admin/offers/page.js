@@ -208,11 +208,25 @@ export default function AdminOffersPage() {
       {/* 4. Send Offer Email Notification */}
       <form
         className="admin-form-card"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
-          setNotifySubject("");
-          setNotifyBody("");
-          showToast("Offer notification queued for all registered customers.");
+          try {
+            const res = await fetch("/api/broadcast", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                subject: notifySubject,
+                message: notifyBody,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Failed to send");
+            setNotifySubject("");
+            setNotifyBody("");
+            showToast(data.message || "Offer emails sent to all customers.");
+          } catch (err) {
+            showToast(err.message || "Failed to send offer emails.");
+          }
         }}
       >
         <h2>Send Offer Notification to Customers</h2>

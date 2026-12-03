@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiUpload } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
 
 export default function AdminWebsiteSettingsPage() {
   const [savedMsg, setSavedMsg] = useState("");
+  const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
     heroTitle: "Crafted for the Road",
     heroSubtitle:
@@ -21,16 +22,55 @@ export default function AdminWebsiteSettingsPage() {
   });
 
   const [machines, setMachines] = useState([
-    { name: "Aviorr Nexo", subName: "Matte Titanium", price: "AED 499.00", productId: "apex-prime-av101", image: "/assets/product1.png" },
-    { name: "Aviorr Onyx", subName: "Obsidian Black", price: "AED 549.00", productId: "midnight-ember-av102", image: "/assets/product2.png" },
-    { name: "Aviorr Nexo Pro", subName: "Brushed Rose Gold", price: "AED 649.00", productId: "white-haven-av103", image: "/assets/product3.png" },
-    { name: "Aviorr Onyx Carbon", subName: "Forged Carbon", price: "AED 699.00", productId: "golden-noir-av104", image: "/assets/productnew.jpg" },
+    { name: "AVIORR Nexo Black", subName: "Smart Car Diffuser", price: "AED 333.00", productId: "aviorr-nexo-black-smart-car-diffuser", image: "/assets/product1.png" },
+    { name: "AVIORR Nexo White", subName: "Smart Car Diffuser", price: "AED 333.00", productId: "aviorr-nexo-white-smart-car-diffuser", image: "/assets/product2.png" },
+    { name: "AVIORR Onyx Black", subName: "Smart Car Diffuser", price: "AED 288.00", productId: "aviorr-onyx-black-smart-car-diffuser", image: "/assets/product3.png" },
+    { name: "AVIORR Onyx Silver", subName: "Smart Car Diffuser", price: "AED 288.00", productId: "aviorr-onyx-silver-smart-car-diffuser", image: "/assets/productnew.jpg" },
   ]);
+  const [machineFiles, setMachineFiles] = useState({});
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    fetch("/api/website-settings", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.settings) return;
+        const { machines: loadedMachines, ...rest } = d.settings;
+        setForm((prev) => ({ ...prev, ...rest }));
+        if (Array.isArray(loadedMachines) && loadedMachines.length === 4) {
+          setMachines(loadedMachines);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSavedMsg("Website settings saved (ready for backend integration).");
-    setTimeout(() => setSavedMsg(""), 3000);
+    setSaving(true);
+    try {
+      const fd = new FormData();
+      fd.append("settings", JSON.stringify({ ...form, machines }));
+      Object.entries(machineFiles).forEach(([idx, file]) => {
+        if (file) fd.append(`machineImage_${idx}`, file);
+      });
+
+      const res = await fetch("/api/website-settings", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save website settings");
+      if (data.settings?.machines) {
+        setMachines(data.settings.machines);
+      }
+      setMachineFiles({});
+      setSavedMsg("Website settings saved successfully!");
+      setTimeout(() => setSavedMsg(""), 3000);
+    } catch (err) {
+      setSavedMsg(err.message || "Failed to save website settings.");
+      setTimeout(() => setSavedMsg(""), 3000);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -169,6 +209,7 @@ export default function AdminWebsiteSettingsPage() {
                       const f = e.target.files?.[0];
                       if (f) {
                         const url = URL.createObjectURL(f);
+                        setMachineFiles((prev) => ({ ...prev, [idx]: f }));
                         setMachines((prev) =>
                           prev.map((x, i) => (i === idx ? { ...x, image: url } : x))
                         );
@@ -225,8 +266,8 @@ export default function AdminWebsiteSettingsPage() {
           </div>
         </div>
 
-        <button type="submit" className="auth-submit-btn admin-save-product-btn">
-          Save Website Settings
+        <button type="submit" disabled={saving} className="auth-submit-btn admin-save-product-btn">
+          {saving ? "Saving..." : "Save Website Settings"}
         </button>
       </form>
     </AdminShell>

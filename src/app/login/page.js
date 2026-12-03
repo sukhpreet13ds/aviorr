@@ -35,29 +35,46 @@ export default function LoginPage() {
     }
   };
 
-  const handleSendOtp = (e) => {
+  const handleSendOtp = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     if (!forgotEmail.trim()) {
       setErrorMsg("Please enter your account email.");
       return;
     }
-    setStatusMsg(`Verification OTP sent to ${forgotEmail}.`);
-    setMode("forgot-otp");
+    try {
+      const res = await authRequest({
+        action: "send_reset_otp",
+        email: forgotEmail.trim(),
+      });
+      setStatusMsg(res.message || `6-digit verification code sent to ${forgotEmail}.`);
+      setMode("forgot-otp");
+    } catch (err) {
+      setErrorMsg(err.message || "Failed to send verification code.");
+    }
   };
 
-  const handleVerifyOtp = (e) => {
+  const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setErrorMsg("");
-    if (otp.trim().length < 4) {
-      setErrorMsg("Please enter the verification code sent to your email.");
+    if (otp.trim().length < 6) {
+      setErrorMsg("Please enter the 6-digit verification code sent to your email.");
       return;
     }
-    setStatusMsg("OTP verified. Please set your new password.");
-    setMode("forgot-reset");
+    try {
+      await authRequest({
+        action: "verify_reset_otp",
+        email: forgotEmail.trim(),
+        code: otp.trim(),
+      });
+      setStatusMsg("Verification code confirmed. Please set your new password.");
+      setMode("forgot-reset");
+    } catch (err) {
+      setErrorMsg(err.message || "Invalid verification code.");
+    }
   };
 
-  const handleResetPassword = (e) => {
+  const handleResetPassword = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     if (!PASSWORD_REGEX.test(newPassword)) {
@@ -70,11 +87,21 @@ export default function LoginPage() {
       setErrorMsg("New password and confirm password do not match.");
       return;
     }
-    setOtp("");
-    setNewPassword("");
-    setConfirmNewPassword("");
-    setStatusMsg("Password updated successfully. Please login with your new password.");
-    setMode("login");
+    try {
+      await authRequest({
+        action: "reset_password",
+        email: forgotEmail.trim(),
+        code: otp.trim(),
+        newPassword,
+      });
+      setOtp("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+      setStatusMsg("Password updated successfully. Please login with your new password.");
+      setMode("login");
+    } catch (err) {
+      setErrorMsg(err.message || "Failed to reset password.");
+    }
   };
 
   return (

@@ -1,0 +1,42 @@
+{
+  "heroTitle": "Crafted for the Road",
+  "heroSubtitle": "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
+  "heroVideoName": "/assets/hero-vide.mp4",
+  "phone": "+971 4 123 4567",
+  "email": "support@aviorr.com",
+  "address": "Aviorr Fragrance House, Dubai, United Arab Emirates",
+  "facebook": "https://facebook.com/aviorr",
+  "instagram": "https://instagram.com/aviorr",
+  "youtube": "https://youtube.com/aviorr",
+  "whatsapp": "https://wa.me/97141234567",
+  "machines": [
+    {
+      "name": "AVIORR Nexo Black",
+      "subName": "Smart Car Diffuser",
+      "price": "AED 333.00",
+      "productId": "aviorr-nexo-black-smart-car-diffuser",
+      "image": "/assets/product1.png"
+    },
+    {
+      "name": "AVIORR Nexo White",
+      "subName": "Smart Car Diffuser",
+      "price": "AED 333.00",
+      "productId": "aviorr-nexo-white-smart-car-diffuser",
+      "image": "/uploads/prod_1796302423235_gktet.jpeg"
+    },
+    {
+      "name": "AVIORR Onyx Black",
+      "subName": "Smart Car Diffuser",
+      "price": "AED 288.00",
+      "productId": "aviorr-onyx-black-smart-car-diffuser",
+      "image": "/assets/product3.png"
+    },
+    {
+      "name": "AVIORR Onyx Silver",
+      "subName": "Smart Car Diffuser",
+      "price": "AED 288.00",
+      "productId": "aviorr-onyx-silver-smart-car-diffuser",
+      "image": "/assets/productnew.jpg"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiFacebook, FiInstagram, FiYoutube } from "react-icons/fi";
@@ -8,6 +9,35 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
   const { t } = useLanguage();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [newsletterMsg, setNewsletterMsg] = useState("");
+  const [newsletterErr, setNewsletterErr] = useState(false);
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!email) return;
+    setSubmitting(true);
+    setNewsletterMsg("");
+    setNewsletterErr(false);
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Subscription failed");
+      setNewsletterMsg(data.message || "Subscribed successfully!");
+      setNewsletterEmail("");
+    } catch (err) {
+      setNewsletterErr(true);
+      setNewsletterMsg(err.message || "Could not subscribe.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -71,17 +101,31 @@ export default function Footer() {
           <h3>{t.footer.newsletter}</h3>
           <form
             className="footer-newsletter-form"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubscribe}
           >
             <input
               type="email"
+              required
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder={t.footer.emailPlaceholder}
               aria-label={t.footer.emailPlaceholder}
             />
-            <button type="submit" aria-label="Subscribe">
+            <button type="submit" disabled={submitting} aria-label="Subscribe">
               <FiArrowRight size={16} />
             </button>
           </form>
+          {newsletterMsg && (
+            <p
+              style={{
+                marginTop: 8,
+                fontSize: 12,
+                color: newsletterErr ? "#f87171" : "#DFA080",
+              }}
+            >
+              {newsletterMsg}
+            </p>
+          )}
         </div>
       </div>
 

@@ -26,6 +26,9 @@ export default function RegisterPage() {
   });
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [step, setStep] = useState("form"); // "form" | "verify"
+  const [otpCode, setOtpCode] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -48,15 +51,44 @@ export default function RegisterPage() {
       return;
     }
 
+    setSubmitting(true);
     try {
-      const res = await authRequest({ action: "register", ...form });
+      const res = await authRequest({ action: "send_register_otp", ...form });
+      setSuccessMsg(
+        res.message || `6-digit verification code sent to ${form.email}.`
+      );
+      setStep("verify");
+    } catch (err) {
+      setErrorMsg(err.message || "Failed to send verification code.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setSuccessMsg("");
+    if (otpCode.trim().length !== 6) {
+      setErrorMsg("Please enter the 6-digit verification code from your email.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await authRequest({
+        action: "verify_register_otp",
+        email: form.email,
+        code: otpCode.trim(),
+      });
       localStorage.setItem("aviorr_user", JSON.stringify(res.user));
-      setSuccessMsg("Registration successful! Redirecting to your account...");
+      setSuccessMsg("Email verified & registration successful! Redirecting...");
       setTimeout(() => {
         window.location.href = "/account";
       }, 900);
     } catch (err) {
-      setErrorMsg(err.message || "Registration failed.");
+      setErrorMsg(err.message || "Invalid verification code.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -71,7 +103,8 @@ export default function RegisterPage() {
           {errorMsg && <p className="auth-error">{errorMsg}</p>}
           {successMsg && <p className="auth-success">{successMsg}</p>}
 
-          <form onSubmit={handleSubmit} className="auth-form">
+          {step === "form" ? (
+            <form onSubmit={handleSubmit} className="auth-form">
             <div className="auth-grid-2">
               <div className="auth-field">
                 <label htmlFor="reg-first-name">First Name</label>
@@ -211,10 +244,50 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <button type="submit" className="auth-submit-btn">
-              Submit
+            <button type="submit" disabled={submitting} className="auth-submit-btn">
+              {submitting ? "Sending Code..." : "Send Verification Code"}
             </button>
           </form>
+          ) : (
+            <form onSubmit={handleVerifyOtp} className="auth-form">
+              <div className="auth-field">
+                <label htmlFor="reg-otp">6-Digit Verification Code sent to {form.email}</label>
+                <input
+                  id="reg-otp"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  required
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
+                  placeholder="Enter 6-digit code"
+                />
+              </div>
+              <button type="submit" disabled={submitting} className="auth-submit-btn">
+                {submitting ? "Verifying..." : "Verify & Create Account"}
+              </button>
+              <button
+                type="button"
+                className="auth-link-btn"
+                onClick={handleSubmit}
+                disabled={submitting}
+              >
+                Resend Verification Code
+              </button>
+              <button
+                type="button"
+                className="auth-link-btn"
+                onClick={() => {
+                  setStep("form");
+                  setOtpCode("");
+                  setErrorMsg("");
+                  setSuccessMsg("");
+                }}
+              >
+                Edit Registration Details
+              </button>
+            </form>
+          )}
 
           <p className="auth-switch-text">
             Already have an account? <Link href="/login">Login</Link>

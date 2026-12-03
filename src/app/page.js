@@ -224,6 +224,7 @@ export default function Home() {
   const scentsRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [catalogProducts, setCatalogProducts] = useState([]);
+  const [showcaseMachines, setShowcaseMachines] = useState(PRODUCTS);
   const { addToCart, setCartOpen } = useCart();
   const { lang, t } = useLanguage();
 
@@ -231,6 +232,26 @@ export default function Home() {
     fetchProducts().then((list) =>
       setCatalogProducts(list.filter((p) => (p.status || "Active") === "Active"))
     );
+    fetch("/api/website-settings", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        const ms = d?.settings?.machines;
+        if (Array.isArray(ms) && ms.length === 4) {
+          const delays = ["0.05s", "0.15s", "0.25s", "0.35s"];
+          setShowcaseMachines(
+            ms.map((m, i) => ({
+              images: [m.image || PRODUCTS[i]?.images?.[0] || "/assets/product1.png"],
+              alt: m.name || PRODUCTS[i]?.alt,
+              name: m.name || PRODUCTS[i]?.name,
+              finish: m.subName || PRODUCTS[i]?.finish,
+              price: m.price || PRODUCTS[i]?.price,
+              slug: m.productId || PRODUCTS[i]?.slug,
+              delay: delays[i] || "0.05s",
+            }))
+          );
+        }
+      })
+      .catch(() => {});
   }, []);
   const [scentsCanPrev, setScentsCanPrev] = useState(false);
   const [scentsCanNext, setScentsCanNext] = useState(true);
@@ -363,9 +384,9 @@ export default function Home() {
           </button>
 
           <div ref={showcaseRef} className="hero-products-showcase">
-            {PRODUCTS.map((product, idx) => (
+            {showcaseMachines.map((product, idx) => (
               <div
-                key={product.alt}
+                key={`${product.alt}-${idx}`}
                 className={`hero-product-card ${
                   showProducts ? "animate__animated animate__fadeInUp" : "is-hidden"
                 }`}
