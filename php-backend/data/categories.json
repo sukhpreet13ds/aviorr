@@ -1,4 +1,10 @@
 [
-  "Car Diffusers",
-  "Fragrances"
+  {
+    "name": "Car Diffusers",
+    "image": "/uploads/prod_1796464527283_berec.webp"
+  },
+  {
+    "name": "Fragrances",
+    "image": "/uploads/prod_1796464651055_8pfuj.webp"
+  }
 ]

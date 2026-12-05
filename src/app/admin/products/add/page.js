@@ -50,6 +50,8 @@ function AddOrEditProductForm() {
 
   const [isFeatured, setIsFeatured] = useState(false);
   const [isPopular, setIsPopular] = useState(false);
+  const [showInMegaMenu, setShowInMegaMenu] = useState(false);
+  const [showInEightFragrances, setShowInEightFragrances] = useState(true);
   const [enableReview, setEnableReview] = useState(true);
   const [ratingValue, setRatingValue] = useState("4.5");
 
@@ -82,6 +84,8 @@ function AddOrEditProductForm() {
       );
       setIsFeatured(Boolean(found.isFeatured));
       setIsPopular(Boolean(found.isPopular));
+      setShowInMegaMenu(Boolean(found.showInMegaMenu));
+      setShowInEightFragrances(found.showInEightFragrances !== false);
       setEnableReview(found.enableReview !== false);
       setRatingValue(String(found.rating || "4.5"));
 
@@ -156,6 +160,11 @@ function AddOrEditProductForm() {
       fd.append("enableReview", String(enableReview));
       fd.append("isFeatured", String(isFeatured));
       fd.append("isPopular", String(isPopular));
+      fd.append("showInMegaMenu", String(showInMegaMenu));
+      fd.append(
+        "showInEightFragrances",
+        String(category === "Fragrances" ? showInEightFragrances : false)
+      );
       fd.append("bullets", JSON.stringify(bullets.filter(Boolean)));
       fd.append("specs", JSON.stringify(specs.filter((s) => s.label && s.value)));
       fd.append("sizes", JSON.stringify(compiledSizes));
@@ -176,6 +185,11 @@ function AddOrEditProductForm() {
 
       if (editId) {
         const updated = await updateProduct(fd);
+        if (updated?.image) {
+          setMainImageUrl(updated.image);
+          setMainImagePreview(updated.image);
+        }
+        setMainImageFile(null);
         if (updated && Array.isArray(updated.gallery)) {
           const minis = updated.gallery.slice(1).filter(Boolean);
           setMiniItems(minis.map((u) => ({ type: "url", url: u, preview: u })));
@@ -434,13 +448,14 @@ function AddOrEditProductForm() {
               <span>Upload Main Image</span>
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,.webp"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) {
                     setMainImageFile(f);
                     setMainImagePreview(URL.createObjectURL(f));
                   }
+                  e.target.value = "";
                 }}
               />
             </label>
@@ -465,7 +480,7 @@ function AddOrEditProductForm() {
               <span>Add Mini Images</span>
               <input
                 type="file"
-                accept="image/*"
+                accept="image/*,.webp"
                 multiple
                 onChange={(e) => {
                   const files = Array.from(e.target.files || []);
@@ -635,6 +650,26 @@ function AddOrEditProductForm() {
             />
             <span>Show in Popular Products</span>
           </label>
+
+          <label className="admin-toggle-card">
+            <input
+              type="checkbox"
+              checked={showInMegaMenu}
+              onChange={(e) => setShowInMegaMenu(e.target.checked)}
+            />
+            <span>Show in Mega Menu</span>
+          </label>
+
+          {category === "Fragrances" && (
+            <label className="admin-toggle-card">
+              <input
+                type="checkbox"
+                checked={showInEightFragrances}
+                onChange={(e) => setShowInEightFragrances(e.target.checked)}
+              />
+              <span>Show in EIGHT FRAGRANCES Section</span>
+            </label>
+          )}
 
           <label className="admin-toggle-card">
             <input

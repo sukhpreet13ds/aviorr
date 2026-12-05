@@ -67,14 +67,37 @@ export async function fetchCategories() {
   return data.categories || ["Car Diffusers", "Fragrances"];
 }
 
-export async function addCategory(name) {
+export async function fetchCategoryDetails() {
+  const res = await fetch(getEndpoint("categories"), { cache: "no-store" });
+  if (!res.ok) {
+    return [
+      { name: "Car Diffusers", image: "/assets/product1.png" },
+      { name: "Fragrances", image: "/assets/product2.png" },
+    ];
+  }
+  const data = await safeJson(res);
+  return (
+    data.categoryDetails ||
+    (data.categories || ["Car Diffusers", "Fragrances"]).map((name) => ({
+      name,
+      image: "/assets/productnew.jpg",
+    }))
+  );
+}
+
+export async function addCategory(payload) {
+  const isFormData = typeof FormData !== "undefined" && payload instanceof FormData;
   const res = await fetch(getEndpoint("categories"), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name }),
+    ...(isFormData
+      ? { body: payload }
+      : {
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: payload }),
+        }),
   });
   const data = await safeJson(res);
-  return data.categories || [];
+  return data.categoryDetails || data.categories || [];
 }
 
 export async function authRequest(payload) {

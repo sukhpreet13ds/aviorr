@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiPlus, FiTrash2, FiUpload } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
 import { formatINR } from "@/data/products";
-import { addCategory, fetchCategories, fetchProducts } from "@/lib/api";
+import { addCategory, fetchCategoryDetails, fetchProducts } from "@/lib/api";
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState(["Car Diffusers", "Fragrances"]);
+  const [categoryDetails, setCategoryDetails] = useState([
+    { name: "Car Diffusers", image: "/assets/product1.png" },
+    { name: "Fragrances", image: "/assets/product2.png" },
+  ]);
   const [productRows, setProductRows] = useState([]);
   const [newCat, setNewCat] = useState("");
+  const [newCatFile, setNewCatFile] = useState(null);
   const [activeFilter, setActiveFilter] = useState("ALL");
 
   useEffect(() => {
-    fetchCategories().then(setCategories);
+    fetchCategoryDetails().then(setCategoryDetails);
     fetchProducts().then(setProductRows);
   }, []);
 
@@ -21,18 +25,37 @@ export default function AdminCategoriesPage() {
     e.preventDefault();
     const trimmed = newCat.trim();
     if (!trimmed) return;
-    if (!categories.includes(trimmed)) {
-      setCategories((prev) => [...prev, trimmed]);
+    if (!categoryDetails.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) {
       try {
-        const updated = await addCategory(trimmed);
+        const fd = new FormData();
+        fd.append("name", trimmed);
+        if (newCatFile) fd.append("image", newCatFile);
+        const updated = await addCategory(fd);
         if (Array.isArray(updated) && updated.length > 0) {
-          setCategories(updated);
+          setCategoryDetails(updated);
         }
       } catch {
-        // keep optimistic state
+        // keep current state
       }
     }
     setNewCat("");
+    setNewCatFile(null);
+  };
+
+  const handleUpdateCategoryImage = async (catName, file) => {
+    if (!file) return;
+    const fd = new FormData();
+    fd.append("name", catName);
+    fd.append("image", file);
+    try {
+      const res = await fetch("/api/categories", { method: "PATCH", body: fd });
+      const data = await res.json();
+      if (Array.isArray(data.categoryDetails)) {
+        setCategoryDetails(data.categoryDetails);
+      }
+    } catch {
+      // ignore
+    }
   };
 
   const visibleProducts =
@@ -52,15 +75,41 @@ export default function AdminCategoriesPage() {
             >
               All ({productRows.length})
             </button>
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`admin-status-tab ${activeFilter === cat ? "is-active" : ""}`}
-                onClick={() => setActiveFilter(cat)}
-              >
-                {cat} ({productRows.filter((p) => p.category === cat).length})
-              </button>
+            {categoryDetails.map((cat) => (
+              <div key={cat.name} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <button
+                  type="button"
+                  className={`admin-status-tab ${activeFilter === cat.name ? "is-active" : ""}`}
+                  onClick={() => setActiveFilter(cat.name)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+                >
+                  <img
+                    src={cat.image || "/assets/productnew.jpg"}
+                    alt={cat.name}
+                    style={{ width: 22, height: 22, borderRadius: 4, objectFit: "cover" }}
+                  />
+                  <span>
+                    {cat.name} ({productRows.filter((p) => p.category === cat.name).length})
+                  </span>
+                </button>
+                <label
+                  title={`Upload image for ${cat.name}`}
+                  className="admin-icon-btn"
+                  style={{ cursor: "pointer" }}
+                >
+                  <FiUpload size={13} />
+                  <input
+                    type="file"
+                    accept="image/*,.webp"
+                    style={{ display: "none" }}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleUpdateCategoryImage(cat.name, f);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
             ))}
           </div>
 
@@ -72,6 +121,15 @@ export default function AdminCategoriesPage() {
               placeholder="New category name..."
               className="admin-filter-select"
             />
+            <label className="admin-file-drop" style={{ padding: "7px 10px", fontSize: 12 }}>
+              <FiUpload size={13} />
+              <span>{newCatFile ? newCatFile.name : "Image"}</span>
+              <input
+                type="file"
+                accept="image/*,.webp"
+                onChange={(e) => setNewCatFile(e.target.files?.[0] || null)}
+              />
+            </label>
             <button type="submit" className="admin-primary-btn">
               <FiPlus size={15} />
               <span>Add Category</span>

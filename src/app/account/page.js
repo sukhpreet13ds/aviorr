@@ -31,17 +31,34 @@ export default function AccountPage() {
   const [activeTab, setActiveTab] = useState("profile");
   const [user, setUser] = useState(DEFAULT_USER);
   const [savedMsg, setSavedMsg] = useState("");
-  const [orders] = useState([]);
+  const [orders, setOrders] = useState([]);
   const { setCartOpen, totalCount } = useCart();
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem("aviorr_user");
-      if (stored) {
-        setUser((prev) => ({ ...prev, ...JSON.parse(stored) }));
+      if (!stored) {
+        window.location.href = "/login";
+        return;
       }
+      const parsed = JSON.parse(stored);
+      if (!parsed?.email) {
+        window.location.href = "/login";
+        return;
+      }
+      setUser((prev) => ({ ...prev, ...parsed }));
+      fetch("/api/orders", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => {
+          const all = Array.isArray(d.orders) ? d.orders : [];
+          const mine = all.filter(
+            (o) => (o.email || "").toLowerCase() === parsed.email.toLowerCase()
+          );
+          setOrders(mine);
+        })
+        .catch(() => setOrders([]));
     } catch {
-      // ignore storage errors
+      window.location.href = "/login";
     }
   }, []);
 
@@ -267,7 +284,58 @@ export default function AccountPage() {
                         <FiArrowRight size={17} />
                       </Link>
                     </>
-                  ) : null}
+                  ) : (
+                    <div className="admin-table-wrap" style={{ width: "100%", textAlign: "left" }}>
+                      <table className="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Order ID</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Booking Date</th>
+                            <th>Est. Delivery</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {orders.map((ord) => (
+                            <tr key={ord.id}>
+                              <td><strong>{ord.id}</strong></td>
+                              <td>{ord.items}</td>
+                              <td>AED {Number(ord.total || 0).toFixed(2)}</td>
+                              <td>{ord.date || "—"}</td>
+                              <td>{ord.estimatedDeliveryDate || "—"}</td>
+                              <td>
+                                <span
+                                  style={{
+                                    padding: "3px 10px",
+                                    borderRadius: "999px",
+                                    fontSize: "11px",
+                                    fontWeight: 600,
+                                    display: "inline-block",
+                                    background:
+                                      ord.status === "Delivered"
+                                        ? "#dcfce7"
+                                        : ord.status === "Cancelled"
+                                        ? "#fee2e2"
+                                        : "#fef3c7",
+                                    color:
+                                      ord.status === "Delivered"
+                                        ? "#15803d"
+                                        : ord.status === "Cancelled"
+                                        ? "#b91c1c"
+                                        : "#b45309",
+                                  }}
+                                >
+                                  {ord.status}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

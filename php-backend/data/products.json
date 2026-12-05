@@ -13,7 +13,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796387893918_50151.webp",
     "gallery": [
-      "/uploads/prod_1796387893918_50151.webp"
+      "/uploads/prod_1796387893918_50151.webp",
+      "/uploads/prod_1796455278995_yh7y4.webp"
     ],
     "sizes": [
       {
@@ -78,7 +79,8 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInMegaMenu": true
   },
   {
     "id": "av-nexo-white",
@@ -94,7 +96,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796386700679_swo01.webp",
     "gallery": [
-      "/uploads/prod_1796386700679_swo01.webp"
+      "/uploads/prod_1796386700679_swo01.webp",
+      "/uploads/prod_1796455756341_8siwi.webp"
     ],
     "sizes": [
       {
@@ -153,13 +156,14 @@
         "value": "12 months"
       }
     ],
-    "stock": 50,
-    "soldQty": 0,
+    "stock": 49,
+    "soldQty": 1,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInMegaMenu": true
   },
   {
     "id": "av-onyx-black",
@@ -175,7 +179,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796388216481_tvxlk.webp",
     "gallery": [
-      "/uploads/prod_1796388216481_tvxlk.webp"
+      "/uploads/prod_1796388216481_tvxlk.webp",
+      "/uploads/prod_1796456008640_7ef28.webp"
     ],
     "sizes": [
       {
@@ -240,7 +245,8 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInMegaMenu": true
   },
   {
     "id": "av-onyx-silver",
@@ -256,7 +262,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796388091868_ld022.webp",
     "gallery": [
-      "/uploads/prod_1796388091868_ld022.webp"
+      "/uploads/prod_1796388091868_ld022.webp",
+      "/uploads/prod_1796456346217_mbxr6.webp"
     ],
     "sizes": [
       {
@@ -315,13 +322,14 @@
         "value": "12 months"
       }
     ],
-    "stock": 50,
+    "stock": 30,
     "soldQty": 0,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInMegaMenu": true
   },
   {
     "id": "av-white-haven",
@@ -337,7 +345,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301409912_8u5xq.jpeg",
     "gallery": [
-      "/uploads/prod_1796301409912_8u5xq.jpeg"
+      "/uploads/prod_1796301409912_8u5xq.jpeg",
+      "/uploads/prod_1796454175981_rx5fy.webp"
     ],
     "sizes": [
       {
@@ -379,7 +388,9 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-tuscan-smoke",
@@ -395,7 +406,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301457937_vvup4.jpeg",
     "gallery": [
-      "/uploads/prod_1796301457937_vvup4.jpeg"
+      "/uploads/prod_1796301457937_vvup4.jpeg",
+      "/uploads/prod_1796454359260_bzikw.webp"
     ],
     "sizes": [
       {
@@ -437,7 +449,9 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-midnight-ember",
@@ -453,7 +467,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301517117_mit4a.jpeg",
     "gallery": [
-      "/uploads/prod_1796301517117_mit4a.jpeg"
+      "/uploads/prod_1796301517117_mit4a.jpeg",
+      "/uploads/prod_1796454407802_wgyqb.webp"
     ],
     "sizes": [
       {
@@ -495,7 +510,9 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-apex-prime",
@@ -511,7 +528,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301228001_bdwkn.jpeg",
     "gallery": [
-      "/uploads/prod_1796301228001_bdwkn.jpeg"
+      "/uploads/prod_1796301228001_bdwkn.jpeg",
+      "/uploads/prod_1796454490390_pjn8i.webp"
     ],
     "sizes": [
       {
@@ -547,13 +565,15 @@
         "value": "Compatible AVIORR scent diffusers"
       }
     ],
-    "stock": 50,
+    "stock": 10,
     "soldQty": 0,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": true
   },
   {
     "id": "av-velvet-dawn",
@@ -569,7 +589,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301553149_42x7m.jpeg",
     "gallery": [
-      "/uploads/prod_1796301553149_42x7m.jpeg"
+      "/uploads/prod_1796301553149_42x7m.jpeg",
+      "/uploads/prod_1796454941796_b6v5g.webp"
     ],
     "sizes": [
       {
@@ -611,24 +632,26 @@
     "isFeatured": false,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-spiced-silk",
     "slug": "aviorr-spiced-silk-aroma-oil-refill",
     "name": "AVIORR SPICED SILK",
     "category": "Fragrances",
-    "notes": "FRAGRANCES | 20ML | MADE IN DUBAI",
-    "rating": "4.7",
+    "notes": "FRAGRANCES | ALLDAY | UNISEX",
+    "rating": "4",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/assets/product2-2.png",
+    "image": "/uploads/prod_1796453647498_fh2v5.jpg",
     "gallery": [
-      "/assets/product2-2.png",
-      "/assets/product2-1.png"
+      "/uploads/prod_1796453647498_fh2v5.jpg",
+      "/uploads/prod_1796454953473_xuq2v.webp"
     ],
     "sizes": [
       {
@@ -636,7 +659,7 @@
         "price": ""
       }
     ],
-    "description": "A rich and expressive fragrance combining juicy plum, neroli and star anise with delicate florals, amber and musk.\n\nIts heart features jasmine, rose, orange blossom and cashmere, while amber and musk form a warm and elegant finish.",
+    "description": "A rich and expressive fragrance combining juicy plum, neroli and star anise with delicate florals, amber and musk.\r\n\r\nIts heart features jasmine, rose, orange blossom and cashmere, while amber and musk form a warm and elegant finish.",
     "bullets": [
       "Top Notes: Plum, neroli, star anise, cardamom, green notes",
       "Middle Notes: Jasmine, rose, orange blossom, cashmere",
@@ -670,7 +693,9 @@
     "isFeatured": false,
     "isPopular": false,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-golden-noir",
@@ -686,7 +711,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301599254_qxkvg.jpeg",
     "gallery": [
-      "/uploads/prod_1796301599254_qxkvg.jpeg"
+      "/uploads/prod_1796301599254_qxkvg.jpeg",
+      "/uploads/prod_1796454968689_f4gnf.webp"
     ],
     "sizes": [
       {
@@ -728,7 +754,9 @@
     "isFeatured": false,
     "isPopular": true,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   },
   {
     "id": "av-desert-rain",
@@ -744,7 +772,8 @@
     "offerLine": "",
     "image": "/uploads/prod_1796301621081_pbhir.jpeg",
     "gallery": [
-      "/uploads/prod_1796301621081_pbhir.jpeg"
+      "/uploads/prod_1796301621081_pbhir.jpeg",
+      "/uploads/prod_1796454983066_qqqyw.webp"
     ],
     "sizes": [
       {
@@ -786,6 +815,8 @@
     "isFeatured": false,
     "isPopular": false,
     "status": "Active",
-    "reviews": []
+    "reviews": [],
+    "showInEightFragrances": true,
+    "showInMegaMenu": false
   }
 ]

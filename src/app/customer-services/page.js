@@ -4,8 +4,10 @@ import { useState } from "react";
 import { FiClock, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 export default function CustomerServicesPage() {
+  const siteSettings = useWebsiteSettings();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -111,7 +113,9 @@ export default function CustomerServicesPage() {
                   <FiPhone className="cs-info-icon" />
                   <div>
                     <strong>Phone</strong>
-                    <a href="tel:+97141234567">+971 4 123 4567</a>
+                    <a href={`tel:${(siteSettings.phone || "+97141234567").replace(/\s+/g, "")}`}>
+                      {siteSettings.phone}
+                    </a>
                   </div>
                 </div>
 
@@ -119,7 +123,7 @@ export default function CustomerServicesPage() {
                   <FiMail className="cs-info-icon" />
                   <div>
                     <strong>Email</strong>
-                    <a href="mailto:support@aviorr.com">support@aviorr.com</a>
+                    <a href={`mailto:${siteSettings.email}`}>{siteSettings.email}</a>
                   </div>
                 </div>
 
@@ -135,7 +139,7 @@ export default function CustomerServicesPage() {
                   <FiMapPin className="cs-info-icon" />
                   <div>
                     <strong>Headquarters</strong>
-                    <span>Aviorr Fragrance House, Dubai, United Arab Emirates</span>
+                    <span>{siteSettings.address}</span>
                   </div>
                 </div>
               </div>

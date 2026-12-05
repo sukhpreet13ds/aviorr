@@ -5,6 +5,7 @@ import Link from "next/link";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { authRequest } from "@/lib/api";
+import PasswordInput from "@/components/PasswordInput";
 
 const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -132,9 +133,8 @@ export default function LoginPage() {
 
                 <div className="auth-field">
                   <label htmlFor="login-password">Password</label>
-                  <input
+                  <PasswordInput
                     id="login-password"
-                    type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

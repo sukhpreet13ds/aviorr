@@ -6,6 +6,7 @@ import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { COUNTRY_CODES } from "@/data/countryCodes";
 import { authRequest } from "@/lib/api";
+import PasswordInput from "@/components/PasswordInput";
 
 const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
@@ -221,9 +222,8 @@ export default function RegisterPage() {
             <div className="auth-grid-2">
               <div className="auth-field">
                 <label htmlFor="reg-password">Password</label>
-                <input
+                <PasswordInput
                   id="reg-password"
-                  type="password"
                   required
                   value={form.password}
                   onChange={handleChange("password")}
@@ -233,9 +233,8 @@ export default function RegisterPage() {
 
               <div className="auth-field">
                 <label htmlFor="reg-confirm-password">Confirm Password</label>
-                <input
+                <PasswordInput
                   id="reg-confirm-password"
-                  type="password"
                   required
                   value={form.confirmPassword}
                   onChange={handleChange("confirmPassword")}

@@ -16,6 +16,18 @@ async function writeJson(filename, data) {
   await writeDataJson(filename, data);
 }
 
+async function getStripeClient() {
+  const saved = await readDataJson("stripe_settings.json", {});
+  const stripeKey =
+    (saved && !Array.isArray(saved) && saved.secretKey) ||
+    process.env.STRIPE_SECRET_KEY ||
+    "";
+  if (!stripeKey) {
+    throw new Error("Stripe secret key is not configured.");
+  }
+  return new Stripe(stripeKey);
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -62,7 +74,10 @@ export async function POST(req) {
     const firstName = nameParts[0] || "Guest";
     const lastName = nameParts.slice(1).join(" ") || "";
 
+    let customerId = "";
     if (existingIdx > -1) {
+      customerId = users[existingIdx].id;
+      const isReg = Boolean(users[existingIdx].verified || users[existingIdx].password);
       users[existingIdx] = {
         ...users[existingIdx],
         firstName: firstName || users[existingIdx].firstName,
@@ -73,10 +88,12 @@ export async function POST(req) {
         fullAddress: customer.address,
         lastOrderId: orderId,
         paymentStatus: "Pending",
+        accountType: isReg ? "Registered" : "Guest",
       };
     } else {
+      customerId = `CUST-${Math.floor(100 + Math.random() * 899)}`;
       users.unshift({
-        id: `CUST-${Math.floor(100 + Math.random() * 899)}`,
+        id: customerId,
         firstName,
         lastName,
         email: emailLower,
@@ -90,6 +107,7 @@ export async function POST(req) {
         totalSpent: 0,
         lastOrderId: orderId,
         paymentStatus: "Pending",
+        accountType: "Guest",
       });
     }
     await writeJson(USERS_FILE, users);
@@ -98,6 +116,7 @@ export async function POST(req) {
     const orders = await readJson(ORDERS_FILE, []);
     const newOrder = {
       id: orderId,
+      customerId,
       customer: customer.name || emailLower,
       email: emailLower,
       phone: customer.phone,
@@ -120,10 +139,8 @@ export async function POST(req) {
     orders.unshift(newOrder);
     await writeJson(ORDERS_FILE, orders);
 
-    // 3. Create Stripe Checkout Session using test secret key
-    const stripeKey =
-      process.env.STRIPE_SECRET_KEY;
-    const stripe = new Stripe(stripeKey);
+    // 3. Create Stripe Checkout Session using admin-configured or env key
+    const stripe = await getStripeClient();
 
     const origin =
       req.headers.get("origin") ||
@@ -194,9 +211,7 @@ export async function PATCH(req) {
     }
 
     if (action === "verify" && (sessionId || orderId)) {
-      const stripeKey =
-        process.env.STRIPE_SECRET_KEY;
-      const stripe = new Stripe(stripeKey);
+      const stripe = await getStripeClient();
 
       let isPaid = false;
       let resolvedOrderId = orderId;

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readDataJson, writeDataJson } from "@/lib/storage";
 import { sendNewsletterWelcomeEmail } from "@/lib/brevo";
+import { requireAdmin } from "@/lib/adminAuth";
 
 const SUBSCRIBERS_FILE = "subscribers.json";
 
@@ -71,6 +72,8 @@ export async function POST(req) {
 }
 
 export async function DELETE(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) {

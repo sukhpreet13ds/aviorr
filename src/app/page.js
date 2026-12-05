@@ -21,6 +21,7 @@ import { formatINR, getLocalizedProduct } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 const PRODUCTS = [
   {
@@ -227,31 +228,30 @@ export default function Home() {
   const [showcaseMachines, setShowcaseMachines] = useState(PRODUCTS);
   const { addToCart, setCartOpen } = useCart();
   const { lang, t } = useLanguage();
+  const siteSettings = useWebsiteSettings();
 
   useEffect(() => {
-    fetchProducts().then((list) =>
-      setCatalogProducts(list.filter((p) => (p.status || "Active") === "Active"))
-    );
-    fetch("/api/website-settings", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        const ms = d?.settings?.machines;
-        if (Array.isArray(ms) && ms.length === 4) {
-          const delays = ["0.05s", "0.15s", "0.25s", "0.35s"];
-          setShowcaseMachines(
-            ms.map((m, i) => ({
-              images: [m.image || PRODUCTS[i]?.images?.[0] || "/assets/product1.png"],
-              alt: m.name || PRODUCTS[i]?.alt,
-              name: m.name || PRODUCTS[i]?.name,
-              finish: m.subName || PRODUCTS[i]?.finish,
-              price: m.price || PRODUCTS[i]?.price,
-              slug: m.productId || PRODUCTS[i]?.slug,
-              delay: delays[i] || "0.05s",
-            }))
-          );
-        }
-      })
-      .catch(() => {});
+    fetchProducts().then((list) => {
+      const active = list.filter((p) => (p.status || "Active") === "Active");
+      setCatalogProducts(active);
+      const diffusers = active
+        .filter((p) => (p.category || "").toLowerCase() === "car diffusers")
+        .slice(0, 4);
+      if (diffusers.length > 0) {
+        const delays = ["0.05s", "0.15s", "0.25s", "0.35s"];
+        setShowcaseMachines(
+          diffusers.map((d, i) => ({
+            images: [d.image || PRODUCTS[i]?.images?.[0] || "/assets/product1.png"],
+            alt: d.name,
+            name: d.name,
+            finish: d.specs?.[1]?.value ? `${d.specs[0]?.value || "Smart"} · ${d.specs[1].value}` : "Smart Car Diffuser",
+            price: `AED ${Number(d.price || 0).toFixed(2)}`,
+            slug: d.slug,
+            delay: delays[i] || "0.05s",
+          }))
+        );
+      }
+    });
   }, []);
   const [scentsCanPrev, setScentsCanPrev] = useState(false);
   const [scentsCanNext, setScentsCanNext] = useState(true);
@@ -291,15 +291,6 @@ export default function Home() {
       if (scrolled !== lastScrolledRef.current) {
         lastScrolledRef.current = scrolled;
         setIsScrolled(scrolled);
-
-        const video = videoRef.current;
-        if (video) {
-          if (scrolled) {
-            if (!video.paused) video.pause();
-          } else if (video.paused) {
-            video.play().catch(() => {});
-          }
-        }
       }
     };
 
@@ -337,43 +328,36 @@ export default function Home() {
     <>
       <Header />
 
-      {/* Fixed background video + dark overlay */}
-      <div className="hero-bg-fixed" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="hero-video"
-          src="/assets/hero-vide.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        />
-        <div className={`hero-dark-layer ${isScrolled ? "is-active" : ""}`} />
-      </div>
-
       <main className="page-content">
         {/* First 100vh: Hero Section */}
-        <section className="hero-section">
+        <section
+          className="hero-section"
+          style={{
+            backgroundImage: `linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.36) 50%, rgba(0, 0, 0, 0.48) 100%), url('${
+              siteSettings.heroImage || "/assets/heroBg.webp"
+            }')`,
+          }}
+        >
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
-            <p className="hero-eyebrow">{t.hero.eyebrow}</p>
             <h1 className="hero-title">{t.hero.title}</h1>
-            <p className="hero-subtitle">{t.hero.subtitle}</p>
-            <a
-              href="#products"
-              className="hero-cta"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              {t.hero.cta}
-            </a>
           </div>
         </section>
 
-        {/* Next 100vh: Products Section in front of stopped, darkened video */}
+        {/* Next 100vh: Products Section in front of playing background video */}
         <section id="products" ref={productsSectionRef} className="products-section">
+          <div className="products-bg-video-wrap" aria-hidden="true">
+            <video
+              ref={videoRef}
+              className="hero-video"
+              src="/assets/hero-vide.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+            <div className="products-bg-dark-overlay" />
+          </div>
           <button
             type="button"
             className="mobile-slider-arrow prev"
@@ -513,23 +497,42 @@ export default function Home() {
           <div className="section-inner">
             <h2 className="section-heading centered-heading">{t.sections.eightFragrances}</h2>
             <div className="eight-fragrances-grid">
-              {EIGHT_FRAGRANCES.map((frag) => (
-                <Link key={frag.name} href="/all-products" className="quiet-frag-card">
-                  <img
-                    src={frag.image}
-                    alt={frag.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="quiet-frag-img"
-                  />
-                  <div className="quiet-frag-body">
-                    <span className="quiet-frag-family">{frag.family}</span>
-                    <h3 className="quiet-frag-name">{frag.name}</h3>
-                    <p className="best-seller-origin">{t.sections.madeInDubai}</p>
-                    <p className="quiet-frag-notes">{frag.notes.join(" · ")}</p>
-                  </div>
-                </Link>
-              ))}
+              {catalogProducts
+                .filter(
+                  (p) =>
+                    (p.category || "").toLowerCase() === "fragrances" &&
+                    p.showInEightFragrances !== false
+                )
+                .map((rawFrag) => {
+                  const frag = getLocalizedProduct(rawFrag, lang);
+                  const notePreview =
+                    Array.isArray(frag.bullets) && frag.bullets.length > 0
+                      ? frag.bullets[0].replace(/^Top Notes:\s*/i, "")
+                      : frag.notes || "";
+                  return (
+                    <Link
+                      key={frag.id}
+                      href={`/products/${frag.slug}`}
+                      className="quiet-frag-card"
+                    >
+                      <img
+                        src={frag.image}
+                        alt={frag.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="quiet-frag-img"
+                      />
+                      <div className="quiet-frag-body">
+                        <span className="quiet-frag-family">
+                          {frag.specs?.[1]?.value || frag.category}
+                        </span>
+                        <h3 className="quiet-frag-name">{frag.name}</h3>
+                        <p className="best-seller-origin">{t.sections.madeInDubai}</p>
+                        <p className="quiet-frag-notes">{notePreview}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
             </div>
           </div>
         </section>

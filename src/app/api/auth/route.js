@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { readDataJson, writeDataJson } from "@/lib/storage";
 import { sendOtpEmail } from "@/lib/brevo";
+import {
+  ADMIN_COOKIE_NAME,
+  checkAdminRateLimit,
+  clearAdminFailures,
+  createAdminSessionToken,
+  getClientIp,
+  isAdminRequest,
+  recordAdminFailure,
+} from "@/lib/adminAuth";
 
 const OTP_FILE = "otp_codes.json";
 
@@ -286,17 +295,53 @@ export async function POST(req) {
     }
 
     if (action === "admin_login") {
-      const validEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL || "aviorr@gmail.com";
+      const ip = getClientIp(req);
+      const limit = checkAdminRateLimit(ip);
+      if (limit.blocked) {
+        return NextResponse.json({ error: limit.message }, { status: 429 });
+      }
+
+      const validEmail = (
+        process.env.NEXT_PUBLIC_ADMIN_EMAIL || "info@aviorr.ae"
+      ).trim().toLowerCase();
       const envPass = process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
       const validPassword =
         envPass && envPass.includes("$") ? envPass : "aviorr$1234";
-      if (body.email === validEmail && body.password === validPassword) {
-        return NextResponse.json({ admin: { email: validEmail, role: "admin" } });
+      const submittedEmail = String(body.email || "").trim().toLowerCase();
+      if (submittedEmail === validEmail && body.password === validPassword) {
+        clearAdminFailures(ip);
+        const token = createAdminSessionToken(validEmail);
+        const isHttps =
+          req.headers.get("x-forwarded-proto") === "https" ||
+          req.url.startsWith("https://");
+        const res = NextResponse.json({
+          admin: { email: validEmail, role: "admin" },
+        });
+        res.cookies.set(ADMIN_COOKIE_NAME, token, {
+          httpOnly: true,
+          sameSite: "lax",
+          path: "/",
+          secure: isHttps,
+          maxAge: 12 * 60 * 60,
+        });
+        return res;
       }
+      recordAdminFailure(ip);
       return NextResponse.json(
         { error: "Invalid admin email or password" },
         { status: 401 }
       );
+    }
+
+    if (action === "admin_logout") {
+      const res = NextResponse.json({ ok: true });
+      res.cookies.set(ADMIN_COOKIE_NAME, "", {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 0,
+      });
+      return res;
     }
 
     return NextResponse.json({ error: "Unsupported action" }, { status: 400 });
@@ -308,7 +353,11 @@ export async function POST(req) {
   }
 }
 
-export async function GET() {
+export async function GET(req) {
+  const { searchParams } = new URL(req.url);
+  if (searchParams.get("check") === "admin") {
+    return NextResponse.json({ authenticated: isAdminRequest(req) });
+  }
   const users = await readUsers();
   const safe = users.map(({ password, ...rest }) => rest);
   return NextResponse.json({ customers: safe });

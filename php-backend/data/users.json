@@ -74,5 +74,24 @@
     "fullAddress": "Burj Khalifa 200 floor room number 3",
     "ordersCount": 1,
     "totalSpent": 99
+  },
+  {
+    "id": "CUST-451",
+    "firstName": "Sukhpreet",
+    "lastName": "Singh",
+    "email": "sukh.singhlotey@gmail.com",
+    "countryCode": "+971",
+    "phone": "+9719898778866",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "zipCode": "34482",
+    "fullAddress": "LA Street, 45C, California\nLA Street, 45C, California",
+    "password": "$ukhH2972002",
+    "verified": true,
+    "paymentStatus": "Paid",
+    "ordersCount": 1,
+    "totalSpent": 333,
+    "lastOrderId": "ORD-7149",
+    "accountType": "Registered"
   }
 ]

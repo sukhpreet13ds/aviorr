@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiLock, FiMail } from "react-icons/fi";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -10,24 +11,38 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setLoading(true);
 
-    const validEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL || "aviorr@gmail.com";
-    const envPass = process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
-    const validPassword =
-      envPass && envPass.includes("$") ? envPass : "aviorr$1234";
-
-    if (email.trim() === validEmail && password === validPassword) {
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "admin_login",
+          email: email.trim(),
+          password,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Invalid admin email or password.");
+        setLoading(false);
+        return;
+      }
       try {
         localStorage.setItem("aviorr_admin_auth", "true");
       } catch {
         // ignore
       }
       router.push("/admin/dashboard");
-    } else {
-      setError("Invalid admin email or password.");
+    } catch {
+      setError("Unable to verify admin login. Please try again.");
+      setLoading(false);
     }
   };
 
@@ -67,9 +82,8 @@ export default function AdminLoginPage() {
             <label htmlFor="admin-password">Password</label>
             <div className="admin-input-icon-wrap">
               <FiLock size={16} />
-              <input
+              <PasswordInput
                 id="admin-password"
-                type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

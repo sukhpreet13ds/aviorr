@@ -197,3 +197,55 @@ export async function sendBroadcastEmail({ recipients, subject, message }) {
 
   return { sentCount, failedCount: failed.length, recipients: unique };
 }
+
+export async function sendOrderStatusEmail({
+  order,
+  customerId = "GUEST",
+  estimatedDeliveryDate = "",
+}) {
+  if (!order?.email) {
+    return { skipped: true, reason: "Customer email missing" };
+  }
+
+  const productIds = Array.isArray(order.rawItems) && order.rawItems.length > 0
+    ? order.rawItems.map((i) => i.id).filter(Boolean).join(", ")
+    : "N/A";
+
+  const statusColor =
+    order.status === "Delivered"
+      ? "#15803d"
+      : order.status === "Cancelled"
+      ? "#b91c1c"
+      : "#A65F45";
+
+  const htmlContent = `
+    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;border:1px solid #eee;border-radius:10px;color:#111;">
+      <p style="font-size:11px;letter-spacing:2px;color:#A65F45;margin:0 0 8px;">AVIORR ORDER UPDATE</p>
+      <h2 style="margin:0 0 12px;font-size:22px;">Order Status: <span style="color:${statusColor};">${order.status}</span></h2>
+      <p style="font-size:14px;color:#444;line-height:1.6;">
+        Hello ${order.customer || "Customer"},<br/>
+        Your Aviorr order <strong>${order.id}</strong> status has been updated to <strong>${order.status}</strong>.
+      </p>
+      <table style="width:100%;border-collapse:collapse;margin:18px 0;background:#faf8f5;border-radius:8px;font-size:13px;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Customer ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${customerId}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Order ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${order.id}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Product ID(s)</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${productIds}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Product(s) &amp; Quantity</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${order.items}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Total Price</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">AED ${Number(order.total || 0).toFixed(2)}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Booking Date</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${order.date || "—"}</td></tr>
+        ${
+          estimatedDeliveryDate
+            ? `<tr><td style="padding:10px 14px;"><strong>Estimated Delivery Date</strong></td><td style="padding:10px 14px;color:#15803d;font-weight:600;">${estimatedDeliveryDate}</td></tr>`
+            : ""
+        }
+      </table>
+      <p style="font-size:12px;color:#777;">Thank you for choosing Aviorr. If you have any questions, reply to this email.</p>
+    </div>
+  `;
+
+  return sendBrevoEmail({
+    to: [{ email: order.email, name: order.customer || "Customer" }],
+    subject: `Aviorr Order ${order.id} — Status: ${order.status}`,
+    htmlContent,
+  });
+}

@@ -31,21 +31,33 @@ export default function AdminShell({ title, children }) {
   );
 
   useEffect(() => {
-    try {
-      const ok = localStorage.getItem("aviorr_admin_auth") === "true";
-      if (!ok) {
+    fetch("/api/auth?check=admin", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d?.authenticated) {
+          try {
+            localStorage.removeItem("aviorr_admin_auth");
+          } catch {
+            // ignore
+          }
+          router.replace("/admin/login");
+        } else {
+          setAuthorized(true);
+        }
+      })
+      .catch(() => {
         router.replace("/admin/login");
-      } else {
-        setAuthorized(true);
-      }
-    } catch {
-      router.replace("/admin/login");
-    }
+      });
   }, [router]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     try {
       localStorage.removeItem("aviorr_admin_auth");
+      await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "admin_logout" }),
+      });
     } catch {
       // ignore
     }

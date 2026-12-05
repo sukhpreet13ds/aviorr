@@ -179,7 +179,7 @@ export default function AdminOffersPage() {
           <span>Upload New Slide Image</span>
           <input
             type="file"
-            accept="image/*"
+            accept="image/*,.webp"
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) {

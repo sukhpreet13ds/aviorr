@@ -9,23 +9,40 @@ import { formatINR } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
-const CATEGORIES = [
-  { key: "ALL", label: "All Products", image: "/assets/productnew.jpg" },
-  { key: "CAR_DIFFUSERS", label: "Car Diffusers", image: "/assets/product1.png" },
-  { key: "FRAGRANCES", label: "Fragrances", image: "/assets/product2.png" },
+const DEFAULT_CATEGORIES = [
+  { key: "ALL", label: "All Products", image: "/assets/allCategory.webp" },
+  { key: "Car Diffusers", label: "Car Diffusers", image: "/assets/product1.png" },
+  { key: "Fragrances", label: "Fragrances", image: "/assets/product2.png" },
 ];
 
 export default function AllProductsPage() {
   const [liveProducts, setLiveProducts] = useState([]);
+  const [categoryTabs, setCategoryTabs] = useState(DEFAULT_CATEGORIES);
 
   useEffect(() => {
     fetchProducts().then((list) =>
       setLiveProducts(list.filter((p) => (p.status || "Active") === "Active"))
     );
+    fetch("/api/categories", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        const details = d?.categoryDetails;
+        if (Array.isArray(details) && details.length > 0) {
+          setCategoryTabs([
+            { key: "ALL", label: "All Products", image: "/assets/allCategory.webp" },
+            ...details.map((c) => ({
+              key: c.name,
+              label: c.name,
+              image: c.image || "/assets/productnew.jpg",
+            })),
+          ]);
+        }
+      })
+      .catch(() => {});
   }, []);
   const [selectedCat, setSelectedCat] = useState("ALL");
   const [selectedFamilies, setSelectedFamilies] = useState([]);
-  const [maxPrice, setMaxPrice] = useState(3000);
+  const [maxPrice, setMaxPrice] = useState(500);
   const [idealFor, setIdealFor] = useState("ALL");
   const [minRating, setMinRating] = useState(0);
   const [minDiscount, setMinDiscount] = useState(0);
@@ -54,7 +71,7 @@ export default function AllProductsPage() {
   const resetFilters = () => {
     setSelectedCat("ALL");
     setSelectedFamilies([]);
-    setMaxPrice(3000);
+    setMaxPrice(500);
     setIdealFor("ALL");
     setMinRating(0);
     setMinDiscount(0);
@@ -65,24 +82,35 @@ export default function AllProductsPage() {
 
   const applyFilters = (list) => {
     let res = list.filter((item) => {
-      const notes = item.notes.toUpperCase();
-      if (selectedCat === "CAR_DIFFUSERS" && !item.name.includes("NEXO") && !item.id.includes("av101") && !item.id.includes("av102")) {
-        return false;
-      }
-      if (selectedCat === "FRAGRANCES" && (item.id.includes("av101") || item.id.includes("av102"))) {
+      const searchable = `${item.name || ""} ${item.notes || ""} ${item.description || ""} ${(item.bullets || []).join(" ")}`.toUpperCase();
+      if (
+        selectedCat !== "ALL" &&
+        (item.category || "").toLowerCase() !== selectedCat.toLowerCase()
+      ) {
         return false;
       }
       if (
         selectedFamilies.length > 0 &&
-        !selectedFamilies.some((f) => notes.includes(f))
+        !selectedFamilies.some((f) => searchable.includes(f.toUpperCase()))
       ) {
         return false;
       }
-      if (item.price > maxPrice) return false;
-      if (idealFor !== "ALL" && !notes.includes(idealFor)) return false;
-      if (parseFloat(item.rating) < minRating) return false;
+      if ((Number(item.price) || 0) > maxPrice) return false;
+      if (idealFor !== "ALL" && !searchable.includes(idealFor)) return false;
+      if (parseFloat(item.rating || "0") < minRating) return false;
       const discNum = parseInt(item.discountLabel, 10) || 0;
       if (discNum < minDiscount) return false;
+      if (inStockOnly && (Number(item.stock) || 0) <= 0) return false;
+      if (
+        selectedSizes.length > 0 &&
+        !selectedSizes.some((sz) =>
+          (item.sizes || []).some(
+            (s) => (s.label || "").toLowerCase() === sz.toLowerCase()
+          )
+        )
+      ) {
+        return false;
+      }
       return true;
     });
 
@@ -154,15 +182,18 @@ export default function AllProductsPage() {
       </div>
 
       <div className="ap-filter-group">
-        <h4>Scent Family</h4>
-        {["ORIENTAL", "WOODY", "FLORAL", "FRESH"].map((fam) => (
+        <h4>{selectedCat.toLowerCase().includes("diffuser") ? "Model & Colour" : "Fragrance Notes"}</h4>
+        {(selectedCat.toLowerCase().includes("diffuser")
+          ? ["Nexo", "Onyx", "Black", "White", "Silver"]
+          : ["Bergamot", "Jasmine", "Amber", "Musk", "Oud", "Leather", "Rose", "Saffron"]
+        ).map((fam) => (
           <label key={fam} className="ap-filter-check">
             <input
               type="checkbox"
               checked={selectedFamilies.includes(fam)}
               onChange={() => toggleFamily(fam)}
             />
-            <span>{fam.charAt(0) + fam.slice(1).toLowerCase()}</span>
+            <span>{fam}</span>
           </label>
         ))}
       </div>
@@ -174,17 +205,17 @@ export default function AllProductsPage() {
         </div>
         <input
           type="range"
-          min={1500}
-          max={3000}
-          step={50}
+          min={0}
+          max={500}
+          step={10}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="ap-price-slider"
           aria-label="Maximum price"
         />
         <div className="ap-price-bounds">
-          <span>AED 1,500</span>
-          <span>AED 3,000</span>
+          <span>AED 0</span>
+          <span>AED 500</span>
         </div>
       </div>
 
@@ -209,7 +240,7 @@ export default function AllProductsPage() {
 
       <div className="ap-filter-group">
         <h4>Pack Size</h4>
-        {["50ml", "100ml", "Personalized"].map((sz) => (
+        {["20ml", "50ml", "100ml"].map((sz) => (
           <label key={sz} className="ap-filter-check">
             <input
               type="checkbox"
@@ -231,21 +262,6 @@ export default function AllProductsPage() {
           />
           <span>In Stock Only</span>
         </label>
-      </div>
-
-      <div className="ap-filter-group">
-        <h4>Ideal For</h4>
-        {["ALL", "UNISEX", "MEN", "WOMEN"].map((g) => (
-          <label key={g} className="ap-filter-check">
-            <input
-              type="radio"
-              name="idealFor"
-              checked={idealFor === g}
-              onChange={() => setIdealFor(g)}
-            />
-            <span>{g === "ALL" ? "Everyone" : g.charAt(0) + g.slice(1).toLowerCase()}</span>
-          </label>
-        ))}
       </div>
 
       <div className="ap-filter-group">
@@ -292,7 +308,7 @@ export default function AllProductsPage() {
           <section className="ap-section">
             <h1 className="ap-page-title">ALL PRODUCTS</h1>
             <div className="ap-categories-row">
-              {CATEGORIES.map((cat) => (
+              {categoryTabs.map((cat) => (
                 <button
                   key={cat.key}
                   type="button"

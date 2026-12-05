@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { readDataJson } from "@/lib/storage";
 import { sendBroadcastEmail } from "@/lib/brevo";
+import { requireAdmin } from "@/lib/adminAuth";
 
 export async function POST(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   try {
     const body = await req.json();
     const subject = String(body.subject || "").trim();

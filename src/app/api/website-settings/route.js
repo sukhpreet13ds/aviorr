@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readDataJson, saveUploadedImage, writeDataJson } from "@/lib/storage";
+import { requireAdmin } from "@/lib/adminAuth";
 
 const SETTINGS_FILE = "website_settings.json";
 
@@ -7,6 +8,7 @@ const DEFAULT_SETTINGS = {
   heroTitle: "Crafted for the Road",
   heroSubtitle:
     "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
+  heroImage: "/assets/heroBg.webp",
   heroVideoName: "/assets/hero-vide.mp4",
   phone: "+971 4 123 4567",
   email: "support@aviorr.com",
@@ -15,6 +17,10 @@ const DEFAULT_SETTINGS = {
   instagram: "https://instagram.com/aviorr",
   youtube: "https://youtube.com/aviorr",
   whatsapp: "https://wa.me/97141234567",
+  showFacebook: true,
+  showInstagram: true,
+  showYoutube: true,
+  showWhatsapp: true,
   machines: [
     {
       name: "AVIORR Nexo Black",
@@ -61,6 +67,8 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   try {
     const contentType = req.headers.get("content-type") || "";
     let payload = {};
@@ -77,6 +85,10 @@ export async function POST(req) {
         if (savedPath) {
           uploadedMachines[i] = savedPath;
         }
+      }
+      const uploadedHeroImg = await saveUploadedImage(formData.get("heroImageFile"));
+      if (uploadedHeroImg) {
+        payload.heroImage = uploadedHeroImg;
       }
     } else {
       payload = await req.json();

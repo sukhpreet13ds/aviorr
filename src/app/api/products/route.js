@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readDataJson, saveUploadedImage, writeDataJson } from "@/lib/storage";
+import { requireAdmin } from "@/lib/adminAuth";
 
 async function readProducts() {
   const parsed = await readDataJson("products.json", []);
@@ -31,6 +32,8 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   try {
     const formData = await req.formData();
     const title = String(formData.get("name") || "").trim();
@@ -113,6 +116,11 @@ export async function POST(req) {
       enableReview: formData.get("enableReview") !== "false",
       isFeatured: formData.get("isFeatured") === "true",
       isPopular: formData.get("isPopular") === "true",
+      showInMegaMenu: formData.get("showInMegaMenu") === "true",
+      showInEightFragrances:
+        category === "Fragrances"
+          ? formData.get("showInEightFragrances") !== "false"
+          : false,
       status: String(formData.get("status") || "Active"),
       reviews: [],
     };
@@ -129,6 +137,8 @@ export async function POST(req) {
 }
 
 export async function PATCH(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   try {
     const contentType = req.headers.get("content-type") || "";
     const isMultipart = contentType.includes("multipart/form-data");
@@ -199,6 +209,11 @@ export async function PATCH(req) {
       enableReview: formData.get("enableReview") !== "false",
       isFeatured: formData.get("isFeatured") === "true",
       isPopular: formData.get("isPopular") === "true",
+      showInMegaMenu: formData.get("showInMegaMenu") === "true",
+      showInEightFragrances:
+        category === "Fragrances"
+          ? formData.get("showInEightFragrances") !== "false"
+          : false,
       sizes,
       bullets,
       specs,
@@ -238,6 +253,8 @@ export async function PATCH(req) {
 }
 
 export async function DELETE(req) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) {

@@ -6,9 +6,11 @@ import Link from "next/link";
 import { FiArrowRight, FiFacebook, FiInstagram, FiYoutube } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/context/LanguageContext";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 export default function Footer() {
   const { t } = useLanguage();
+  const siteSettings = useWebsiteSettings();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [newsletterMsg, setNewsletterMsg] = useState("");
@@ -50,18 +52,26 @@ export default function Footer() {
             className="footer-logo"
           />
           <div className="footer-socials">
-            <a href="#" aria-label="Facebook">
-              <FiFacebook size={28} />
-            </a>
-            <a href="#" aria-label="Instagram">
-              <FiInstagram size={28} />
-            </a>
-            <a href="#" aria-label="YouTube">
-              <FiYoutube size={28} />
-            </a>
-            <a href="https://wa.me/97141234567" target="_blank" rel="noreferrer" aria-label="WhatsApp">
-              <FaWhatsapp size={28} />
-            </a>
+            {siteSettings.showFacebook !== false && (
+              <a href={siteSettings.facebook || "#"} target="_blank" rel="noreferrer" aria-label="Facebook">
+                <FiFacebook size={28} />
+              </a>
+            )}
+            {siteSettings.showInstagram !== false && (
+              <a href={siteSettings.instagram || "#"} target="_blank" rel="noreferrer" aria-label="Instagram">
+                <FiInstagram size={28} />
+              </a>
+            )}
+            {siteSettings.showYoutube !== false && (
+              <a href={siteSettings.youtube || "#"} target="_blank" rel="noreferrer" aria-label="YouTube">
+                <FiYoutube size={28} />
+              </a>
+            )}
+            {siteSettings.showWhatsapp !== false && (
+              <a href={siteSettings.whatsapp || "https://wa.me/97141234567"} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <FaWhatsapp size={28} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -76,11 +86,14 @@ export default function Footer() {
 
           <div className="footer-connect">
             <h4>{t.footer.letsConnect}</h4>
-            <a href="tel:+97141234567" className="footer-contact-link">
-              +971 4 123 4567
+            <a
+              href={`tel:${(siteSettings.phone || "+97141234567").replace(/\s+/g, "")}`}
+              className="footer-contact-link"
+            >
+              {siteSettings.phone}
             </a>
-            <a href="mailto:support@aviorr.com" className="footer-contact-link">
-              support@aviorr.com
+            <a href={`mailto:${siteSettings.email}`} className="footer-contact-link">
+              {siteSettings.email}
             </a>
           </div>
         </div>

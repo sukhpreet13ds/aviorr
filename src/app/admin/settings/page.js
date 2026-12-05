@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { FiMail } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import { FiKey, FiMail } from "react-icons/fi";
 import AdminShell from "@/components/Admin/AdminShell";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function AdminSettingsPage() {
   const [adminEmail, setAdminEmail] = useState("aviorr@gmail.com");
@@ -11,7 +12,41 @@ export default function AdminSettingsPage() {
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [offerSubject, setOfferSubject] = useState("");
   const [offerBody, setOfferBody] = useState("");
+  const [stripePubKey, setStripePubKey] = useState("");
+  const [stripeSecretKey, setStripeSecretKey] = useState("");
+  const [stripeSecretMask, setStripeSecretMask] = useState("");
   const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    fetch("/api/stripe-settings", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.publishableKey) setStripePubKey(d.publishableKey);
+        if (d.secretKeyMasked) setStripeSecretMask(d.secretKeyMasked);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleSaveStripeKeys = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("/api/stripe-settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          publishableKey: stripePubKey,
+          secretKey: stripeSecretKey,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save Stripe keys");
+      if (data.secretKeyMasked) setStripeSecretMask(data.secretKeyMasked);
+      setStripeSecretKey("");
+      showToast(data.message || "Stripe keys updated!");
+    } catch (err) {
+      showToast(err.message || "Failed to save Stripe keys.");
+    }
+  };
 
   const showToast = (msg) => {
     setToast(msg);
@@ -48,9 +83,8 @@ export default function AdminSettingsPage() {
         <div className="admin-form-grid-2">
           <div className="auth-field">
             <label htmlFor="as-pass">New Password</label>
-            <input
+            <PasswordInput
               id="as-pass"
-              type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Enter new password"
@@ -58,9 +92,8 @@ export default function AdminSettingsPage() {
           </div>
           <div className="auth-field">
             <label htmlFor="as-cpass">Confirm Password</label>
-            <input
+            <PasswordInput
               id="as-cpass"
-              type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm new password"
@@ -135,6 +168,36 @@ export default function AdminSettingsPage() {
         <button type="submit" className="admin-primary-btn" style={{ width: "fit-content" }}>
           <FiMail size={15} />
           <span>Send Offers via Email</span>
+        </button>
+      </form>
+
+      <form className="admin-form-card" onSubmit={handleSaveStripeKeys}>
+        <h2>Stripe Payment Keys (Test / Live)</h2>
+        <div className="auth-field">
+          <label htmlFor="as-stripe-pk">Stripe Publishable Key</label>
+          <input
+            id="as-stripe-pk"
+            type="text"
+            required
+            value={stripePubKey}
+            onChange={(e) => setStripePubKey(e.target.value)}
+            placeholder="pk_test_... or pk_live_..."
+          />
+        </div>
+        <div className="auth-field">
+          <label htmlFor="as-stripe-sk">
+            Stripe Secret Key {stripeSecretMask ? `(Current: ${stripeSecretMask})` : ""}
+          </label>
+          <PasswordInput
+            id="as-stripe-sk"
+            value={stripeSecretKey}
+            onChange={(e) => setStripeSecretKey(e.target.value)}
+            placeholder="Enter new sk_test_... or sk_live_... (leave blank to keep current)"
+          />
+        </div>
+        <button type="submit" className="admin-primary-btn" style={{ width: "fit-content" }}>
+          <FiKey size={15} />
+          <span>Save Stripe Keys</span>
         </button>
       </form>
     </AdminShell>

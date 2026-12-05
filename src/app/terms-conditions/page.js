@@ -1,6 +1,10 @@
+"use client";
+
 import PolicyPageLayout from "@/components/PolicyPageLayout";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 export default function TermsConditionsPage() {
+  const siteSettings = useWebsiteSettings();
   return (
     <PolicyPageLayout title="Terms & Conditions" updatedAt="Last Updated: November 27, 2026">
       <p>
@@ -148,9 +152,9 @@ export default function TermsConditionsPage() {
       <p>
         Brand: Aviorr
         <br />
-        Email: support@aviorr.com
+        Email: {siteSettings.email}
         <br />
-        Phone: +971 4 123 4567
+        Phone: {siteSettings.phone}
       </p>
     </PolicyPageLayout>
   );

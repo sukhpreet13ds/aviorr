@@ -18,7 +18,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
     );
   }, []);
   const [selectedFamilies, setSelectedFamilies] = useState([]);
-  const [maxPrice, setMaxPrice] = useState(3000);
+  const [maxPrice, setMaxPrice] = useState(500);
   const [idealFor, setIdealFor] = useState("ALL");
   const [minRating, setMinRating] = useState(0);
   const [minDiscount, setMinDiscount] = useState(0);
@@ -51,7 +51,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
 
   const resetFilters = () => {
     setSelectedFamilies([]);
-    setMaxPrice(3000);
+    setMaxPrice(500);
     setIdealFor("ALL");
     setMinRating(0);
     setMinDiscount(0);
@@ -61,18 +61,29 @@ export default function CategoryProductsView({ title, categoryKey }) {
   };
 
   let filtered = baseList.filter((item) => {
-    const notes = item.notes.toUpperCase();
+    const searchable = `${item.name || ""} ${item.notes || ""} ${item.description || ""} ${(item.bullets || []).join(" ")}`.toUpperCase();
     if (
       selectedFamilies.length > 0 &&
-      !selectedFamilies.some((f) => notes.includes(f))
+      !selectedFamilies.some((f) => searchable.includes(f.toUpperCase()))
     ) {
       return false;
     }
-    if (item.price > maxPrice) return false;
-    if (idealFor !== "ALL" && !notes.includes(idealFor)) return false;
-    if (parseFloat(item.rating) < minRating) return false;
+    if ((Number(item.price) || 0) > maxPrice) return false;
+    if (idealFor !== "ALL" && !searchable.includes(idealFor)) return false;
+    if (parseFloat(item.rating || "0") < minRating) return false;
     const discNum = parseInt(item.discountLabel, 10) || 0;
     if (discNum < minDiscount) return false;
+    if (inStockOnly && (Number(item.stock) || 0) <= 0) return false;
+    if (
+      selectedSizes.length > 0 &&
+      !selectedSizes.some((sz) =>
+        (item.sizes || []).some(
+          (s) => (s.label || "").toLowerCase() === sz.toLowerCase()
+        )
+      )
+    ) {
+      return false;
+    }
     return true;
   });
 
@@ -92,10 +103,10 @@ export default function CategoryProductsView({ title, categoryKey }) {
       </div>
 
       <div className="ap-filter-group">
-        <h4>{categoryKey === "CAR_DIFFUSERS" ? "Diffuser Type" : "Scent Family"}</h4>
+        <h4>{categoryKey === "CAR_DIFFUSERS" ? "Model & Colour" : "Fragrance Notes"}</h4>
         {(categoryKey === "CAR_DIFFUSERS"
-          ? ["ORIENTAL", "WOODY"]
-          : ["FLORAL", "FRESH"]
+          ? ["Nexo", "Onyx", "Black", "White", "Silver"]
+          : ["Bergamot", "Jasmine", "Amber", "Musk", "Oud", "Leather", "Rose", "Saffron"]
         ).map((fam) => (
           <label key={fam} className="ap-filter-check">
             <input
@@ -103,7 +114,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
               checked={selectedFamilies.includes(fam)}
               onChange={() => toggleFamily(fam)}
             />
-            <span>{fam.charAt(0) + fam.slice(1).toLowerCase()}</span>
+            <span>{fam}</span>
           </label>
         ))}
       </div>
@@ -115,16 +126,16 @@ export default function CategoryProductsView({ title, categoryKey }) {
         </div>
         <input
           type="range"
-          min={1500}
-          max={3000}
-          step={50}
+          min={0}
+          max={500}
+          step={10}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="ap-price-slider"
         />
         <div className="ap-price-bounds">
-          <span>AED 1,500</span>
-          <span>AED 3,000</span>
+          <span>AED 0</span>
+          <span>AED 500</span>
         </div>
       </div>
 
@@ -149,7 +160,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
 
       <div className="ap-filter-group">
         <h4>Pack Size</h4>
-        {["50ml", "100ml", "Personalized"].map((sz) => (
+        {["20ml", "50ml", "100ml"].map((sz) => (
           <label key={sz} className="ap-filter-check">
             <input
               type="checkbox"
@@ -171,21 +182,6 @@ export default function CategoryProductsView({ title, categoryKey }) {
           />
           <span>In Stock Only</span>
         </label>
-      </div>
-
-      <div className="ap-filter-group">
-        <h4>Ideal For</h4>
-        {["ALL", "UNISEX", "MEN", "WOMEN"].map((g) => (
-          <label key={g} className="ap-filter-check">
-            <input
-              type="radio"
-              name="catIdealFor"
-              checked={idealFor === g}
-              onChange={() => setIdealFor(g)}
-            />
-            <span>{g === "ALL" ? "Everyone" : g.charAt(0) + g.slice(1).toLowerCase()}</span>
-          </label>
-        ))}
       </div>
 
       <div className="ap-filter-group">

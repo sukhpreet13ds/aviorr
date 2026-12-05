@@ -11,6 +11,7 @@ export default function AdminWebsiteSettingsPage() {
     heroTitle: "Crafted for the Road",
     heroSubtitle:
       "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
+    heroImage: "/assets/heroBg.webp",
     heroVideoName: "/assets/hero-vide.mp4",
     phone: "+971 4 123 4567",
     email: "support@aviorr.com",
@@ -19,6 +20,10 @@ export default function AdminWebsiteSettingsPage() {
     instagram: "https://instagram.com/aviorr",
     youtube: "https://youtube.com/aviorr",
     whatsapp: "https://wa.me/97141234567",
+    showFacebook: true,
+    showInstagram: true,
+    showYoutube: true,
+    showWhatsapp: true,
   });
 
   const [machines, setMachines] = useState([
@@ -28,6 +33,7 @@ export default function AdminWebsiteSettingsPage() {
     { name: "AVIORR Onyx Silver", subName: "Smart Car Diffuser", price: "AED 288.00", productId: "aviorr-onyx-silver-smart-car-diffuser", image: "/assets/productnew.jpg" },
   ]);
   const [machineFiles, setMachineFiles] = useState({});
+  const [heroImageFile, setHeroImageFile] = useState(null);
 
   useEffect(() => {
     fetch("/api/website-settings", { cache: "no-store" })
@@ -52,6 +58,9 @@ export default function AdminWebsiteSettingsPage() {
       Object.entries(machineFiles).forEach(([idx, file]) => {
         if (file) fd.append(`machineImage_${idx}`, file);
       });
+      if (heroImageFile) {
+        fd.append("heroImageFile", heroImageFile);
+      }
 
       const res = await fetch("/api/website-settings", {
         method: "POST",
@@ -100,6 +109,32 @@ export default function AdminWebsiteSettingsPage() {
                 onChange={(e) => {
                   const f = e.target.files?.[0];
                   if (f) setForm({ ...form, heroVideoName: f.name });
+                }}
+              />
+            </label>
+          </div>
+        </div>
+        <div className="auth-field">
+          <label>Hero Background Image (100vh Banner)</label>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+            <img
+              src={form.heroImage || "/assets/heroBg.webp"}
+              alt="Hero Background"
+              style={{ width: 96, height: 56, objectFit: "cover", borderRadius: 6, border: "1px solid #e2e8f0" }}
+            />
+            <label className="admin-file-drop" style={{ flex: 1 }}>
+              <FiUpload size={16} />
+              <span>{heroImageFile ? heroImageFile.name : "Change Hero Image"}</span>
+              <input
+                type="file"
+                accept="image/*,.webp"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) {
+                    setHeroImageFile(f);
+                    setForm((prev) => ({ ...prev, heroImage: URL.createObjectURL(f) }));
+                  }
+                  e.target.value = "";
                 }}
               />
             </label>
@@ -159,6 +194,15 @@ export default function AdminWebsiteSettingsPage() {
                 value={form.facebook}
                 onChange={(e) => setForm({ ...form, facebook: e.target.value })}
               />
+              <label className="admin-toggle-card" style={{ marginTop: 6 }}>
+                <input
+                  style={{width: '20px'}}
+                  type="checkbox"
+                  checked={form.showFacebook !== false}
+                  onChange={(e) => setForm({ ...form, showFacebook: e.target.checked })}
+                />
+                <span>Show Facebook on site</span>
+              </label>
             </div>
             <div className="auth-field">
               <label htmlFor="ws-ig">Instagram URL</label>
@@ -168,6 +212,15 @@ export default function AdminWebsiteSettingsPage() {
                 value={form.instagram}
                 onChange={(e) => setForm({ ...form, instagram: e.target.value })}
               />
+              <label className="admin-toggle-card" style={{ marginTop: 6 }}>
+                <input
+                  style={{width: '20px'}}
+                  type="checkbox"
+                  checked={form.showInstagram !== false}
+                  onChange={(e) => setForm({ ...form, showInstagram: e.target.checked })}
+                />
+                <span>Show Instagram on site</span>
+              </label>
             </div>
             <div className="auth-field">
               <label htmlFor="ws-yt">YouTube URL</label>
@@ -177,6 +230,15 @@ export default function AdminWebsiteSettingsPage() {
                 value={form.youtube}
                 onChange={(e) => setForm({ ...form, youtube: e.target.value })}
               />
+              <label className="admin-toggle-card" style={{ marginTop: 6 }}>
+                <input
+                  style={{width: '20px'}}
+                  type="checkbox"
+                  checked={form.showYoutube !== false}
+                  onChange={(e) => setForm({ ...form, showYoutube: e.target.checked })}
+                />
+                <span>Show YouTube on site</span>
+              </label>  
             </div>
             <div className="auth-field">
               <label htmlFor="ws-wa">WhatsApp Link</label>
@@ -186,6 +248,15 @@ export default function AdminWebsiteSettingsPage() {
                 value={form.whatsapp}
                 onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
               />
+              <label className="admin-toggle-card" style={{ marginTop: 6 }}>
+                <input
+                  style={{width: '20px'}}
+                  type="checkbox"
+                  checked={form.showWhatsapp !== false}
+                  onChange={(e) => setForm({ ...form, showWhatsapp: e.target.checked })}
+                />
+                <span>Show WhatsApp on site</span>
+              </label>
             </div>
           </div>
         </div>
@@ -204,7 +275,7 @@ export default function AdminWebsiteSettingsPage() {
                   <span>Change Image</span>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/*,.webp"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
                       if (f) {

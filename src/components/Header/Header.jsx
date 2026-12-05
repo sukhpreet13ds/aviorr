@@ -62,6 +62,22 @@ export default function Header() {
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
     const [catalogProducts, setCatalogProducts] = useState([]);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    useEffect(() => {
+        const checkAuth = () => {
+            try {
+                const raw = localStorage.getItem("aviorr_user");
+                const parsed = raw ? JSON.parse(raw) : null;
+                setIsLoggedIn(Boolean(parsed && parsed.email));
+            } catch {
+                setIsLoggedIn(false);
+            }
+        };
+        checkAuth();
+        window.addEventListener("storage", checkAuth);
+        return () => window.removeEventListener("storage", checkAuth);
+    }, []);
 
     useEffect(() => {
         fetchProducts().then((list) =>
@@ -246,12 +262,14 @@ export default function Header() {
                         </button>
 
                         <Link
-                            href="/login"
+                            href={isLoggedIn ? "/account" : "/login"}
                             className="header-action header-login-btn"
-                            aria-label="Login"
+                            aria-label={isLoggedIn ? "Account" : "Login"}
                         >
                             <FiUser size={20} />
-                            <span className="header-action-text">{t.nav.login}</span>
+                            {!isLoggedIn && (
+                                <span className="header-action-text">{t.nav.login}</span>
+                            )}
                         </Link>
                     </nav>
                 </div>
@@ -317,8 +335,15 @@ export default function Header() {
                     <div className="mega-menu-right">
                         <p className="mega-menu-grid-title">{t.nav.featuredProductsTitle}</p>
                         <div className="mega-menu-grid">
-                            {FEATURED_ITEMS.map((item) => (
-                                <a
+                            {(catalogProducts.filter((p) => p.showInMegaMenu).length > 0
+                                ? catalogProducts.filter((p) => p.showInMegaMenu).map((p) => ({
+                                    name: getLocalizedProduct(p, lang).name,
+                                    image: p.image,
+                                    href: `/products/${p.slug}`,
+                                }))
+                                : FEATURED_ITEMS
+                            ).map((item) => (
+                                <Link
                                     key={item.name}
                                     href={item.href}
                                     className="mega-menu-card"
@@ -331,7 +356,7 @@ export default function Header() {
                                         decoding="async"
                                     />
                                     <span className="mega-menu-card-label">{item.name}</span>
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     </div>

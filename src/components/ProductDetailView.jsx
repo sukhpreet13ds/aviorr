@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   FiArrowRight,
@@ -9,12 +9,14 @@ import {
   FiChevronRight,
   FiMapPin,
   FiMinus,
+  FiPlay,
   FiPlus,
   FiRefreshCw,
   FiShield,
   FiStar,
   FiTag,
   FiTruck,
+  FiX,
 } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -57,6 +59,32 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const relatedRef = useRef(null);
   const thumbsRef = useRef(null);
+  const videosRef = useRef(null);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const [canPrevVideo, setCanPrevVideo] = useState(false);
+  const [canNextVideo, setCanNextVideo] = useState(true);
+  const PRODUCT_VIDEOS = [
+    "/assets/video1.mp4",
+    "/assets/video2.mp4",
+    "/assets/video3.mp4",
+  ];
+
+  const updateVideoArrows = () => {
+    const el = videosRef.current;
+    if (!el) return;
+    setCanPrevVideo(el.scrollLeft > 4);
+    setCanNextVideo(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateVideoArrows();
+  }, []);
+
+  const scrollVideos = (direction) => {
+    const el = videosRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * (el.clientWidth * 0.52), behavior: "smooth" });
+  };
 
   const handleMainMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -317,6 +345,51 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                 </div>
               </div>
 
+              {/* Horizontal Product Videos */}
+              <div className="pd-videos-bar">
+                <button
+                  type="button"
+                  className="pd-video-nav-btn prev"
+                  aria-label="Previous video"
+                  onClick={() => scrollVideos(-1)}
+                >
+                  <FiChevronLeft size={16} />
+                </button>
+                <div
+                  ref={videosRef}
+                  className="pd-videos-track"
+                >
+                  {PRODUCT_VIDEOS.map((vSrc, idx) => (
+                    <button
+                      key={vSrc}
+                      type="button"
+                      className="pd-video-thumb-card"
+                      aria-label={`Play video ${idx + 1}`}
+                      onClick={() => setActiveVideo(vSrc)}
+                    >
+                      <video
+                        src={vSrc}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="pd-video-thumb-el"
+                      />
+                      <span className="pd-video-play-badge">
+                        <FiPlay size={16} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="pd-video-nav-btn next"
+                  aria-label="Next video"
+                  onClick={() => scrollVideos(1)}
+                >
+                  <FiChevronRight size={16} />
+                </button>
+              </div>
+
               {/* Super Saver Deal - only when Admin added an offerLine */}
               {product.offerLine && product.offerLine.trim() !== "" && (
                 <div className="pd-saver-wrap">
@@ -433,6 +506,32 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
           </section>
         </div>
       </main>
+      {activeVideo && (
+        <div
+          className="pd-video-modal-backdrop"
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="pd-video-modal-box" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="pd-video-modal-close"
+              aria-label="Close video"
+              onClick={() => setActiveVideo(null)}
+            >
+              <FiX size={20} />
+            </button>
+            <video
+              src={activeVideo}
+              controls
+              autoPlay
+              playsInline
+              className="pd-video-modal-player"
+            />
+          </div>
+        </div>
+      )}
 
       <Footer />
     </>

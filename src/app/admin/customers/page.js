@@ -46,6 +46,7 @@ export default function AdminCustomersPage() {
                 <th>S.No</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Account Type</th>
                 <th>City</th>
                 <th>Orders</th>
                 <th>Payment Status</th>
@@ -55,12 +56,15 @@ export default function AdminCustomersPage() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: "28px" }}>
+                  <td colSpan={8} style={{ textAlign: "center", padding: "28px" }}>
                     No registered customers yet.
                   </td>
                 </tr>
               ) : (
                 filtered.map((cust, idx) => {
+                  const accType =
+                    cust.accountType ||
+                    (cust.verified || cust.password ? "Registered" : "Guest");
                   const paySt = cust.paymentStatus || (cust.ordersCount > 0 ? "Paid" : "Registered");
                   const badgeStyle =
                     paySt === "Paid"
@@ -83,6 +87,21 @@ export default function AdminCustomersPage() {
                         </strong>
                       </td>
                       <td>{cust.email}</td>
+                      <td>
+                        <span
+                          style={{
+                            padding: "3px 10px",
+                            borderRadius: "999px",
+                            fontSize: "11px",
+                            fontWeight: 600,
+                            display: "inline-block",
+                            background: accType === "Registered" ? "#dbeafe" : "#f3f4f6",
+                            color: accType === "Registered" ? "#1d4ed8" : "#4b5563",
+                          }}
+                        >
+                          {accType}
+                        </span>
+                      </td>
                       <td>{cust.city || "—"}</td>
                       <td>{cust.ordersCount ?? 0}</td>
                       <td>
@@ -150,6 +169,7 @@ export default function AdminCustomersPage() {
               <p><strong>City:</strong> {selectedCustomer.city}</p>
               <p><strong>Zip Code:</strong> {selectedCustomer.zipCode}</p>
               <p><strong>Full Address:</strong> {selectedCustomer.fullAddress}</p>
+              <p><strong>Account Type:</strong> {selectedCustomer.accountType || (selectedCustomer.verified || selectedCustomer.password ? "Registered" : "Guest")}</p>
               <p><strong>Payment Status:</strong> {selectedCustomer.paymentStatus || "Registered"}</p>
               <p><strong>Total Orders:</strong> {selectedCustomer.ordersCount ?? 0}</p>
               <p><strong>Total Spent:</strong> {formatINR(selectedCustomer.totalSpent ?? 0)}</p>

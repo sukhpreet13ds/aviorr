@@ -1,6 +1,10 @@
+"use client";
+
 import PolicyPageLayout from "@/components/PolicyPageLayout";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 export default function ReturnRefundPolicyPage() {
+  const siteSettings = useWebsiteSettings();
   return (
     <PolicyPageLayout
       title="Return and Refund Policy"
@@ -117,9 +121,9 @@ export default function ReturnRefundPolicyPage() {
       <p>
         Brand: Aviorr
         <br />
-        Email: support@aviorr.com
+        Email: {siteSettings.email}
         <br />
-        Phone: +971 4 123 4567
+        Phone: {siteSettings.phone}
       </p>
       <p>
         Please include your order number in all return and refund inquiries so

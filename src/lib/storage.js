@@ -50,6 +50,26 @@ export async function writeDataJson(filename, data) {
   await fs.writeFile(target, JSON.stringify(data, null, 2), "utf8");
 }
 
+const MIME_TO_EXT = {
+  "image/webp": ".webp",
+  "image/png": ".png",
+  "image/jpeg": ".jpg",
+  "image/jpg": ".jpg",
+  "image/gif": ".gif",
+  "image/avif": ".avif",
+  "image/svg+xml": ".svg",
+};
+
+const EXT_TO_MIME = {
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".avif": "image/avif",
+  ".svg": "image/svg+xml",
+};
+
 /**
  * Saves an uploaded image File to public/uploads locally, or encodes as a data URL
  * on Vercel where the deployment filesystem is read-only.
@@ -57,14 +77,19 @@ export async function writeDataJson(filename, data) {
 export async function saveUploadedImage(file) {
   if (!file || typeof file === "string" || !file.size) return null;
   const buffer = Buffer.from(await file.arrayBuffer());
+  const rawExt = path.extname(file.name || "").toLowerCase();
+  const rawType = String(file.type || "").toLowerCase();
 
   if (IS_VERCEL) {
-    const mime = file.type || "image/png";
+    const mime =
+      (rawType.startsWith("image/") && rawType) ||
+      EXT_TO_MIME[rawExt] ||
+      "image/png";
     return `data:${mime};base64,${buffer.toString("base64")}`;
   }
 
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  const ext = path.extname(file.name || "") || ".png";
+  const ext = rawExt || MIME_TO_EXT[rawType] || ".png";
   const filename = `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}${ext}`;
   await fs.writeFile(path.join(UPLOAD_DIR, filename), buffer);
   return `/uploads/${filename}`;
