@@ -21,6 +21,22 @@
     "/assets/slide2.jpg",
     "/assets/slide3.jpg"
   ],
+  "categoryBoxes": [
+    {
+      "title": "Car Diffusers",
+      "subtitle": "Nexo and Onyx. Each includes a fragrance.",
+      "linkText": "SHOP DIFFUSER",
+      "href": "/car-diffusers",
+      "image": "/uploads/prod_1796574673578_igqrk.webp"
+    },
+    {
+      "title": "Aroma Oil Refills",
+      "subtitle": "Eight fragrances. 20ml. Made in Dubai.",
+      "linkText": "SHOP REFILL",
+      "href": "/fragrances",
+      "image": "/uploads/prod_1796574673583_kypb9.webp"
+    }
+  ],
   "machines": [
     {
       "name": "AVIORR Nexo Black",
