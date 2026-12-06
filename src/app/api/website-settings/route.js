@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { readDataJson, saveUploadedImage, writeDataJson } from "@/lib/storage";
 import { requireAdmin } from "@/lib/adminAuth";
 
+export const dynamic = "force-dynamic";
+
 const SETTINGS_FILE = "website_settings.json";
 
 const DEFAULT_SETTINGS = {
