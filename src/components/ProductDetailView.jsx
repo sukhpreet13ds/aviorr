@@ -23,6 +23,7 @@ import Footer from "@/components/Footer/Footer";
 import { PRODUCTS_CATALOG, formatINR, getLocalizedProduct } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
+import OfferCountdown from "@/components/OfferCountdown";
 
 const SIZES = [
   { label: "50ml", multiplier: 0.65 },
@@ -203,7 +204,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                   {"★★★★★"}
                 </div>
                 <span className="pd-rating-text">
-                  {product.rating} &nbsp;|&nbsp; {product.reviewCount} reviews
+                  {product.rating}
                 </span>
               </div>
 
@@ -242,6 +243,9 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                     )}
                   </div>
                   <p className="pd-tax-note">{t.productDetail.inclTaxes}</p>
+                  {rawProduct.offerEnabled && rawProduct.offerEndsAt && (
+                    <OfferCountdown endsAt={rawProduct.offerEndsAt} variant="detail" />
+                  )}
                 </div>
               </div>
 

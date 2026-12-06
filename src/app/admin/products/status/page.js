@@ -21,6 +21,14 @@ export default function AdminProductStatusPage() {
     );
   };
 
+  const toggleMegaMenu = async (item) => {
+    const nextVal = !item.showInMegaMenu;
+    await updateProduct({ id: item.id, showInMegaMenu: nextVal });
+    setItems((prev) =>
+      prev.map((p) => (p.id === item.id ? { ...p, showInMegaMenu: nextVal } : p))
+    );
+  };
+
   const visible = items.filter((p) => (p.status || "Active") === tab);
 
   return (
@@ -53,6 +61,7 @@ export default function AdminProductStatusPage() {
                 <th>Name</th>
                 <th>Price</th>
                 <th>Status</th>
+                <th>Mega Menu</th>
                 <th>Switch</th>
               </tr>
             </thead>
@@ -76,6 +85,15 @@ export default function AdminProductStatusPage() {
                     >
                       {item.status || "Active"}
                     </span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className="admin-small-btn"
+                      onClick={() => toggleMegaMenu(item)}
+                    >
+                      {item.showInMegaMenu ? "Enabled (Hide)" : "Disabled (Show)"}
+                    </button>
                   </td>
                   <td>
                     <button

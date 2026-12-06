@@ -176,7 +176,7 @@
   }
 
   .hero-section {
-    height: calc(100vh - 60px);
+    height: calc(80vh - 60px);
   }
 
   .hero-eyebrow {
@@ -187,7 +187,7 @@
   .products-section {
     position: relative;
     height: auto;
-    min-height: calc(100vh - 60px);
+    min-height: calc(88vh - 60px);
     padding: 24px 0;
   }
 
@@ -751,5 +751,56 @@
 
   .admin-brand-logo {
     height: 50px !important;
+  }
+
+  .category-showcase-section {
+    padding: 36px 16px;
+  }
+
+  .category-showcase-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    scrollbar-width: none;
+  }
+
+  .category-showcase-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-showcase-card {
+    flex: 0 0 86%;
+    min-height: 360px;
+    scroll-snap-align: start;
+  }
+
+  .category-showcase-content {
+    padding: 24px 20px;
+  }
+
+  .category-mobile-arrow {
+    display: inline-flex;
+    z-index: 4;
+  }
+
+  .eight-fragrances-curved-section {
+    border-radius: 24px;
+    margin: 16px 8px;
+    padding: 40px 14px;
+  }
+
+  .eight-fragrances-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .video-showcase-section {
+    padding: 40px 16px;
+  }
+
+  .video-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }

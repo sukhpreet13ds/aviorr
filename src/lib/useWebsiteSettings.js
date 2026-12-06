@@ -19,6 +19,25 @@ export const DEFAULT_WEBSITE_SETTINGS = {
   showInstagram: true,
   showYoutube: true,
   showWhatsapp: true,
+  showMegaMenuProducts: true,
+  offerSlidesEnabled: true,
+  offerSlides: ["/assets/slide1.jpg", "/assets/slide2.jpg", "/assets/slide3.jpg"],
+  categoryBoxes: [
+    {
+      title: "Car Diffusers",
+      subtitle: "Nexo and Onyx. Each includes a fragrance.",
+      linkText: "SHOP DIFFUSER",
+      href: "/car-diffusers",
+      image: "/assets/product1.png",
+    },
+    {
+      title: "Aroma Oil Refills",
+      subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+      linkText: "SHOP REFILL",
+      href: "/fragrances",
+      image: "/assets/productnew.jpg",
+    },
+  ],
 };
 
 export function useWebsiteSettings() {

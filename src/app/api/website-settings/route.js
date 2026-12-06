@@ -21,6 +21,25 @@ const DEFAULT_SETTINGS = {
   showInstagram: true,
   showYoutube: true,
   showWhatsapp: true,
+  showMegaMenuProducts: true,
+  offerSlidesEnabled: true,
+  offerSlides: ["/assets/slide1.jpg", "/assets/slide2.jpg", "/assets/slide3.jpg"],
+  categoryBoxes: [
+    {
+      title: "Car Diffusers",
+      subtitle: "Nexo and Onyx. Each includes a fragrance.",
+      linkText: "SHOP DIFFUSER",
+      href: "/car-diffusers",
+      image: "/assets/product1.png",
+    },
+    {
+      title: "Aroma Oil Refills",
+      subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+      linkText: "SHOP REFILL",
+      href: "/fragrances",
+      image: "/assets/productnew.jpg",
+    },
+  ],
   machines: [
     {
       name: "AVIORR Nexo Black",
@@ -86,9 +105,28 @@ export async function POST(req) {
           uploadedMachines[i] = savedPath;
         }
       }
+      for (let i = 0; i < 2; i += 1) {
+        const file = formData.get(`categoryBoxImage_${i}`);
+        const savedPath = await saveUploadedImage(file);
+        if (savedPath) {
+          if (!Array.isArray(payload.categoryBoxes)) {
+            payload.categoryBoxes = [...DEFAULT_SETTINGS.categoryBoxes];
+          }
+          if (payload.categoryBoxes[i]) {
+            payload.categoryBoxes[i] = { ...payload.categoryBoxes[i], image: savedPath };
+          }
+        }
+      }
       const uploadedHeroImg = await saveUploadedImage(formData.get("heroImageFile"));
       if (uploadedHeroImg) {
         payload.heroImage = uploadedHeroImg;
+      }
+      const uploadedOfferSlide = await saveUploadedImage(formData.get("offerSlideFile"));
+      if (uploadedOfferSlide) {
+        const baseSlides = Array.isArray(payload.offerSlides)
+          ? payload.offerSlides
+          : DEFAULT_SETTINGS.offerSlides;
+        payload.offerSlides = [...baseSlides, uploadedOfferSlide];
       }
     } else {
       payload = await req.json();
@@ -111,10 +149,37 @@ export async function POST(req) {
           : String(m.image || DEFAULT_SETTINGS.machines[idx].image)),
     }));
 
+    const rawSlides = Array.isArray(payload.offerSlides)
+      ? payload.offerSlides
+      : Array.isArray(existing?.offerSlides)
+      ? existing.offerSlides
+      : DEFAULT_SETTINGS.offerSlides;
+    const nextSlides = rawSlides.filter(
+      (s) => typeof s === "string" && s.trim() && !s.startsWith("blob:")
+    );
+
+    const baseCategoryBoxes =
+      Array.isArray(payload.categoryBoxes) && payload.categoryBoxes.length === 2
+        ? payload.categoryBoxes
+        : Array.isArray(existing?.categoryBoxes) && existing.categoryBoxes.length === 2
+        ? existing.categoryBoxes
+        : DEFAULT_SETTINGS.categoryBoxes;
+    const nextCategoryBoxes = baseCategoryBoxes.map((b, idx) => ({
+      title: String(b.title || DEFAULT_SETTINGS.categoryBoxes[idx].title).trim(),
+      subtitle: String(b.subtitle || DEFAULT_SETTINGS.categoryBoxes[idx].subtitle).trim(),
+      linkText: String(b.linkText || DEFAULT_SETTINGS.categoryBoxes[idx].linkText).trim(),
+      href: String(b.href || DEFAULT_SETTINGS.categoryBoxes[idx].href).trim(),
+      image: String(b.image || "").startsWith("blob:")
+        ? existing?.categoryBoxes?.[idx]?.image || DEFAULT_SETTINGS.categoryBoxes[idx].image
+        : String(b.image || DEFAULT_SETTINGS.categoryBoxes[idx].image),
+    }));
+
     const nextSettings = {
       ...DEFAULT_SETTINGS,
       ...(existing && !Array.isArray(existing) ? existing : {}),
       ...payload,
+      offerSlides: nextSlides,
+      categoryBoxes: nextCategoryBoxes,
       machines: nextMachines,
     };
 

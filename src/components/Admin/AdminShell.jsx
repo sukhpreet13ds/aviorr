@@ -10,6 +10,7 @@ import {
   FiGlobe,
   FiGrid,
   FiLogOut,
+  FiMail,
   FiMenu,
   FiSettings,
   FiShoppingCart,
@@ -212,7 +213,7 @@ export default function AdminShell({ title, children }) {
             }`}
             onClick={() => setMobileOpen(false)}
           >
-            <FiUsers size={17} />
+            <FiMail size={17} />
             <span>Subscribers</span>
           </Link>
 

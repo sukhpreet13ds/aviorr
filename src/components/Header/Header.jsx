@@ -15,6 +15,7 @@ import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatINR, getLocalizedProduct } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
+import { useWebsiteSettings } from "@/lib/useWebsiteSettings";
 
 const FEATURED_ITEMS = [
     {
@@ -61,6 +62,8 @@ export default function Header() {
     });
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
+    const siteSettings = useWebsiteSettings();
+    const showMegaMenuProducts = siteSettings.showMegaMenuProducts !== false;
     const [catalogProducts, setCatalogProducts] = useState([]);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
 
@@ -267,9 +270,6 @@ export default function Header() {
                             aria-label={isLoggedIn ? "Account" : "Login"}
                         >
                             <FiUser size={20} />
-                            {!isLoggedIn && (
-                                <span className="header-action-text">{t.nav.login}</span>
-                            )}
                         </Link>
                     </nav>
                 </div>
@@ -283,6 +283,11 @@ export default function Header() {
             >
                 <div
                     className={`mega-menu-panel ${menuOpen ? "is-open" : ""}`}
+                    style={
+                        !showMegaMenuProducts
+                            ? { gridTemplateColumns: "1fr", width: "min(360px, 100vw)" }
+                            : undefined
+                    }
                     onClick={(e) => e.stopPropagation()}
                     role="dialog"
                     aria-modal="true"
@@ -332,34 +337,36 @@ export default function Header() {
                     </div>
 
                     {/* Center Featured Products Grid */}
-                    <div className="mega-menu-right">
-                        <p className="mega-menu-grid-title">{t.nav.featuredProductsTitle}</p>
-                        <div className="mega-menu-grid">
-                            {(catalogProducts.filter((p) => p.showInMegaMenu).length > 0
-                                ? catalogProducts.filter((p) => p.showInMegaMenu).map((p) => ({
-                                    name: getLocalizedProduct(p, lang).name,
-                                    image: p.image,
-                                    href: `/products/${p.slug}`,
-                                }))
-                                : FEATURED_ITEMS
-                            ).map((item) => (
-                                <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    className="mega-menu-card"
-                                    onClick={() => setMenuOpen(false)}
-                                >
-                                    <img
-                                        src={item.image}
-                                        alt={item.name}
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                    <span className="mega-menu-card-label">{item.name}</span>
-                                </Link>
-                            ))}
+                    {showMegaMenuProducts && (
+                        <div className="mega-menu-right">
+                            <p className="mega-menu-grid-title">{t.nav.featuredProductsTitle}</p>
+                            <div className="mega-menu-grid">
+                                {(catalogProducts.filter((p) => p.showInMegaMenu).length > 0
+                                    ? catalogProducts.filter((p) => p.showInMegaMenu).map((p) => ({
+                                        name: getLocalizedProduct(p, lang).name,
+                                        image: p.image,
+                                        href: `/products/${p.slug}`,
+                                    }))
+                                    : FEATURED_ITEMS
+                                ).map((item) => (
+                                    <Link
+                                        key={item.name}
+                                        href={item.href}
+                                        className="mega-menu-card"
+                                        onClick={() => setMenuOpen(false)}
+                                    >
+                                        <img
+                                            src={item.image}
+                                            alt={item.name}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                        <span className="mega-menu-card-label">{item.name}</span>
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     <button
                         type="button"

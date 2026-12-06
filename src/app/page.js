@@ -8,6 +8,7 @@ import {
   FiAward,
   FiChevronLeft,
   FiChevronRight,
+  FiPlay,
   FiRefreshCw,
   FiShield,
   FiSliders,
@@ -217,13 +218,33 @@ const REVIEWS = [
   },
 ];
 
+const VIDEO_SLIDES = [
+  {
+    src: "/assets/video1.mp4",
+    poster: "/assets/video1thumnail.jpg",
+    title: "Open the box",
+    desc: "See what arrives at your door: your diffuser, your first fragrance and everything you need to start.",
+    nextLabel: "Next",
+  },
+  {
+    src: "/assets/video2.mp4",
+    poster: "",
+    title: "Precision Diffusion",
+    desc: "Micro-mist technology delivers pure, consistent aroma throughout your cabin with whisper-quiet elegance.",
+    nextLabel: "Previous",
+  },
+];
+
 export default function Home() {
   const videoRef = useRef(null);
   const productsSectionRef = useRef(null);
   const showcaseRef = useRef(null);
+  const categoryShowcaseRef = useRef(null);
   const bestSellersRef = useRef(null);
   const scentsRef = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [videoSlide, setVideoSlide] = useState(0);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [showcaseMachines, setShowcaseMachines] = useState(PRODUCTS);
   const { addToCart, setCartOpen } = useCart();
@@ -296,7 +317,33 @@ export default function Home() {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const categoryBoxes =
+    Array.isArray(siteSettings.categoryBoxes) && siteSettings.categoryBoxes.length === 2
+      ? siteSettings.categoryBoxes
+      : [
+          {
+            title: "Car Diffusers",
+            subtitle: "Nexo and Onyx. Each includes a fragrance.",
+            linkText: "SHOP DIFFUSER",
+            href: "/car-diffusers",
+            image: "/assets/product1.png",
+          },
+          {
+            title: "Aroma Oil Refills",
+            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            linkText: "SHOP REFILL",
+            href: "/fragrances",
+            image: "/assets/productnew.jpg",
+          },
+        ];
+
+  const scrollCategoryBoxes = (dir) => {
+    const el = categoryShowcaseRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -314,15 +361,102 @@ export default function Home() {
     );
 
     observer.observe(section);
-    return () => observer.disconnect();
+    const categoryBoxes =
+    Array.isArray(siteSettings.categoryBoxes) && siteSettings.categoryBoxes.length === 2
+      ? siteSettings.categoryBoxes
+      : [
+          {
+            title: "Car Diffusers",
+            subtitle: "Nexo and Onyx. Each includes a fragrance.",
+            linkText: "SHOP DIFFUSER",
+            href: "/car-diffusers",
+            image: "/assets/product1.png",
+          },
+          {
+            title: "Aroma Oil Refills",
+            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            linkText: "SHOP REFILL",
+            href: "/fragrances",
+            image: "/assets/productnew.jpg",
+          },
+        ];
+
+  const scrollCategoryBoxes = (dir) => {
+    const el = categoryShowcaseRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  return () => observer.disconnect();
   }, []);
 
+  const offerSlidesEnabled = siteSettings.offerSlidesEnabled !== false;
+  const activeSlides = Array.isArray(siteSettings.offerSlides)
+    ? siteSettings.offerSlides.map((src, idx) => ({
+        src,
+        alt: `Aviorr Collection Slide ${idx + 1}`,
+      }))
+    : SLIDES;
+
   useEffect(() => {
+    if (!offerSlidesEnabled || activeSlides.length <= 1) return;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % SLIDES.length);
+      setActiveSlide((prev) => (prev + 1) % activeSlides.length);
     }, 4500);
-    return () => clearInterval(timer);
-  }, [activeSlide]);
+    const categoryBoxes =
+    Array.isArray(siteSettings.categoryBoxes) && siteSettings.categoryBoxes.length === 2
+      ? siteSettings.categoryBoxes
+      : [
+          {
+            title: "Car Diffusers",
+            subtitle: "Nexo and Onyx. Each includes a fragrance.",
+            linkText: "SHOP DIFFUSER",
+            href: "/car-diffusers",
+            image: "/assets/product1.png",
+          },
+          {
+            title: "Aroma Oil Refills",
+            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            linkText: "SHOP REFILL",
+            href: "/fragrances",
+            image: "/assets/productnew.jpg",
+          },
+        ];
+
+  const scrollCategoryBoxes = (dir) => {
+    const el = categoryShowcaseRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  return () => clearInterval(timer);
+  }, [activeSlide, offerSlidesEnabled, activeSlides.length]);
+
+  const categoryBoxes =
+    Array.isArray(siteSettings.categoryBoxes) && siteSettings.categoryBoxes.length === 2
+      ? siteSettings.categoryBoxes
+      : [
+          {
+            title: "Car Diffusers",
+            subtitle: "Nexo and Onyx. Each includes a fragrance.",
+            linkText: "SHOP DIFFUSER",
+            href: "/car-diffusers",
+            image: "/assets/product1.png",
+          },
+          {
+            title: "Aroma Oil Refills",
+            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            linkText: "SHOP REFILL",
+            href: "/fragrances",
+            image: "/assets/productnew.jpg",
+          },
+        ];
+
+  const scrollCategoryBoxes = (dir) => {
+    const el = categoryShowcaseRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
 
   return (
     <>
@@ -340,32 +474,50 @@ export default function Home() {
         >
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
             <h1 className="hero-title">{t.hero.title}</h1>
+            <a href="#products" className="hero-cta-btn">
+              Discover Aviorr Products
+            </a>
           </div>
         </section>
 
-        {/* Next 100vh: Products Section in front of playing background video */}
-        <section id="products" ref={productsSectionRef} className="products-section">
-          <div className="products-bg-video-wrap" aria-hidden="true">
-            <video
-              ref={videoRef}
-              className="hero-video"
-              src="/assets/hero-vide.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
-            <div className="products-bg-dark-overlay" />
+        {/* Category Showcase: Two Big Boxes (Car Diffusers & Aroma Oil Refills) */}
+        <section className="category-showcase-section" aria-label="Featured Categories">
+          <h2 className="category-family-title">AVIORR APEX</h2>
+          <div ref={categoryShowcaseRef} className="category-showcase-grid">
+            {categoryBoxes.map((box, idx) => (
+              <Link
+                key={`${box.title}-${idx}`}
+                href={box.href || (idx === 0 ? "/car-diffusers" : "/fragrances")}
+                className="category-showcase-card"
+              >
+                <img
+                  src={box.image}
+                  alt={box.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="category-showcase-bg"
+                />
+                <div className="category-showcase-overlay" aria-hidden="true" />
+                <div className="category-showcase-content">
+                  <h2>{box.title}</h2>
+                  <p>{box.subtitle}</p>
+                  <span className="category-showcase-link">
+                    <span>{box.linkText}</span>
+                    <FiArrowUpRight size={16} />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
-          <button
-            type="button"
-            className="mobile-slider-arrow prev"
-            aria-label="Previous product"
-            onClick={() => scrollProducts(-1)}
-          >
-            <FiChevronLeft size={24} />
-          </button>
+        </section>
+
+        {/* Next 100vh: Four Machines Section */}
+        <section id="products" ref={productsSectionRef} className="products-section">
+          <div className="machines-section-header">
+            <span className="machines-eyebrow">THE MACHINES</span>
+            <h2 className="machines-title">Choose your diffuser</h2>
+            <p className="machines-subtitle">Every diffuser arrives with a fragrance already</p>
+          </div>
 
           <div ref={showcaseRef} className="hero-products-showcase">
             {showcaseMachines.map((product, idx) => (
@@ -394,7 +546,6 @@ export default function Home() {
                     <h3>{product.name}</h3>
                     <p>{product.finish}</p>
                   </div>
-                  <span>{product.price}</span>
                 </div>
 
                 <Link
@@ -407,15 +558,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <button
-            type="button"
-            className="mobile-slider-arrow next"
-            aria-label="Next product"
-            onClick={() => scrollProducts(1)}
-          >
-            <FiChevronRight size={24} />
-          </button>
         </section>
 
         {/* Seamless Collection Marquee */}
@@ -431,43 +573,49 @@ export default function Home() {
         </section>
 
         {/* White Background Auto-Sliding Showcase */}
-        <section className="white-slider-section">
-          <Link href="/offers" className="white-slider-container" aria-label="View Offers">
-            {SLIDES.map((slide, idx) => (
-              <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                loading="lazy"
-                decoding="async"
-                className={`white-slider-img ${
-                  idx === activeSlide ? "is-active" : ""
-                }`}
-              />
-            ))}
-
-            <div className="white-slider-controls" role="tablist" aria-label="Slide navigation">
-              {SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeSlide}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`white-slider-bar ${
-                    idx === activeSlide ? "is-active" : ""
+        {offerSlidesEnabled && activeSlides.length > 0 && (
+          <section className="white-slider-section">
+            <Link href="/offers" className="white-slider-container" aria-label="View Offers">
+              {activeSlides.map((slide, idx) => (
+                <img
+                  key={`${slide.src}-${idx}`}
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`white-slider-img ${
+                    idx === activeSlide % activeSlides.length ? "is-active" : ""
                   }`}
-                  onClick={() => setActiveSlide(idx)}
-                >
-                  <span
-                    key={idx === activeSlide ? `fill-${activeSlide}` : `idle-${idx}`}
-                    className="white-slider-bar-fill"
-                  />
-                </button>
+                />
               ))}
-            </div>
-          </Link>
-        </section>
+
+              <div className="white-slider-controls" role="tablist" aria-label="Slide navigation">
+                {activeSlides.map((slide, idx) => (
+                  <button
+                    key={`${slide.src}-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeSlide % activeSlides.length}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`white-slider-bar ${
+                      idx === activeSlide % activeSlides.length ? "is-active" : ""
+                    }`}
+                    onClick={() => setActiveSlide(idx)}
+                  >
+                    <span
+                      key={
+                        idx === activeSlide % activeSlides.length
+                          ? `fill-${activeSlide}`
+                          : `idle-${idx}`
+                      }
+                      className="white-slider-bar-fill"
+                    />
+                  </button>
+                ))}
+              </div>
+            </Link>
+          </section>
+        )}
 
         {/* How It Works: Choose - Place - Refill */}
         <section className="light-section how-works-section">
@@ -492,11 +640,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Eight Fragrances: Quiet Grid */}
-        <section id="eight-fragrances" className="light-section eight-fragrances-section">
+        {/* Eight Fragrances: Curved Card Grid (No Pricing) */}
+        <section id="eight-fragrances" className="eight-fragrances-curved-section">
           <div className="section-inner">
-            <h2 className="section-heading centered-heading">{t.sections.eightFragrances}</h2>
-            <div className="eight-fragrances-grid">
+            <div className="eight-fragrances-header">
+              <h2 className="section-heading centered-heading" style={{ color: "#ffffff", marginBottom: 8 }}>
+                {t.sections.eightFragrances}
+              </h2>
+              <p className="eight-fragrances-subtitle">AROMA OIL · 20ML · MADE IN DUBAI</p>
+            </div>
+            <div className="eight-fragrances-cards-grid">
               {catalogProducts
                 .filter(
                   (p) =>
@@ -505,126 +658,113 @@ export default function Home() {
                 )
                 .map((rawFrag) => {
                   const frag = getLocalizedProduct(rawFrag, lang);
-                  const notePreview =
-                    Array.isArray(frag.bullets) && frag.bullets.length > 0
-                      ? frag.bullets[0].replace(/^Top Notes:\s*/i, "")
-                      : frag.notes || "";
                   return (
-                    <Link
-                      key={frag.id}
-                      href={`/products/${frag.slug}`}
-                      className="quiet-frag-card"
-                    >
-                      <img
-                        src={frag.image}
-                        alt={frag.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="quiet-frag-img"
-                      />
-                      <div className="quiet-frag-body">
-                        <span className="quiet-frag-family">
-                          {frag.specs?.[1]?.value || frag.category}
-                        </span>
-                        <h3 className="quiet-frag-name">{frag.name}</h3>
+                    <div key={frag.id} className="best-seller-card eight-frag-product-card">
+                      <Link href={`/products/${frag.slug}`} className="best-seller-img-wrap">
+                        <img
+                          src={frag.image}
+                          alt={frag.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="best-seller-img"
+                        />
+                      </Link>
+                      <div className="best-seller-body">
+                        <div className="best-seller-title-row">
+                          <Link href={`/products/${frag.slug}`} className="best-seller-link">
+                            <h3 className="best-seller-name">{frag.name}</h3>
+                          </Link>
+                          <span className="best-seller-rating">
+                            <FiStar className="rating-star" /> {frag.rating}
+                          </span>
+                        </div>
+                        <p className="best-seller-notes">{frag.notes}</p>
                         <p className="best-seller-origin">{t.sections.madeInDubai}</p>
-                        <p className="quiet-frag-notes">{notePreview}</p>
+                        <button
+                          type="button"
+                          className="quick-add-btn"
+                          onClick={() => {
+                            addToCart(rawFrag, "100ml", 1);
+                            setCartOpen(true);
+                          }}
+                        >
+                          {t.sections.quickAdd}
+                        </button>
+                        <Link href={`/products/${frag.slug}`} className="buy-now-btn pd-card-link-btn">
+                          {t.sections.buyNow}
+                        </Link>
                       </div>
-                    </Link>
+                    </div>
                   );
                 })}
             </div>
           </div>
         </section>
 
-        {/* Our Best Sellers */}
-        <div id="featured-products" className="best-sellers-wrapper">
-          <section className="light-section best-sellers-section">
-          <div className="section-inner">
-            <div className="best-sellers-header">
-              <h2 className="section-heading">{t.sections.featuredProducts}</h2>
-              <div className="best-sellers-arrows">
+        {/* Video Showcase Section (Left Video, Right Content + Next Slide) */}
+        <section className="video-showcase-section" aria-label="Experience Aviorr">
+          <div className="section-inner video-showcase-grid">
+            <div className="video-showcase-media">
+              <video
+                key={VIDEO_SLIDES[videoSlide].src}
+                ref={videoRef}
+                src={VIDEO_SLIDES[videoSlide].src}
+                poster={VIDEO_SLIDES[videoSlide].poster || undefined}
+                controls
+                playsInline
+                preload="metadata"
+                className="video-showcase-player"
+                onPlay={(e) => {
+                  setIsVideoPlaying(true);
+                  document.querySelectorAll("video").forEach((v) => {
+                    if (v !== e.currentTarget) v.pause();
+                  });
+                }}
+                onPause={() => setIsVideoPlaying(false)}
+                onEnded={() => setIsVideoPlaying(false)}
+              />
+              {!isVideoPlaying && (
                 <button
                   type="button"
-                  className="circle-arrow-btn"
-                  aria-label="Previous"
-                  onClick={() => scrollBestSellers(-1)}
+                  className="video-center-play-btn"
+                  aria-label="Play video"
+                  onClick={() => videoRef.current?.play()}
                 >
-                  <FiChevronLeft size={18} />
+                  <FiPlay size={26} />
                 </button>
+              )}
+            </div>
+            <div className="video-showcase-content">
+              <h2>{VIDEO_SLIDES[videoSlide].title}</h2>
+              <p>{VIDEO_SLIDES[videoSlide].desc}</p>
+              <div className="video-showcase-actions">
+                <Link href="/car-diffusers" className="video-showcase-shop-btn">
+                  Shop Diffusers
+                </Link>
                 <button
                   type="button"
-                  className="circle-arrow-btn"
-                  aria-label="Next"
-                  onClick={() => scrollBestSellers(1)}
+                  className="video-showcase-next-btn"
+                  onClick={() => {
+                    if (videoRef.current) {
+                      videoRef.current.pause();
+                      videoRef.current.currentTime = 0;
+                    }
+                    setIsVideoPlaying(false);
+                    setVideoSlide((prev) => (prev + 1) % VIDEO_SLIDES.length);
+                  }}
                 >
-                  <FiChevronRight size={18} />
+                  <span>{VIDEO_SLIDES[videoSlide].nextLabel}</span>
+                  <FiArrowRight size={16} />
                 </button>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div ref={bestSellersRef} className="best-sellers-grid">
-              {catalogProducts.map((rawItem) => {
-                const item = getLocalizedProduct(rawItem, lang);
-                return (
-                <div key={item.id} className="best-seller-card">
-                  <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="best-seller-img"
-                    />
-                  </Link>
-                  <div className="best-seller-body">
-                    <div className="best-seller-title-row">
-                      <Link href={`/products/${item.slug}`} className="best-seller-link">
-                        <h3 className="best-seller-name">{item.name}</h3>
-                      </Link>
-                      <span className="best-seller-rating">
-                        <FiStar className="rating-star" /> {item.rating}
-                      </span>
-                    </div>
-                    <p className="best-seller-notes">{item.notes}</p>
-                    <div className="best-seller-price-row">
-                      <span className="best-seller-price">{formatINR(item.price, lang)}</span>
-                      <span className="best-seller-original">
-                        {formatINR(item.originalPrice, lang)}
-                      </span>
-                      <span className="best-seller-discount">{item.discountLabel}</span>
-                    </div>
-                    <div className="best-seller-sizes">
-                      <span className="size-pill">50ml</span>
-                      <span className="size-pill is-active">100ml</span>
-                      <span className="size-pill">{t.productDetail.personalized}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="quick-add-btn"
-                      onClick={() => {
-                        addToCart(rawItem, "100ml", 1);
-                        setCartOpen(true);
-                      }}
-                    >
-                      {t.sections.quickAdd}
-                    </button>
-                    <Link href={`/products/${item.slug}`} className="buy-now-btn pd-card-link-btn">
-                      {t.sections.buyNow}
-                    </Link>
-                  </div>
-                </div>
-                );
-              })}
-
-              <Link href="/all-products" className="best-seller-card explore-all-card">
-                <span>{t.sections.exploreAll}</span>
-                <FiArrowRight size={22} />
-              </Link>
-            </div>
-
-            {/* Stores Banner */}
-            <div className="stores-banner">
+        {/* Stores Banner */}
+        {/* <section className="light-section">
+          <div className="section-inner">
+            <div className="stores-banner" style={{ marginTop: 0 }}>
               <div className="stores-banner-left">
                 <h3 className="stores-title">
                   <span>{t.sections.storesTitlePrefix}</span> {t.sections.storesTitleSuffix}
@@ -639,67 +779,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
-        </div>
-
-        {/* 8 Products 4x4 Showcase */}
-        <section className="light-section">
-          <div className="section-inner">
-            <h2 className="section-heading centered-heading">{t.sections.ourCollection}</h2>
-            <div className="ap-grid-4 our-collection-grid-5">
-              {catalogProducts.map((rawItem, idx) => {
-                const item = getLocalizedProduct(rawItem, lang);
-                return (
-                <div key={`grid8-${item.id}-${idx}`} className="best-seller-card">
-                  <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="best-seller-img"
-                    />
-                  </Link>
-                  <div className="best-seller-body">
-                    <div className="best-seller-title-row">
-                      <Link href={`/products/${item.slug}`} className="best-seller-link">
-                        <h3 className="best-seller-name">{item.name}</h3>
-                      </Link>
-                      <span className="best-seller-rating">
-                        <FiStar className="rating-star" /> {item.rating}
-                      </span>
-                    </div>
-                    <p className="best-seller-notes">{item.notes}</p>
-                    <div className="best-seller-price-row">
-                      <span className="best-seller-price">{formatINR(item.price, lang)}</span>
-                      <span className="best-seller-original">
-                        {formatINR(item.originalPrice, lang)}
-                      </span>
-                      <span className="best-seller-discount">{item.discountLabel}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="quick-add-btn"
-                      onClick={() => {
-                        addToCart(rawItem, "100ml", 1);
-                        setCartOpen(true);
-                      }}
-                    >
-                      {t.sections.quickAdd}
-                    </button>
-                  </div>
-                </div>
-                );
-              })}
-            </div>
-
-            <div className="ap-load-more-wrap">
-              <Link href="/all-products" className="ap-load-more-btn pd-card-link-btn">
-                {t.sections.exploreMore}
-              </Link>
-            </div>
-          </div>
-        </section>
+        </section> */}
 
         {/* Trust Badges */}
         <section className="trust-bar-wrapper">

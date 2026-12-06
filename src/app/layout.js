@@ -31,7 +31,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
         <link rel="shortcut icon" href="/favicon.ico?v=3" />
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
           type="video/mp4"
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <LanguageProvider>
           <CartProvider>
             <GlobalNavLoader />

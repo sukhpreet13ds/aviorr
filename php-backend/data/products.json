@@ -390,7 +390,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-tuscan-smoke",
@@ -451,7 +451,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-midnight-ember",
@@ -512,7 +512,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-apex-prime",
@@ -525,7 +525,7 @@
     "price": 99,
     "originalPrice": 149,
     "discountLabel": "34% OFF",
-    "offerLine": "",
+    "offerLine": "34% OFF",
     "image": "/uploads/prod_1796301228001_bdwkn.jpeg",
     "gallery": [
       "/uploads/prod_1796301228001_bdwkn.jpeg",
@@ -573,7 +573,12 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "offerEnabled": false,
+    "offerDiscount": 34,
+    "offerDays": 2,
+    "offerTime": "15:00",
+    "offerEndsAt": "2026-12-09T04:23:12.956Z"
   },
   {
     "id": "av-velvet-dawn",
@@ -634,7 +639,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-spiced-silk",
@@ -695,7 +700,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-golden-noir",
@@ -756,7 +761,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   },
   {
     "id": "av-desert-rain",
@@ -817,6 +822,6 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": false
+    "showInMegaMenu": true
   }
 ]

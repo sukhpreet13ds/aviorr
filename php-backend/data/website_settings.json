@@ -1,6 +1,7 @@
 {
   "heroTitle": "Crafted for the Road",
   "heroSubtitle": "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
+  "heroImage": "/assets/heroBg.webp",
   "heroVideoName": "/assets/hero-vide.mp4",
   "phone": "+971 509461986",
   "email": "info@aviorr.ae",
@@ -13,6 +14,13 @@
   "showInstagram": true,
   "showYoutube": false,
   "showWhatsapp": true,
+  "showMegaMenuProducts": false,
+  "offerSlidesEnabled": false,
+  "offerSlides": [
+    "/assets/slide1.jpg",
+    "/assets/slide2.jpg",
+    "/assets/slide3.jpg"
+  ],
   "machines": [
     {
       "name": "AVIORR Nexo Black",

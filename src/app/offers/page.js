@@ -8,6 +8,7 @@ import Footer from "@/components/Footer/Footer";
 import { formatINR } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
+import OfferCountdown from "@/components/OfferCountdown";
 
 export default function OffersPage() {
   const { addToCart, setCartOpen } = useCart();
@@ -62,8 +63,15 @@ export default function OffersPage() {
                     <span className="best-seller-original">
                       {formatINR(item.originalPrice)}
                     </span>
-                    <span className="best-seller-discount">{item.discountLabel}</span>
+                    <span className="best-seller-discount">
+                      {item.offerEnabled && item.offerDiscount
+                        ? `${item.offerDiscount}% OFF`
+                        : item.discountLabel}
+                    </span>
                   </div>
+                  {item.offerEnabled && item.offerEndsAt && (
+                    <OfferCountdown endsAt={item.offerEndsAt} />
+                  )}
                   <button
                     type="button"
                     className="quick-add-btn"

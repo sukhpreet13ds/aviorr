@@ -403,7 +403,7 @@ export default function AllProductsPage() {
 
               {/* 4. All Products (3-column grid, 6 by default + Load More) */}
               <section className="ap-section">
-                <h2 className="section-heading">EXPLORE ALL FRAGRANCES</h2>
+                <h2 className="section-heading">EXPLORE ALL</h2>
                 <div className="ap-grid-3">
                   {visibleAllProducts.map((item) => renderCard(item))}
                 </div>

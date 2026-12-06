@@ -24,6 +24,7 @@ export default function AdminWebsiteSettingsPage() {
     showInstagram: true,
     showYoutube: true,
     showWhatsapp: true,
+    showMegaMenuProducts: true,
   });
 
   const [machines, setMachines] = useState([
@@ -34,16 +35,36 @@ export default function AdminWebsiteSettingsPage() {
   ]);
   const [machineFiles, setMachineFiles] = useState({});
   const [heroImageFile, setHeroImageFile] = useState(null);
+  const [categoryBoxes, setCategoryBoxes] = useState([
+    {
+      title: "Car Diffusers",
+      subtitle: "Nexo and Onyx. Each includes a fragrance.",
+      linkText: "SHOP DIFFUSER",
+      href: "/car-diffusers",
+      image: "/assets/product1.png",
+    },
+    {
+      title: "Aroma Oil Refills",
+      subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+      linkText: "SHOP REFILL",
+      href: "/fragrances",
+      image: "/assets/productnew.jpg",
+    },
+  ]);
+  const [categoryBoxFiles, setCategoryBoxFiles] = useState({});
 
   useEffect(() => {
     fetch("/api/website-settings", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => {
         if (!d.settings) return;
-        const { machines: loadedMachines, ...rest } = d.settings;
+        const { machines: loadedMachines, categoryBoxes: loadedBoxes, ...rest } = d.settings;
         setForm((prev) => ({ ...prev, ...rest }));
         if (Array.isArray(loadedMachines) && loadedMachines.length === 4) {
           setMachines(loadedMachines);
+        }
+        if (Array.isArray(loadedBoxes) && loadedBoxes.length === 2) {
+          setCategoryBoxes(loadedBoxes);
         }
       })
       .catch(() => {});
@@ -54,9 +75,12 @@ export default function AdminWebsiteSettingsPage() {
     setSaving(true);
     try {
       const fd = new FormData();
-      fd.append("settings", JSON.stringify({ ...form, machines }));
+      fd.append("settings", JSON.stringify({ ...form, machines, categoryBoxes }));
       Object.entries(machineFiles).forEach(([idx, file]) => {
         if (file) fd.append(`machineImage_${idx}`, file);
+      });
+      Object.entries(categoryBoxFiles).forEach(([idx, file]) => {
+        if (file) fd.append(`categoryBoxImage_${idx}`, file);
       });
       if (heroImageFile) {
         fd.append("heroImageFile", heroImageFile);
@@ -71,7 +95,11 @@ export default function AdminWebsiteSettingsPage() {
       if (data.settings?.machines) {
         setMachines(data.settings.machines);
       }
+      if (data.settings?.categoryBoxes) {
+        setCategoryBoxes(data.settings.categoryBoxes);
+      }
       setMachineFiles({});
+      setCategoryBoxFiles({});
       setSavedMsg("Website settings saved successfully!");
       setTimeout(() => setSavedMsg(""), 3000);
     } catch (err) {
@@ -258,6 +286,89 @@ export default function AdminWebsiteSettingsPage() {
                 <span>Show WhatsApp on site</span>
               </label>
             </div>
+          </div>
+        </div>
+
+        <div className="admin-sub-section">
+          <h3>Mega Menu</h3>
+          <label className="admin-toggle-card" style={{ marginTop: 6 }}>
+            <input
+              style={{ width: "20px" }}
+              type="checkbox"
+              checked={form.showMegaMenuProducts !== false}
+              onChange={(e) =>
+                setForm({ ...form, showMegaMenuProducts: e.target.checked })
+              }
+            />
+            <span>Show Featured Products in Mega Menu</span>
+          </label>
+        </div>
+
+        <div className="admin-sub-section">
+          <h3>Category Showcase Boxes (After Hero)</h3>
+          <div className="admin-sizes-grid">
+            {categoryBoxes.map((box, idx) => (
+              <div key={idx} className="admin-size-row">
+                <div className="admin-product-cell">
+                  <img src={box.image} alt={box.title} className="admin-table-thumb" />
+                  <strong>Box {idx + 1}</strong>
+                </div>
+                <label className="admin-file-drop">
+                  <FiUpload size={14} />
+                  <span>Change Image</span>
+                  <input
+                    type="file"
+                    accept="image/*,.webp"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      setCategoryBoxFiles((prev) => ({ ...prev, [idx]: f }));
+                      setCategoryBoxes((prev) =>
+                        prev.map((item, i) =>
+                          i === idx ? { ...item, image: URL.createObjectURL(f) } : item
+                        )
+                      );
+                    }}
+                  />
+                </label>
+                <input
+                  type="text"
+                  value={box.title}
+                  onChange={(e) =>
+                    setCategoryBoxes((prev) =>
+                      prev.map((item, i) =>
+                        i === idx ? { ...item, title: e.target.value } : item
+                      )
+                    )
+                  }
+                  placeholder="Box Title"
+                />
+                <input
+                  type="text"
+                  value={box.subtitle}
+                  onChange={(e) =>
+                    setCategoryBoxes((prev) =>
+                      prev.map((item, i) =>
+                        i === idx ? { ...item, subtitle: e.target.value } : item
+                      )
+                    )
+                  }
+                  placeholder="Subtitle"
+                />
+                <input
+                  type="text"
+                  value={box.linkText}
+                  onChange={(e) =>
+                    setCategoryBoxes((prev) =>
+                      prev.map((item, i) =>
+                        i === idx ? { ...item, linkText: e.target.value } : item
+                      )
+                    )
+                  }
+                  placeholder="Button / Link Text"
+                />
+              </div>
+            ))}
           </div>
         </div>
 
