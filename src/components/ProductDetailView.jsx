@@ -54,6 +54,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
       : [product.image];
 
   const [selectedSize, setSelectedSize] = useState(availableSizes[0].label);
+  const [showNotes, setShowNotes] = useState(true);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(galleryImages[0]);
   const [isZoomed, setIsZoomed] = useState(false);
@@ -225,6 +226,44 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                   ))}
                 </div>
               </div>
+
+              {(rawProduct.category || "").toLowerCase() === "fragrances" &&
+                rawProduct.scentNotes &&
+                (rawProduct.scentNotes.top ||
+                  rawProduct.scentNotes.middle ||
+                  rawProduct.scentNotes.base) && (
+                  <div className="pd-notes-wrap">
+                    <button
+                      type="button"
+                      className="pd-notes-toggle"
+                      onClick={() => setShowNotes((prev) => !prev)}
+                      aria-expanded={showNotes}
+                    >
+                      <span>{showNotes ? "Hide Notes" : "Show Notes"}</span>
+                      <span>{showNotes ? "−" : "+"}</span>
+                    </button>
+                    {showNotes && (
+                      <div className="pd-notes-table-wrap">
+                        <table className="pd-notes-table">
+                          <thead>
+                            <tr>
+                              <th>Top</th>
+                              <th>Middle</th>
+                              <th>Base</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>{rawProduct.scentNotes.top || "—"}</td>
+                              <td>{rawProduct.scentNotes.middle || "—"}</td>
+                              <td>{rawProduct.scentNotes.base || "—"}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                )}
 
               <div className="pd-price-grid">
                 <div>

@@ -803,4 +803,7 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .video-center-play-btn{
+    display: none;
+  }
 }

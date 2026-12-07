@@ -45,7 +45,7 @@ export default function AdminWebsiteSettingsPage() {
     },
     {
       title: "Aroma Oil Refills",
-      subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+      subtitle: "Fragrances. 20ml. Made in Dubai.",
       linkText: "SHOP REFILL",
       href: "/fragrances",
       image: "/assets/productnew.jpg",

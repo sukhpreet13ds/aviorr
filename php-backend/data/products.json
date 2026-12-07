@@ -2,7 +2,7 @@
   {
     "id": "av-nexo-black",
     "slug": "aviorr-nexo-black-smart-car-diffuser",
-    "name": "AVIORR NEXO BLACK",
+    "name": "NEXO BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
     "rating": "4.5",
@@ -80,12 +80,13 @@
     "isPopular": true,
     "status": "Active",
     "reviews": [],
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "showInEightFragrances": false
   },
   {
     "id": "av-nexo-white",
     "slug": "aviorr-nexo-white-smart-car-diffuser",
-    "name": "AVIORR NEXO WHITE",
+    "name": "NEXO WHITE",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
     "rating": "4",
@@ -163,12 +164,13 @@
     "isPopular": true,
     "status": "Active",
     "reviews": [],
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "showInEightFragrances": false
   },
   {
     "id": "av-onyx-black",
     "slug": "aviorr-onyx-black-smart-car-diffuser",
-    "name": "AVIORR ONYX BLACK",
+    "name": "ONYX BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
     "rating": "4",
@@ -246,12 +248,13 @@
     "isPopular": true,
     "status": "Active",
     "reviews": [],
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "showInEightFragrances": false
   },
   {
     "id": "av-onyx-silver",
     "slug": "aviorr-onyx-silver-smart-car-diffuser",
-    "name": "AVIORR ONYX SILVER",
+    "name": "ONYX SILVER",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
     "rating": "4",
@@ -329,12 +332,13 @@
     "isPopular": true,
     "status": "Active",
     "reviews": [],
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "showInEightFragrances": false
   },
   {
     "id": "av-white-haven",
     "slug": "aviorr-white-haven-aroma-oil-refill",
-    "name": "AVIORR WHITE HAVEN",
+    "name": "WHITE HAVEN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4",
@@ -390,12 +394,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "White tea, Bergamot, Crisp apple, Cucumber",
+      "middle": "White rose, Jasmine, Aloe, Fig",
+      "base": "Cedarwood, Sandalwood, Musk"
+    }
   },
   {
     "id": "av-tuscan-smoke",
     "slug": "aviorr-tuscan-smoke-aroma-oil-refill",
-    "name": "AVIORR TUSCAN SMOKE",
+    "name": "TUSCAN SMOKE",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "5",
@@ -451,12 +460,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Raspberry, Saffron, Thyme",
+      "middle": "Frankincense, Jasmine",
+      "base": "Leather, Suede, Woody notes"
+    }
   },
   {
     "id": "av-midnight-ember",
     "slug": "aviorr-midnight-ember-aroma-oil-refill",
-    "name": "AVIORR MIDNIGHT EMBER",
+    "name": "MIDNIGHT EMBER",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4",
@@ -512,12 +526,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Rose, Apricot, Patchouli",
+      "middle": "Frankincense, Raspberry, Leather",
+      "base": "Amber, Vanilla, Musk, Oud"
+    }
   },
   {
     "id": "av-apex-prime",
     "slug": "aviorr-apex-prime-aroma-oil-refill",
-    "name": "AVIORR APEX PRIME",
+    "name": "APEX PRIME",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4.5",
@@ -578,12 +597,17 @@
     "offerDiscount": 34,
     "offerDays": 2,
     "offerTime": "15:00",
-    "offerEndsAt": "2026-12-09T04:23:12.956Z"
+    "offerEndsAt": "2026-12-09T04:23:12.956Z",
+    "scentNotes": {
+      "top": "Bergamot, Black Currant, Apple, Lemon, Pink Pepper",
+      "middle": "Pineapple, Patchouli, Moroccan Jasmine",
+      "base": "Birch, Musk, Oak moss, Cedarwood"
+    }
   },
   {
     "id": "av-velvet-dawn",
     "slug": "aviorr-velvet-dawn-aroma-oil-refill",
-    "name": "AVIORR VELVET DAWN",
+    "name": "VELVET DAWN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4",
@@ -639,12 +663,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Green apple, Bergamot, Mandarin, Ivy",
+      "middle": "Jasmine Sambac, Magnolia, Rose, Hyacinth",
+      "base": "Musk, Vanilla, Patchouli, Vetiver"
+    }
   },
   {
     "id": "av-spiced-silk",
     "slug": "aviorr-spiced-silk-aroma-oil-refill",
-    "name": "AVIORR SPICED SILK",
+    "name": "SPICED SILK",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4",
@@ -700,12 +729,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Plum, Neroli, Star anise, Cardamom, Green notes",
+      "middle": "Jasmine, Rose, Orange blossom, Cashmere, Ylang",
+      "base": "Amber, Musk"
+    }
   },
   {
     "id": "av-golden-noir",
     "slug": "aviorr-golden-noir-aroma-oil-refill",
-    "name": "AVIORR GOLDEN NOIR",
+    "name": "GOLDEN NOIR",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "5",
@@ -761,12 +795,17 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Saffron, Jasmine",
+      "middle": "Amberwood, Ambergris, Hedione",
+      "base": "Fir resin, Cedar, Sugar, Oakmoss"
+    }
   },
   {
     "id": "av-desert-rain",
     "slug": "aviorr-desert-rain-aroma-oil-refill",
-    "name": "AVIORR DESERT RAIN",
+    "name": "DESERT RAIN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
     "rating": "4",
@@ -822,6 +861,11 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true
+    "showInMegaMenu": true,
+    "scentNotes": {
+      "top": "Bergamot, Pink pepper, Davana",
+      "middle": "Agarwood, Rosemary, White amber",
+      "base": "Leather, Haitian Vetiver, Musk"
+    }
   }
 ]

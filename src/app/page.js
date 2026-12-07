@@ -222,7 +222,7 @@ const VIDEO_SLIDES = [
   {
     src: "/assets/video1.mp4",
     poster: "/assets/video1thumnail.jpg",
-    title: "Open the box",
+    title: "Smart Car & Home Scent Diffuser",
     desc: "See what arrives at your door: your diffuser, your first fragrance and everything you need to start.",
     nextLabel: "Next",
   },
@@ -330,7 +330,7 @@ export default function Home() {
           },
           {
             title: "Aroma Oil Refills",
-            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            subtitle: "Fragrances. 20ml. Made in Dubai.",
             linkText: "SHOP REFILL",
             href: "/fragrances",
             image: "/assets/productnew.jpg",
@@ -374,7 +374,7 @@ export default function Home() {
           },
           {
             title: "Aroma Oil Refills",
-            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            subtitle: "Fragrances. 20ml. Made in Dubai.",
             linkText: "SHOP REFILL",
             href: "/fragrances",
             image: "/assets/productnew.jpg",
@@ -416,7 +416,7 @@ export default function Home() {
           },
           {
             title: "Aroma Oil Refills",
-            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            subtitle: "Fragrances. 20ml. Made in Dubai.",
             linkText: "SHOP REFILL",
             href: "/fragrances",
             image: "/assets/productnew.jpg",
@@ -445,7 +445,7 @@ export default function Home() {
           },
           {
             title: "Aroma Oil Refills",
-            subtitle: "Eight fragrances. 20ml. Made in Dubai.",
+            subtitle: "Fragrances. 20ml. Made in Dubai.",
             linkText: "SHOP REFILL",
             href: "/fragrances",
             image: "/assets/productnew.jpg",
@@ -475,14 +475,14 @@ export default function Home() {
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
             <h1 className="hero-title">{t.hero.title}</h1>
             <a href="#products" className="hero-cta-btn">
-              Discover Aviorr Products
+              Explore Products
             </a>
           </div>
         </section>
 
         {/* Category Showcase: Two Big Boxes (Car Diffusers & Aroma Oil Refills) */}
         <section className="category-showcase-section" aria-label="Featured Categories">
-          <h2 className="category-family-title">AVIORR APEX</h2>
+          <h2 className="category-family-title">Elevate Every Mile</h2>
           <div ref={categoryShowcaseRef} className="category-showcase-grid">
             {categoryBoxes.map((box, idx) => (
               <Link
@@ -678,7 +678,20 @@ export default function Home() {
                             <FiStar className="rating-star" /> {frag.rating}
                           </span>
                         </div>
-                        <p className="best-seller-notes">{frag.notes}</p>
+                        <p className="best-seller-notes">
+                          {frag.scentNotes &&
+                          (frag.scentNotes.top ||
+                            frag.scentNotes.middle ||
+                            frag.scentNotes.base)
+                            ? [
+                                frag.scentNotes.top,
+                                frag.scentNotes.middle,
+                                frag.scentNotes.base,
+                              ]
+                                .filter(Boolean)
+                                .join(" | ")
+                            : frag.notes}
+                        </p>
                         <p className="best-seller-origin">{t.sections.madeInDubai}</p>
                         <button
                           type="button"

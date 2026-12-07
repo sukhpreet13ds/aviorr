@@ -296,7 +296,7 @@ export default function Header() {
                     {/* Left Navigation Column */}
                     <div className="mega-menu-left">
                         <div className="mega-menu-top">
-                            <p className="mega-menu-eyebrow">{t.nav.featured}</p>
+                            {/* <p className="mega-menu-eyebrow">{t.nav.featured}</p> */}
                             <ul className="mega-menu-list">
                                 <li><Link href="/all-products" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.allProducts}</Link></li>
                                 <li><Link href="/car-diffusers" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.carDiffusers}</Link></li>

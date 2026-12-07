@@ -45,6 +45,7 @@ function AddOrEditProductForm() {
   const [submitting, setSubmitting] = useState(false);
 
   const [paragraph, setParagraph] = useState("");
+  const [scentNotes, setScentNotes] = useState({ top: "", middle: "", base: "" });
   const [bullets, setBullets] = useState([""]);
   const [specs, setSpecs] = useState([{ label: "Fragrance Family", value: "" }]);
 
@@ -76,6 +77,11 @@ function AddOrEditProductForm() {
         found.originalPrice != null ? String(found.originalPrice) : ""
       );
       setParagraph(found.description || "");
+      setScentNotes({
+        top: found.scentNotes?.top || "",
+        middle: found.scentNotes?.middle || "",
+        base: found.scentNotes?.base || "",
+      });
       setBullets(found.bullets?.length ? found.bullets : [""]);
       setSpecs(
         found.specs?.length
@@ -156,6 +162,9 @@ function AddOrEditProductForm() {
       fd.append("price", String(numPrice));
       fd.append("originalPrice", String(numOrig || numPrice));
       fd.append("description", paragraph);
+      if (category === "Fragrances") {
+        fd.append("scentNotes", JSON.stringify(scentNotes));
+      }
       fd.append("rating", String(numericRating));
       fd.append("enableReview", String(enableReview));
       fd.append("isFeatured", String(isFeatured));
@@ -552,6 +561,50 @@ function AddOrEditProductForm() {
           />
         </div>
 
+        {category === "Fragrances" && (
+          <div className="admin-sub-section">
+            <h3>Scent Notes (Top / Middle / Base)</h3>
+            <div className="admin-form-grid-3">
+              <div className="auth-field">
+                <label htmlFor="ap-note-top">Top Notes</label>
+                <input
+                  id="ap-note-top"
+                  type="text"
+                  value={scentNotes.top}
+                  onChange={(e) =>
+                    setScentNotes((prev) => ({ ...prev, top: e.target.value }))
+                  }
+                  placeholder="e.g. Bergamot, Black Currant, Apple"
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="ap-note-mid">Middle Notes</label>
+                <input
+                  id="ap-note-mid"
+                  type="text"
+                  value={scentNotes.middle}
+                  onChange={(e) =>
+                    setScentNotes((prev) => ({ ...prev, middle: e.target.value }))
+                  }
+                  placeholder="e.g. Pineapple, Patchouli, Jasmine"
+                />
+              </div>
+              <div className="auth-field">
+                <label htmlFor="ap-note-base">Base Notes</label>
+                <input
+                  id="ap-note-base"
+                  type="text"
+                  value={scentNotes.base}
+                  onChange={(e) =>
+                    setScentNotes((prev) => ({ ...prev, base: e.target.value }))
+                  }
+                  placeholder="e.g. Birch, Musk, Cedarwood"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="admin-sub-section">
           <div className="admin-sub-head">
             <h3>Bullet Points</h3>
@@ -667,7 +720,7 @@ function AddOrEditProductForm() {
                 checked={showInEightFragrances}
                 onChange={(e) => setShowInEightFragrances(e.target.checked)}
               />
-              <span>Show in EIGHT FRAGRANCES Section</span>
+              <span>Show in FRAGRANCES Section</span>
             </label>
           )}
 

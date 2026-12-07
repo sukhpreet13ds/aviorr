@@ -85,10 +85,14 @@ export async function POST(req) {
     let sizes = [];
     let bullets = [];
     let specs = [];
+    let scentNotes = null;
     try {
       sizes = JSON.parse(String(formData.get("sizes") || "[]"));
       bullets = JSON.parse(String(formData.get("bullets") || "[]"));
       specs = JSON.parse(String(formData.get("specs") || "[]"));
+      if (formData.has("scentNotes")) {
+        scentNotes = JSON.parse(String(formData.get("scentNotes") || "null"));
+      }
     } catch {
       // ignore parse errors
     }
@@ -108,6 +112,7 @@ export async function POST(req) {
       image: mainImage,
       gallery: Array.from(new Set(gallery)),
       sizes,
+      ...(scentNotes ? { scentNotes } : {}),
       description: String(formData.get("description") || ""),
       bullets,
       specs,
@@ -186,10 +191,14 @@ export async function PATCH(req) {
     let sizes = existing.sizes || [];
     let bullets = existing.bullets || [];
     let specs = existing.specs || [];
+    let scentNotes = existing.scentNotes || null;
     try {
       if (formData.has("sizes")) sizes = JSON.parse(String(formData.get("sizes")));
       if (formData.has("bullets")) bullets = JSON.parse(String(formData.get("bullets")));
       if (formData.has("specs")) specs = JSON.parse(String(formData.get("specs")));
+      if (formData.has("scentNotes")) {
+        scentNotes = JSON.parse(String(formData.get("scentNotes") || "null"));
+      }
     } catch {
       // keep existing
     }
@@ -215,6 +224,7 @@ export async function PATCH(req) {
           ? formData.get("showInEightFragrances") !== "false"
           : false,
       sizes,
+      ...(scentNotes ? { scentNotes } : {}),
       bullets,
       specs,
       image: mainImage,

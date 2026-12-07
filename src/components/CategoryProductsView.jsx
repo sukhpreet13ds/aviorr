@@ -243,7 +243,20 @@ export default function CategoryProductsView({ title, categoryKey }) {
                           <FiStar className="rating-star" /> {item.rating}
                         </span>
                       </div>
-                      <p className="best-seller-notes">{item.notes}</p>
+                      <p className="best-seller-notes">
+                        {item.scentNotes &&
+                        (item.scentNotes.top ||
+                          item.scentNotes.middle ||
+                          item.scentNotes.base)
+                          ? [
+                              item.scentNotes.top,
+                              item.scentNotes.middle,
+                              item.scentNotes.base,
+                            ]
+                              .filter(Boolean)
+                              .join(" | ")
+                          : item.notes}
+                      </p>
                       <div className="best-seller-price-row">
                         <span className="best-seller-price">{formatINR(item.price)}</span>
                         <span className="best-seller-original">

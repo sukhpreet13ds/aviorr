@@ -152,7 +152,14 @@ export default function AllProductsPage() {
             <FiStar className="rating-star" /> {item.rating}
           </span>
         </div>
-        <p className="best-seller-notes">{item.notes}</p>
+        <p className="best-seller-notes">
+          {item.scentNotes &&
+          (item.scentNotes.top || item.scentNotes.middle || item.scentNotes.base)
+            ? [item.scentNotes.top, item.scentNotes.middle, item.scentNotes.base]
+                .filter(Boolean)
+                .join(" | ")
+            : item.notes}
+        </p>
         <div className="best-seller-price-row">
           <span className="best-seller-price">{formatINR(item.price)}</span>
           <span className="best-seller-original">{formatINR(item.originalPrice)}</span>
@@ -343,83 +350,57 @@ export default function AllProductsPage() {
             <aside className="ap-desktop-sidebar">{filterPanelContent}</aside>
 
             <div className="ap-right-content">
-              {/* 2. Popular Products (Horizontal 3-card row with arrows) */}
-              <section className="ap-section">
-                <div className="ap-row-header">
-                  <h2 className="section-heading">POPULAR PRODUCTS</h2>
-                  <div className="ap-row-arrows">
-                    <button
-                      type="button"
-                      className="circle-arrow-btn"
-                      aria-label="Previous popular"
-                      onClick={() => scrollRow(popularRef, -1)}
-                    >
-                      <FiChevronLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      className="circle-arrow-btn"
-                      aria-label="Next popular"
-                      onClick={() => scrollRow(popularRef, 1)}
-                    >
-                      <FiChevronRight size={18} />
-                    </button>
-                  </div>
-                </div>
-                <div ref={popularRef} className="ap-horizontal-3">
-                  {filteredPopular.map((item) => renderCard(item, "ap-h-card"))}
-                </div>
-              </section>
+              {(() => {
+                const diffusers = filteredAll.filter(
+                  (p) => (p.category || "").toLowerCase() === "car diffusers"
+                );
+                const fragrances = filteredAll.filter(
+                  (p) => (p.category || "").toLowerCase() === "fragrances"
+                );
+                const others = filteredAll.filter(
+                  (p) =>
+                    (p.category || "").toLowerCase() !== "car diffusers" &&
+                    (p.category || "").toLowerCase() !== "fragrances"
+                );
+                return (
+                  <>
+                    {diffusers.length > 0 && (
+                      <section className="ap-section">
+                        <h2 className="section-heading">Car Diffusers</h2>
+                        <div className="ap-grid-3">
+                          {diffusers.map((item) => renderCard(item))}
+                        </div>
+                      </section>
+                    )}
 
-              {/* 3. Aviorr Pick's (Black Rounded Section with arrows, 3-card horizontal) */}
-              <section className="ap-picks-section">
-                <div className="ap-row-header">
-                  <h2 className="ap-picks-heading">AVIORR PICK&apos;S</h2>
-                  <div className="ap-row-arrows">
-                    <button
-                      type="button"
-                      className="circle-arrow-btn ap-dark-arrow"
-                      aria-label="Previous pick"
-                      onClick={() => scrollRow(picksRef, -1)}
-                    >
-                      <FiChevronLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      className="circle-arrow-btn ap-dark-arrow"
-                      aria-label="Next pick"
-                      onClick={() => scrollRow(picksRef, 1)}
-                    >
-                      <FiChevronRight size={18} />
-                    </button>
-                  </div>
-                </div>
-                <div ref={picksRef} className="ap-horizontal-3">
-                  {liveProducts.map((item) =>
-                    renderCard({ ...item, id: `pick-${item.id}` }, "ap-h-card ap-pick-card")
-                  )}
-                </div>
-              </section>
+                    {fragrances.length > 0 && (
+                      <section className="ap-section">
+                        <h2 className="section-heading">Fragrances</h2>
+                        <div className="ap-grid-3">
+                          {fragrances.map((item) => renderCard(item))}
+                        </div>
+                      </section>
+                    )}
 
-              {/* 4. All Products (3-column grid, 6 by default + Load More) */}
-              <section className="ap-section">
-                <h2 className="section-heading">EXPLORE ALL</h2>
-                <div className="ap-grid-3">
-                  {visibleAllProducts.map((item) => renderCard(item))}
-                </div>
+                    {others.length > 0 && (
+                      <section className="ap-section">
+                        <h2 className="section-heading">Other Products</h2>
+                        <div className="ap-grid-3">
+                          {others.map((item) => renderCard(item))}
+                        </div>
+                      </section>
+                    )}
 
-                {visibleCount < filteredAll.length && (
-                  <div className="ap-load-more-wrap">
-                    <button
-                      type="button"
-                      className="ap-load-more-btn"
-                      onClick={() => setVisibleCount((c) => c + 3)}
-                    >
-                      Load More
-                    </button>
-                  </div>
-                )}
-              </section>
+                    {filteredAll.length === 0 && (
+                      <section className="ap-section">
+                        <p style={{ padding: "24px 0", color: "#666" }}>
+                          No products match your selected filters.
+                        </p>
+                      </section>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>

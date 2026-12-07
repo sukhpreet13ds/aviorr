@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap');
+
 :root {
   --primary: #DFA080;
   --rose-gold: #F4C1A5;
@@ -474,11 +476,10 @@ body {
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: 12px;
 }
-
 .hero-title {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(44px, 6.2vw, 122px);
-  font-weight: 600;
+font-family: "Tangerine", cursive !important;
+  font-size: clamp(52px, 6.2vw, 110px);
+  font-weight: 200;
   line-height: 1.05;
   letter-spacing: 0.01em;
   color: #ffffff;
@@ -1013,7 +1014,7 @@ body {
 }
 
 .best-seller-notes {
-  font-size: 10px;
+  font-size: 12px;
   color: #777777;
   letter-spacing: 0.04em;
 }
@@ -4521,4 +4522,59 @@ body {
 .hero-cta-btn:hover {
   background-color: var(--rose-gold);
   transform: translateY(-2px);
+}
+
+
+/* Product Detail Scent Notes Table */
+.pd-notes-wrap {
+  margin-top: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pd-notes-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #faf8f5;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  cursor: pointer;
+}
+
+.pd-notes-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pd-notes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.pd-notes-table th,
+.pd-notes-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  vertical-align: top;
+}
+
+.pd-notes-table th {
+  font-weight: 600;
+  color: #555555;
+  background: #ffffff;
+  width: 33.33%;
+}
+
+.pd-notes-table td {
+  color: #111111;
+  line-height: 1.45;
 }
