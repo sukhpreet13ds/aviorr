@@ -141,12 +141,28 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
     el.scrollBy({ left: factor * (el.clientWidth * 0.52), behavior: "smooth" });
   };
 
-  const handleMainMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+  const updateZoomFromPoint = (clientX, clientY, target) => {
+    const rect = target.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
     setZoomPos({ x, y });
     if (!isZoomed) setIsZoomed(true);
+  };
+
+  const handleMainMouseMove = (e) => {
+    updateZoomFromPoint(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handleMainTouchStart = (e) => {
+    const touch = e.touches?.[0];
+    if (!touch) return;
+    updateZoomFromPoint(touch.clientX, touch.clientY, e.currentTarget);
+  };
+
+  const handleMainTouchMove = (e) => {
+    const touch = e.touches?.[0];
+    if (!touch) return;
+    updateZoomFromPoint(touch.clientX, touch.clientY, e.currentTarget);
   };
 
   const scrollThumbs = (direction) => {
@@ -181,9 +197,14 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
             <div className="pd-gallery">
               <div
                 className="pd-main-img-wrap"
+                style={{ touchAction: "none" }}
                 onMouseMove={handleMainMouseMove}
                 onMouseEnter={() => setIsZoomed(true)}
                 onMouseLeave={() => setIsZoomed(false)}
+                onTouchStart={handleMainTouchStart}
+                onTouchMove={handleMainTouchMove}
+                onTouchEnd={() => setIsZoomed(false)}
+                onTouchCancel={() => setIsZoomed(false)}
               >
                 <img
                   src={activeImage}

@@ -3936,6 +3936,11 @@ font-family: "Tangerine", cursive !important;
   z-index: 60;
 }
 
+[dir="rtl"] .lang-dropdown-menu {
+  right: auto;
+  left: 0;
+}
+
 .lang-drop-item {
   width: 100%;
   padding: 8px 12px;
