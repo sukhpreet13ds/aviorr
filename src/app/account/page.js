@@ -141,7 +141,7 @@ export default function AccountPage() {
 
               <Link href="/customer-services" className="account-side-btn">
                 <FiHeadphones size={16} />
-                <span>Customer Services</span>
+                <span>Services</span>
               </Link>
 
               <button

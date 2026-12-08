@@ -239,11 +239,16 @@ export default function CategoryProductsView({ title, categoryKey }) {
                         <Link href={`/products/${item.slug}`} className="best-seller-link">
                           <h3 className="best-seller-name">{item.name}</h3>
                         </Link>
-                        <span className="best-seller-rating">
-                          <FiStar className="rating-star" /> {item.rating}
-                        </span>
+                        {(Number(item.reviewCount) || 0) > 0 && (
+                          <span className="best-seller-rating">
+                            <FiStar className="rating-star" /> {item.rating}
+                          </span>
+                        )}
                       </div>
                       <p className="best-seller-notes">
+                        {item.family && (
+                          <strong style={{ color: "#a65f45" }}>{item.family} · </strong>
+                        )}
                         {item.scentNotes &&
                         (item.scentNotes.top ||
                           item.scentNotes.middle ||

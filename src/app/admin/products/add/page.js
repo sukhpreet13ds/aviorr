@@ -724,54 +724,6 @@ function AddOrEditProductForm() {
             </label>
           )}
 
-          <label className="admin-toggle-card">
-            <input
-              type="checkbox"
-              checked={enableReview}
-              onChange={(e) => setEnableReview(e.target.checked)}
-            />
-            <span>Enable Product Review</span>
-          </label>
-
-          {enableReview && (
-            <div className="auth-field">
-              <label htmlFor="ap-rating">Product Rating (1 – 5, e.g. 2.5)</label>
-              <div className="admin-rating-input-row">
-                <input
-                  id="ap-rating"
-                  type="number"
-                  min={1}
-                  max={5}
-                  step={0.5}
-                  value={ratingValue}
-                  onChange={(e) => {
-                    const v = parseFloat(e.target.value);
-                    if (e.target.value === "") {
-                      setRatingValue("");
-                    } else if (!Number.isNaN(v)) {
-                      setRatingValue(String(Math.max(1, Math.min(5, v))));
-                    }
-                  }}
-                />
-                <div className="admin-stars-preview" aria-label={`Rating ${numericRating} out of 5`}>
-                  {[1, 2, 3, 4, 5].map((n) => {
-                    const full = numericRating >= n;
-                    const half = !full && numericRating >= n - 0.5;
-                    return (
-                      <span
-                        key={n}
-                        className={`admin-star-glyph ${
-                          full ? "is-full" : half ? "is-half" : ""
-                        }`}
-                      >
-                        ★
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
         </div>
 
         <button

@@ -65,6 +65,58 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
   const [activeVideo, setActiveVideo] = useState(null);
   const [canPrevVideo, setCanPrevVideo] = useState(false);
   const [canNextVideo, setCanNextVideo] = useState(true);
+  const [loggedUser, setLoggedUser] = useState(null);
+  const [reviews, setReviews] = useState(
+    Array.isArray(rawProduct.reviews) ? rawProduct.reviews : []
+  );
+  const [starRating, setStarRating] = useState(5);
+  const [reviewMsg, setReviewMsg] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewStatus, setReviewStatus] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("aviorr_user");
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed?.email) setLoggedUser(parsed);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!loggedUser) return;
+    setSubmittingReview(true);
+    setReviewStatus("");
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: rawProduct.id,
+          userName:
+            `${loggedUser.firstName || ""} ${loggedUser.lastName || ""}`.trim() ||
+            loggedUser.email,
+          userEmail: loggedUser.email,
+          stars: starRating,
+          message: reviewMsg.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to submit rating");
+      if (Array.isArray(data.product?.reviews)) {
+        setReviews(data.product.reviews);
+      }
+      setReviewMsg("");
+      setStarRating(5);
+      setReviewStatus("Thank you! Your rating has been submitted.");
+    } catch (err) {
+      setReviewStatus(err.message || "Could not submit rating.");
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
   const PRODUCT_VIDEOS = [
     "/assets/video1.mp4",
     "/assets/video2.mp4",
@@ -198,16 +250,26 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
 
             {/* Right Info & Purchase */}
             <div className="pd-info">
+              {rawProduct.family && (
+                <p style={{ fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a65f45", fontWeight: 600, margin: "0 0 6px" }}>
+                  {rawProduct.category} · {rawProduct.family}
+                </p>
+              )}
               <h1 className="pd-title">{product.name}</h1>
 
-              <div className="pd-rating-row">
-                <div className="pd-stars">
-                  {"★★★★★"}
+              {reviews.length > 0 && (
+                <div className="pd-rating-row">
+                  <div className="pd-stars">
+                    {"★★★★★"}
+                  </div>
+                  <span className="pd-rating-text">
+                    {(
+                      reviews.reduce((s, r) => s + (Number(r.stars) || 0), 0) /
+                      reviews.length
+                    ).toFixed(1)}
+                  </span>
                 </div>
-                <span className="pd-rating-text">
-                  {product.rating}
-                </span>
-              </div>
+              )}
 
               <div className="pd-size-block">
                 <p className="pd-size-label">{t.productDetail.size}</p>
@@ -481,6 +543,107 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
             </div>
           </section>
 
+          {/* Customer Ratings & Reviews */}
+          {(loggedUser || reviews.length > 0) && (
+            <section className="pd-info-section" style={{ marginTop: 28 }}>
+              <h2 className="pd-section-heading">Customer Ratings &amp; Reviews</h2>
+
+              {loggedUser && (
+                <form
+                  onSubmit={handleReviewSubmit}
+                  style={{
+                    background: "#faf8f5",
+                    border: "1px solid rgba(0,0,0,0.08)",
+                    borderRadius: 12,
+                    padding: 18,
+                    marginBottom: 20,
+                  }}
+                >
+                  <p style={{ fontSize: 13, fontWeight: 600, margin: "0 0 10px" }}>
+                    Rate this product as {loggedUser.firstName || loggedUser.email}
+                  </p>
+                  <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => setStarRating(n)}
+                        aria-label={`Rate ${n} stars`}
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer",
+                          fontSize: 22,
+                          color: n <= starRating ? "#f59e0b" : "#cbd5e1",
+                          padding: 2,
+                        }}
+                      >
+                        ★
+                      </button>
+                    ))}
+                  </div>
+                  <div className="auth-field" style={{ marginBottom: 12 }}>
+                    <textarea
+                      rows={2}
+                      value={reviewMsg}
+                      onChange={(e) => setReviewMsg(e.target.value)}
+                      placeholder="Write a review message (optional)..."
+                    />
+                  </div>
+                  {reviewStatus && (
+                    <p style={{ fontSize: 13, color: "#15803d", margin: "0 0 10px" }}>
+                      {reviewStatus}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submittingReview}
+                    className="admin-primary-btn"
+                  >
+                    {submittingReview ? "Submitting..." : "Submit Rating"}
+                  </button>
+                </form>
+              )}
+
+              {reviews.length > 0 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                  {reviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      style={{
+                        border: "1px solid rgba(0,0,0,0.08)",
+                        borderRadius: 10,
+                        padding: 14,
+                        background: "#ffffff",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          marginBottom: 4,
+                        }}
+                      >
+                        <strong style={{ fontSize: 14 }}>{rev.userName}</strong>
+                        <span style={{ fontSize: 12, color: "#64748b" }}>{rev.date}</span>
+                      </div>
+                      <div style={{ color: "#f59e0b", fontSize: 14, marginBottom: 4 }}>
+                        {"★".repeat(rev.stars)}
+                        {"☆".repeat(5 - rev.stars)}
+                      </div>
+                      {rev.message && (
+                        <p style={{ fontSize: 13.5, color: "#374151", margin: 0 }}>
+                          {rev.message}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
           {/* Divided Related Products Section */}
           <section className="pd-related-section">
             <div className="pd-related-header">
@@ -522,9 +685,11 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                       <Link href={`/products/${item.slug}`} className="best-seller-link">
                         <h3 className="best-seller-name">{item.name}</h3>
                       </Link>
-                      <span className="best-seller-rating">
-                        <FiStar className="rating-star" /> {item.rating}
-                      </span>
+                      {(Number(item.reviewCount) || 0) > 0 && (
+                        <span className="best-seller-rating">
+                          <FiStar className="rating-star" /> {item.rating}
+                        </span>
+                      )}
                     </div>
                     <p className="best-seller-notes">{item.notes}</p>
                     <div className="best-seller-price-row">

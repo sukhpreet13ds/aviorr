@@ -5,7 +5,7 @@
     "name": "NEXO BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "4.5",
+    "rating": "0",
     "reviewCount": 0,
     "price": 333,
     "originalPrice": 333,
@@ -81,7 +81,8 @@
     "status": "Active",
     "reviews": [],
     "showInMegaMenu": true,
-    "showInEightFragrances": false
+    "showInEightFragrances": false,
+    "family": "Smart Car Diffuser"
   },
   {
     "id": "av-nexo-white",
@@ -89,7 +90,7 @@
     "name": "NEXO WHITE",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 333,
     "originalPrice": 333,
@@ -165,7 +166,8 @@
     "status": "Active",
     "reviews": [],
     "showInMegaMenu": true,
-    "showInEightFragrances": false
+    "showInEightFragrances": false,
+    "family": "Smart Car Diffuser"
   },
   {
     "id": "av-onyx-black",
@@ -173,7 +175,7 @@
     "name": "ONYX BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 288,
     "originalPrice": 288,
@@ -249,7 +251,8 @@
     "status": "Active",
     "reviews": [],
     "showInMegaMenu": true,
-    "showInEightFragrances": false
+    "showInEightFragrances": false,
+    "family": "Smart Car Diffuser"
   },
   {
     "id": "av-onyx-silver",
@@ -257,7 +260,7 @@
     "name": "ONYX SILVER",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 288,
     "originalPrice": 288,
@@ -333,7 +336,8 @@
     "status": "Active",
     "reviews": [],
     "showInMegaMenu": true,
-    "showInEightFragrances": false
+    "showInEightFragrances": false,
+    "family": "Smart Car Diffuser"
   },
   {
     "id": "av-white-haven",
@@ -341,7 +345,7 @@
     "name": "WHITE HAVEN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -399,7 +403,8 @@
       "top": "White tea, Bergamot, Crisp apple, Cucumber",
       "middle": "White rose, Jasmine, Aloe, Fig",
       "base": "Cedarwood, Sandalwood, Musk"
-    }
+    },
+    "family": "Fresh Floral"
   },
   {
     "id": "av-tuscan-smoke",
@@ -407,7 +412,7 @@
     "name": "TUSCAN SMOKE",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "5",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -465,7 +470,8 @@
       "top": "Raspberry, Saffron, Thyme",
       "middle": "Frankincense, Jasmine",
       "base": "Leather, Suede, Woody notes"
-    }
+    },
+    "family": "Leather Spicy"
   },
   {
     "id": "av-midnight-ember",
@@ -473,8 +479,8 @@
     "name": "MIDNIGHT EMBER",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
-    "reviewCount": 0,
+    "rating": "4.0",
+    "reviewCount": 1,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
@@ -524,14 +530,24 @@
     "isFeatured": true,
     "isPopular": true,
     "status": "Active",
-    "reviews": [],
+    "reviews": [
+      {
+        "id": "REV-1796711440340",
+        "userName": "sukhpreet13ds@gmail.com",
+        "userEmail": "sukhpreet13ds@gmail.com",
+        "stars": 4,
+        "message": "Nice",
+        "date": "08 Dec 2026"
+      }
+    ],
     "showInEightFragrances": true,
     "showInMegaMenu": true,
     "scentNotes": {
       "top": "Rose, Apricot, Patchouli",
       "middle": "Frankincense, Raspberry, Leather",
       "base": "Amber, Vanilla, Musk, Oud"
-    }
+    },
+    "family": "Amber Oud"
   },
   {
     "id": "av-apex-prime",
@@ -539,7 +555,7 @@
     "name": "APEX PRIME",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4.5",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 149,
@@ -602,7 +618,8 @@
       "top": "Bergamot, Black Currant, Apple, Lemon, Pink Pepper",
       "middle": "Pineapple, Patchouli, Moroccan Jasmine",
       "base": "Birch, Musk, Oak moss, Cedarwood"
-    }
+    },
+    "family": "Woody Fruity"
   },
   {
     "id": "av-velvet-dawn",
@@ -610,7 +627,7 @@
     "name": "VELVET DAWN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -668,7 +685,8 @@
       "top": "Green apple, Bergamot, Mandarin, Ivy",
       "middle": "Jasmine Sambac, Magnolia, Rose, Hyacinth",
       "base": "Musk, Vanilla, Patchouli, Vetiver"
-    }
+    },
+    "family": "Floral Musk"
   },
   {
     "id": "av-spiced-silk",
@@ -676,7 +694,7 @@
     "name": "SPICED SILK",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -734,7 +752,8 @@
       "top": "Plum, Neroli, Star anise, Cardamom, Green notes",
       "middle": "Jasmine, Rose, Orange blossom, Cashmere, Ylang",
       "base": "Amber, Musk"
-    }
+    },
+    "family": "Oriental Floral"
   },
   {
     "id": "av-golden-noir",
@@ -742,7 +761,7 @@
     "name": "GOLDEN NOIR",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "5",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -800,7 +819,8 @@
       "top": "Saffron, Jasmine",
       "middle": "Amberwood, Ambergris, Hedione",
       "base": "Fir resin, Cedar, Sugar, Oakmoss"
-    }
+    },
+    "family": "Amber Woody"
   },
   {
     "id": "av-desert-rain",
@@ -808,7 +828,7 @@
     "name": "DESERT RAIN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
+    "rating": "0",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
@@ -866,6 +886,7 @@
       "top": "Bergamot, Pink pepper, Davana",
       "middle": "Agarwood, Rosemary, White amber",
       "base": "Leather, Haitian Vetiver, Musk"
-    }
+    },
+    "family": "Woody Aromatic"
   }
 ]

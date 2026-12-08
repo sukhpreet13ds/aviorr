@@ -14,6 +14,7 @@ import {
   FiMenu,
   FiSettings,
   FiShoppingCart,
+  FiStar,
   FiTag,
   FiUsers,
   FiX,
@@ -226,6 +227,17 @@ export default function AdminShell({ title, children }) {
           >
             <FiTag size={17} />
             <span>Offers</span>
+          </Link>
+
+          <Link
+            href="/admin/ratings"
+            className={`admin-nav-item ${
+              pathname === "/admin/ratings" ? "is-active" : ""
+            }`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <FiStar size={17} />
+            <span>Ratings</span>
           </Link>
 
           <Link

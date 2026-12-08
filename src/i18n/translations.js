@@ -46,7 +46,7 @@ export const TRANSLATIONS = {
       freeShipping: "FREE SHIPPING",
       freeShippingDesc: "24 hour UAE delivery",
       warranty: "12 MONTH WARRANTY",
-      warrantyDesc: "12 month warranty on all Aviorr products",
+      warrantyDesc: "12 month warranty on all Aviorr diffusers",
       securePayment: "SECURE PAYMENT",
       securePaymentDesc:
         "Your payment information is processed through secure payment gateway",
@@ -61,13 +61,13 @@ export const TRANSLATIONS = {
       {
         step: "02",
         title: "Place",
-        desc: "Mount effortlessly in your vehicle cabin or personal space for whisper-quiet, balanced micro-mist diffusion.",
+        desc: "Place it in the cup holder of your vehicle cabin for whisper-quiet, balanced micro-mist diffusion.",
         icon: "place",
       },
       {
         step: "03",
         title: "Refill",
-        desc: "Swap pure 50% oil cartridges in seconds whenever you want a fresh mood—zero mess, zero waste.",
+        desc: "Add a new 20ml fragrance whenever you want a fresh mood.",
         icon: "refill",
       },
     ],
@@ -111,9 +111,9 @@ export const TRANSLATIONS = {
       letsConnect: "Let's Connect",
       support: "Support",
       faqs: "FAQs",
-      customerServices: "Customer Services",
+      customerServices: "Services",
       privacyPolicy: "Privacy Policy",
-      termsConditions: "Terms Conditions",
+      termsConditions: "Terms & Conditions",
       shippingPolicy: "Shipping Policy",
       returnRefund: "Return and Refund Policy",
       newsletter:

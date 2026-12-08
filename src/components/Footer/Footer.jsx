@@ -81,6 +81,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/about-us">{t.footer.aboutUs}</Link></li>
               <li><Link href="/all-products">{t.nav.allProducts}</Link></li>
+              <li><Link href="/products-info">Products Info</Link></li>
             </ul>
           </div>
 
@@ -101,7 +102,7 @@ export default function Footer() {
         <div className="footer-links-col">
           <h4>{t.footer.support}</h4>
           <ul>
-            <li><a href="#">{t.footer.faqs}</a></li>
+            {/* <li><a href="#">{t.footer.faqs}</a></li> */}
             <li><Link href="/customer-services">{t.footer.customerServices}</Link></li>
             <li><Link href="/privacy-policy">{t.footer.privacyPolicy}</Link></li>
             <li><Link href="/terms-conditions">{t.footer.termsConditions}</Link></li>

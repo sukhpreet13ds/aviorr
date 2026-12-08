@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  FiArrowLeft,
   FiArrowRight,
   FiArrowUpRight,
   FiAward,
@@ -121,13 +122,13 @@ const HOW_IT_WORKS = [
   {
     step: "02",
     title: "Place",
-    desc: "Mount effortlessly in your vehicle cabin or personal space for whisper-quiet, balanced micro-mist diffusion.",
+    desc: "Place it in the cup holder of your vehicle cabin for whisper-quiet, balanced micro-mist diffusion.",
     icon: "place",
   },
   {
     step: "03",
     title: "Refill",
-    desc: "Swap pure 50% oil cartridges in seconds whenever you want a fresh mood—zero mess, zero waste.",
+    desc: "Add a new 20ml fragrance whenever you want a fresh mood.",
     icon: "refill",
   },
 ];
@@ -245,6 +246,7 @@ export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [videoSlide, setVideoSlide] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [catalogProducts, setCatalogProducts] = useState([]);
   const [showcaseMachines, setShowcaseMachines] = useState(PRODUCTS);
   const { addToCart, setCartOpen } = useCart();
@@ -516,7 +518,7 @@ export default function Home() {
           <div className="machines-section-header">
             <span className="machines-eyebrow">THE MACHINES</span>
             <h2 className="machines-title">Choose your diffuser</h2>
-            <p className="machines-subtitle">Every diffuser arrives with a fragrance already</p>
+            <p className="machines-subtitle">Every diffuser comes with a fragrance.</p>
           </div>
 
           <div ref={showcaseRef} className="hero-products-showcase">
@@ -674,11 +676,16 @@ export default function Home() {
                           <Link href={`/products/${frag.slug}`} className="best-seller-link">
                             <h3 className="best-seller-name">{frag.name}</h3>
                           </Link>
-                          <span className="best-seller-rating">
-                            <FiStar className="rating-star" /> {frag.rating}
-                          </span>
+                          {(Number(frag.reviewCount) || 0) > 0 && (
+                            <span className="best-seller-rating">
+                              <FiStar className="rating-star" /> {frag.rating}
+                            </span>
+                          )}
                         </div>
                         <p className="best-seller-notes">
+                          {frag.family && (
+                            <strong style={{ color: "#a65f45" }}>{frag.family} · </strong>
+                          )}
                           {frag.scentNotes &&
                           (frag.scentNotes.top ||
                             frag.scentNotes.middle ||
@@ -766,10 +773,100 @@ export default function Home() {
                     setVideoSlide((prev) => (prev + 1) % VIDEO_SLIDES.length);
                   }}
                 >
+                  {videoSlide > 0 && <FiArrowLeft size={16} />}
                   <span>{VIDEO_SLIDES[videoSlide].nextLabel}</span>
-                  <FiArrowRight size={16} />
+                  {videoSlide === 0 && <FiArrowRight size={16} />}
                 </button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Smart App Control Section */}
+        <section className="app-control-section" aria-label="Scent Lab App Control">
+          <div className="app-control-inner">
+            <div>
+              <p className="app-control-eyebrow">SCENT LAB MOBILE APP</p>
+              <h2>Control Your Diffuser From Your Phone</h2>
+              <p className="app-control-desc">
+                Connect your Nexo or Onyx diffuser via Bluetooth to the Scent Lab app (iOS &amp; Android) for effortless, personalised fragrance control in your car or home.
+              </p>
+              <Link href="/products-info" className="video-showcase-shop-btn">
+                View Full Products Info
+              </Link>
+            </div>
+            <div className="app-control-cards">
+              <div className="app-control-card">
+                <h3>One-Tap Start &amp; Standby</h3>
+                <p>Start, pause, or rename your diffuser directly from your phone.</p>
+              </div>
+              <div className="app-control-card">
+                <h3>Custom Schedules &amp; Timers</h3>
+                <p>Set running time (5–60 s), pause intervals (90–600 s), and Home Mode timers.</p>
+              </div>
+              <div className="app-control-card">
+                <h3>3 Intensity Levels</h3>
+                <p>Switch between Low (0.02 g/h), Medium (0.05 g/h), and High (0.13 g/h).</p>
+              </div>
+              <div className="app-control-card">
+                <h3>Ambient Breathing Light</h3>
+                <p>Cycle through white, yellow, and blue lighting effects or turn them off.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Care & Safety FAQ Section */}
+        <section className="light-section care-faq-section" aria-label="Care and Safety FAQ">
+          <div className="section-inner">
+            <h2 className="section-heading centered-heading">Care &amp; Safety FAQ</h2>
+            <div className="care-faq-list">
+              {[
+                {
+                  q: "How should I position the diffuser after filling?",
+                  a: "Keep the device upright after filling. Do not tilt or invert it.",
+                },
+                {
+                  q: "What should I do before transporting the diffuser?",
+                  a: "Empty the oil bottle before transport to prevent leakage.",
+                },
+                {
+                  q: "Can I cover the device or place adapters near the mist outlet?",
+                  a: "Do not cover the device while running, and keep power sockets and adapters away from the mist outlet.",
+                },
+                {
+                  q: "Where should I store the diffuser and aroma oils?",
+                  a: "Keep out of reach of children and pets, and store in a dry, cool place.",
+                },
+                {
+                  q: "What if the oil is ingested or contacts eyes?",
+                  a: "Do not ingest the oil. If it contacts eyes, rinse with water and seek medical help if irritation persists.",
+                },
+                {
+                  q: "How do I clean the diffuser if unused for a long time?",
+                  a: "Put 95% industrial alcohol in the empty bottle and run the device for 10–15 minutes, then turn off and pour the alcohol out. Repeat every 1–2 months.",
+                },
+              ].map((faq, idx) => (
+                <div key={faq.q} className="care-faq-item">
+                  <button
+                    type="button"
+                    className="care-faq-btn"
+                    aria-expanded={openFaqIdx === idx}
+                    onClick={() => setOpenFaqIdx(openFaqIdx === idx ? -1 : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <FiChevronRight
+                      size={17}
+                      style={{
+                        transform: openFaqIdx === idx ? "rotate(-90deg)" : "rotate(90deg)",
+                        transition: "transform 0.2s ease",
+                        flexShrink: 0,
+                      }}
+                    />
+                  </button>
+                  {openFaqIdx === idx && <p className="care-faq-ans">{faq.a}</p>}
+                </div>
+              ))}
             </div>
           </div>
         </section>
