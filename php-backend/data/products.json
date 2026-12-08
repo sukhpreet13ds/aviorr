@@ -345,16 +345,16 @@
     "name": "WHITE HAVEN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301409912_8u5xq.jpeg",
+    "image": "/uploads/prod_1796728164418_nmyya.webp",
     "gallery": [
-      "/uploads/prod_1796301409912_8u5xq.jpeg",
-      "/uploads/prod_1796454175981_rx5fy.webp"
+      "/uploads/prod_1796728164418_nmyya.webp",
+      "/uploads/prod_1796729465261_nvirx.webp"
     ],
     "sizes": [
       {
@@ -393,12 +393,12 @@
     "stock": 50,
     "soldQty": 0,
     "enableReview": true,
-    "isFeatured": true,
-    "isPopular": true,
+    "isFeatured": false,
+    "isPopular": false,
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "White tea, Bergamot, Crisp apple, Cucumber",
       "middle": "White rose, Jasmine, Aloe, Fig",
@@ -412,16 +412,16 @@
     "name": "TUSCAN SMOKE",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301457937_vvup4.jpeg",
+    "image": "/uploads/prod_1796728341275_pnyb4.webp",
     "gallery": [
-      "/uploads/prod_1796301457937_vvup4.jpeg",
-      "/uploads/prod_1796454359260_bzikw.webp"
+      "/uploads/prod_1796728341275_pnyb4.webp",
+      "/uploads/prod_1796729512062_hk5c3.webp"
     ],
     "sizes": [
       {
@@ -460,12 +460,12 @@
     "stock": 50,
     "soldQty": 0,
     "enableReview": true,
-    "isFeatured": true,
-    "isPopular": true,
+    "isFeatured": false,
+    "isPopular": false,
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Raspberry, Saffron, Thyme",
       "middle": "Frankincense, Jasmine",
@@ -479,16 +479,16 @@
     "name": "MIDNIGHT EMBER",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4.0",
+    "rating": "4",
     "reviewCount": 1,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301517117_mit4a.jpeg",
+    "image": "/uploads/prod_1796728763370_3uw6i.webp",
     "gallery": [
-      "/uploads/prod_1796301517117_mit4a.jpeg",
-      "/uploads/prod_1796454407802_wgyqb.webp"
+      "/uploads/prod_1796728763370_3uw6i.webp",
+      "/uploads/prod_1796729527694_69qxm.webp"
     ],
     "sizes": [
       {
@@ -527,8 +527,8 @@
     "stock": 50,
     "soldQty": 0,
     "enableReview": true,
-    "isFeatured": true,
-    "isPopular": true,
+    "isFeatured": false,
+    "isPopular": false,
     "status": "Active",
     "reviews": [
       {
@@ -541,7 +541,7 @@
       }
     ],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Rose, Apricot, Patchouli",
       "middle": "Frankincense, Raspberry, Leather",
@@ -555,16 +555,16 @@
     "name": "APEX PRIME",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 149,
     "discountLabel": "34% OFF",
     "offerLine": "34% OFF",
-    "image": "/uploads/prod_1796301228001_bdwkn.jpeg",
+    "image": "/uploads/prod_1796728888235_zdnvu.webp",
     "gallery": [
-      "/uploads/prod_1796301228001_bdwkn.jpeg",
-      "/uploads/prod_1796454490390_pjn8i.webp"
+      "/uploads/prod_1796728888235_zdnvu.webp",
+      "/uploads/prod_1796729558513_j5dd8.webp"
     ],
     "sizes": [
       {
@@ -603,12 +603,12 @@
     "stock": 10,
     "soldQty": 0,
     "enableReview": true,
-    "isFeatured": true,
-    "isPopular": true,
+    "isFeatured": false,
+    "isPopular": false,
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "offerEnabled": false,
     "offerDiscount": 34,
     "offerDays": 2,
@@ -627,16 +627,16 @@
     "name": "VELVET DAWN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301553149_42x7m.jpeg",
+    "image": "/uploads/prod_1796728905637_da6ey.webp",
     "gallery": [
-      "/uploads/prod_1796301553149_42x7m.jpeg",
-      "/uploads/prod_1796454941796_b6v5g.webp"
+      "/uploads/prod_1796728905637_da6ey.webp",
+      "/uploads/prod_1796729665559_rer3t.webp"
     ],
     "sizes": [
       {
@@ -676,11 +676,11 @@
     "soldQty": 0,
     "enableReview": true,
     "isFeatured": false,
-    "isPopular": true,
+    "isPopular": false,
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Green apple, Bergamot, Mandarin, Ivy",
       "middle": "Jasmine Sambac, Magnolia, Rose, Hyacinth",
@@ -694,16 +694,16 @@
     "name": "SPICED SILK",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796453647498_fh2v5.jpg",
+    "image": "/uploads/prod_1796728930340_eb2k8.webp",
     "gallery": [
-      "/uploads/prod_1796453647498_fh2v5.jpg",
-      "/uploads/prod_1796454953473_xuq2v.webp"
+      "/uploads/prod_1796728930340_eb2k8.webp",
+      "/uploads/prod_1796729609436_nmie1.webp"
     ],
     "sizes": [
       {
@@ -747,7 +747,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Plum, Neroli, Star anise, Cardamom, Green notes",
       "middle": "Jasmine, Rose, Orange blossom, Cashmere, Ylang",
@@ -761,16 +761,16 @@
     "name": "GOLDEN NOIR",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301599254_qxkvg.jpeg",
+    "image": "/uploads/prod_1796728966901_c4irk.webp",
     "gallery": [
-      "/uploads/prod_1796301599254_qxkvg.jpeg",
-      "/uploads/prod_1796454968689_f4gnf.webp"
+      "/uploads/prod_1796728966901_c4irk.webp",
+      "/uploads/prod_1796729598667_qntnl.webp"
     ],
     "sizes": [
       {
@@ -810,11 +810,11 @@
     "soldQty": 0,
     "enableReview": true,
     "isFeatured": false,
-    "isPopular": true,
+    "isPopular": false,
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Saffron, Jasmine",
       "middle": "Amberwood, Ambergris, Hedione",
@@ -828,16 +828,16 @@
     "name": "DESERT RAIN",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796301621081_pbhir.jpeg",
+    "image": "/uploads/prod_1796728980648_uz9e7.webp",
     "gallery": [
-      "/uploads/prod_1796301621081_pbhir.jpeg",
-      "/uploads/prod_1796454983066_qqqyw.webp"
+      "/uploads/prod_1796728980648_uz9e7.webp",
+      "/uploads/prod_1796729589557_77amx.webp"
     ],
     "sizes": [
       {
@@ -881,7 +881,7 @@
     "status": "Active",
     "reviews": [],
     "showInEightFragrances": true,
-    "showInMegaMenu": true,
+    "showInMegaMenu": false,
     "scentNotes": {
       "top": "Bergamot, Pink pepper, Davana",
       "middle": "Agarwood, Rosemary, White amber",
