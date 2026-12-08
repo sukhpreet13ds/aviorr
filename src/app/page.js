@@ -223,7 +223,7 @@ const VIDEO_SLIDES = [
   {
     src: "/assets/video1.mp4",
     poster: "/assets/video1thumnail.jpg",
-    title: "Smart Car & Home Scent Diffuser",
+    title: "Smart Car Scent Diffuser",
     desc: "See what arrives at your door: your diffuser, your first fragrance and everything you need to start.",
     nextLabel: "Next",
   },
