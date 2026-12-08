@@ -104,7 +104,11 @@ export default function AdminProductsPage() {
                     <td>
                       <strong>{item.name}</strong>
                     </td>
-                    <td>★ {item.rating}</td>
+                    <td>
+                      {(Number(item.reviewCount) || item.reviews?.length || 0) > 0
+                        ? `★ ${item.rating} (${item.reviewCount ?? item.reviews?.length})`
+                        : "—"}
+                    </td>
                     <td>{item.category || "Fragrances"}</td>
                     <td>{formatINR(item.price)}</td>
                     <td className="admin-strike-cell">{formatINR(item.originalPrice)}</td>
