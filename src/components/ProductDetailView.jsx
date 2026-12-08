@@ -137,7 +137,8 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
   const scrollVideos = (direction) => {
     const el = videosRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * (el.clientWidth * 0.52), behavior: "smooth" });
+    const factor = lang === "AR" ? -direction : direction;
+    el.scrollBy({ left: factor * (el.clientWidth * 0.52), behavior: "smooth" });
   };
 
   const handleMainMouseMove = (e) => {
@@ -164,7 +165,8 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
   const scrollRelated = (direction) => {
     const el = relatedRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+    const factor = lang === "AR" ? -direction : direction;
+    el.scrollBy({ left: factor * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
   return (
@@ -250,11 +252,6 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
 
             {/* Right Info & Purchase */}
             <div className="pd-info">
-              {rawProduct.family && (
-                <p style={{ fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "#a65f45", fontWeight: 600, margin: "0 0 6px" }}>
-                  {rawProduct.category} · {rawProduct.family}
-                </p>
-              )}
               <h1 className="pd-title">{product.name}</h1>
 
               {reviews.length > 0 && (
@@ -290,10 +287,10 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
               </div>
 
               {(rawProduct.category || "").toLowerCase() === "fragrances" &&
-                rawProduct.scentNotes &&
-                (rawProduct.scentNotes.top ||
-                  rawProduct.scentNotes.middle ||
-                  rawProduct.scentNotes.base) && (
+                (product.scentNotes || rawProduct.scentNotes) &&
+                ((product.scentNotes || rawProduct.scentNotes).top ||
+                  (product.scentNotes || rawProduct.scentNotes).middle ||
+                  (product.scentNotes || rawProduct.scentNotes).base) && (
                   <div className="pd-notes-wrap">
                     <button
                       type="button"
@@ -301,7 +298,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                       onClick={() => setShowNotes((prev) => !prev)}
                       aria-expanded={showNotes}
                     >
-                      <span>{showNotes ? "Hide Notes" : "Show Notes"}</span>
+                      <span>{showNotes ? t.productDetail.hideNotes : t.productDetail.showNotes}</span>
                       <span>{showNotes ? "−" : "+"}</span>
                     </button>
                     {showNotes && (
@@ -309,16 +306,16 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                         <table className="pd-notes-table">
                           <thead>
                             <tr>
-                              <th>Top</th>
-                              <th>Middle</th>
-                              <th>Base</th>
+                              <th>{t.productDetail.top}</th>
+                              <th>{t.productDetail.middle}</th>
+                              <th>{t.productDetail.base}</th>
                             </tr>
                           </thead>
                           <tbody>
                             <tr>
-                              <td>{rawProduct.scentNotes.top || "—"}</td>
-                              <td>{rawProduct.scentNotes.middle || "—"}</td>
-                              <td>{rawProduct.scentNotes.base || "—"}</td>
+                              <td>{(product.scentNotes || rawProduct.scentNotes).top || "—"}</td>
+                              <td>{(product.scentNotes || rawProduct.scentNotes).middle || "—"}</td>
+                              <td>{(product.scentNotes || rawProduct.scentNotes).base || "—"}</td>
                             </tr>
                           </tbody>
                         </table>
@@ -546,7 +543,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
           {/* Customer Ratings & Reviews */}
           {(loggedUser || reviews.length > 0) && (
             <section className="pd-info-section" style={{ marginTop: 28 }}>
-              <h2 className="pd-section-heading">Customer Ratings &amp; Reviews</h2>
+              <h2 className="pd-section-heading">{t.productDetail.customerReviews}</h2>
 
               {loggedUser && (
                 <form
@@ -560,7 +557,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                   }}
                 >
                   <p style={{ fontSize: 13, fontWeight: 600, margin: "0 0 10px" }}>
-                    Rate this product as {loggedUser.firstName || loggedUser.email}
+                    {t.productDetail.rateAs} {loggedUser.firstName || loggedUser.email}
                   </p>
                   <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
                     {[1, 2, 3, 4, 5].map((n) => (
@@ -587,7 +584,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                       rows={2}
                       value={reviewMsg}
                       onChange={(e) => setReviewMsg(e.target.value)}
-                      placeholder="Write a review message (optional)..."
+                      placeholder={t.productDetail.reviewPlaceholder}
                     />
                   </div>
                   {reviewStatus && (
@@ -600,7 +597,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                     disabled={submittingReview}
                     className="admin-primary-btn"
                   >
-                    {submittingReview ? "Submitting..." : "Submit Rating"}
+                    {submittingReview ? t.productDetail.submitting : t.productDetail.submitRating}
                   </button>
                 </form>
               )}
@@ -647,7 +644,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
           {/* Divided Related Products Section */}
           <section className="pd-related-section">
             <div className="pd-related-header">
-              <h2 className="pd-section-heading">RELATED PRODUCTS</h2>
+              <h2 className="pd-section-heading">{t.productDetail.relatedProducts}</h2>
               <div className="best-sellers-arrows pd-related-arrows">
                 <button
                   type="button"
@@ -669,7 +666,9 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
             </div>
 
             <div ref={relatedRef} className="best-sellers-grid">
-              {relatedProducts.map((item) => (
+              {relatedProducts.map((rawItem) => {
+                const item = getLocalizedProduct(rawItem, lang);
+                return (
                 <div key={item.id} className="best-seller-card">
                   <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
                     <img
@@ -693,21 +692,22 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                     </div>
                     <p className="best-seller-notes">{item.notes}</p>
                     <div className="best-seller-price-row">
-                      <span className="best-seller-price">{formatINR(item.price)}</span>
+                      <span className="best-seller-price">{formatINR(item.price, lang)}</span>
                       <span className="best-seller-original">
-                        {formatINR(item.originalPrice)}
+                        {formatINR(item.originalPrice, lang)}
                       </span>
                       <span className="best-seller-discount">{item.discountLabel}</span>
                     </div>
                     <Link href={`/products/${item.slug}`} className="quick-add-btn pd-card-link-btn">
-                      View Product
+                      {t.productDetail.viewProduct}
                     </Link>
                   </div>
                 </div>
-              ))}
+                );
+              })}
 
               <Link href="/#products" className="best-seller-card explore-all-card">
-                <span>Explore More</span>
+                <span>{t.productDetail.exploreMore}</span>
                 <FiArrowRight size={22} />
               </Link>
             </div>

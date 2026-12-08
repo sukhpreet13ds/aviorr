@@ -931,7 +931,7 @@ font-family: "Tangerine", cursive !important;
   flex: 0 0 calc((100% - 60px) / 4);
   background: #ffffff;
   color: #111111;
-  /* border: 1px solid rgba(0, 0, 0, 0.08); */
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 5px;
   overflow: hidden;
   display: flex;
@@ -985,6 +985,8 @@ font-family: "Tangerine", cursive !important;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+
 }
 
 .best-seller-title-row {
@@ -4522,6 +4524,24 @@ font-family: "Tangerine", cursive !important;
 .hero-cta-btn:hover {
   background-color: var(--rose-gold);
   transform: translateY(-2px);
+}
+
+/* RTL Directional Arrow Adjustments */
+[dir="rtl"] .circle-arrow-btn svg,
+[dir="rtl"] .pd-video-nav-btn svg,
+[dir="rtl"] .video-showcase-next-btn svg,
+[dir="rtl"] .stores-btn svg,
+[dir="rtl"] .explore-all-card svg,
+[dir="rtl"] .category-showcase-link svg,
+[dir="rtl"] .product-shop-arrow,
+[dir="rtl"] .collection-marquee-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .pd-specs-table th,
+[dir="rtl"] .pd-specs-table td,
+[dir="rtl"] .pd-description {
+  text-align: right;
 }
 
 

@@ -476,17 +476,37 @@ export default function Home() {
         >
           <div className={`hero-overlay-content ${isScrolled ? "is-faded" : ""}`}>
             <h1 className="hero-title">{t.hero.title}</h1>
-            <a href="#products" className="hero-cta-btn">
-              Explore Products
-            </a>
+            <Link href="/all-products" className="hero-cta-btn">
+              {t.hero.discoverCta}
+            </Link>
           </div>
         </section>
 
         {/* Category Showcase: Two Big Boxes (Car Diffusers & Aroma Oil Refills) */}
         <section className="category-showcase-section" aria-label="Featured Categories">
-          <h2 className="category-family-title">Elevate Every Mile</h2>
+          <h2 className="category-family-title">{t.sections.elevateEveryMile}</h2>
           <div ref={categoryShowcaseRef} className="category-showcase-grid">
-            {categoryBoxes.map((box, idx) => (
+            {categoryBoxes.map((box, idx) => {
+              const isAr = lang === "AR";
+              const title =
+                isAr && box.title === "Car Diffusers"
+                  ? "معطرات السيارات"
+                  : isAr && box.title === "Aroma Oil Refills"
+                  ? "عبوات الزيوت العطرية"
+                  : box.title;
+              const subtitle =
+                isAr && box.subtitle === "Nexo and Onyx. Each includes a fragrance."
+                  ? "نيكسو وأونيكس. كل جهاز يشمل عطراً."
+                  : isAr && box.subtitle === "Eight fragrances. 20ml. Made in Dubai."
+                  ? "ثمانية عطور. 20 مل. صُنع في دبي."
+                  : box.subtitle;
+              const linkText =
+                isAr && box.linkText === "SHOP DIFFUSER"
+                  ? "تسوق المعطر"
+                  : isAr && box.linkText === "SHOP REFILL"
+                  ? "تسوق العبوات"
+                  : box.linkText;
+              return (
               <Link
                 key={`${box.title}-${idx}`}
                 href={box.href || (idx === 0 ? "/car-diffusers" : "/fragrances")}
@@ -494,22 +514,23 @@ export default function Home() {
               >
                 <img
                   src={box.image}
-                  alt={box.title}
+                  alt={title}
                   loading="lazy"
                   decoding="async"
                   className="category-showcase-bg"
                 />
                 <div className="category-showcase-overlay" aria-hidden="true" />
                 <div className="category-showcase-content">
-                  <h2>{box.title}</h2>
-                  <p>{box.subtitle}</p>
+                  <h2>{title}</h2>
+                  <p>{subtitle}</p>
                   <span className="category-showcase-link">
-                    <span>{box.linkText}</span>
+                    <span>{linkText}</span>
                     <FiArrowUpRight size={16} />
                   </span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -649,7 +670,7 @@ export default function Home() {
               <h2 className="section-heading centered-heading" style={{ color: "#ffffff", marginBottom: 8 }}>
                 {t.sections.eightFragrances}
               </h2>
-              <p className="eight-fragrances-subtitle">AROMA OIL · 20ML · MADE IN DUBAI</p>
+              <p className="eight-fragrances-subtitle">{t.sections.aromaOilSubtitle}</p>
             </div>
             <div className="eight-fragrances-cards-grid">
               {catalogProducts
@@ -683,9 +704,6 @@ export default function Home() {
                           )}
                         </div>
                         <p className="best-seller-notes">
-                          {frag.family && (
-                            <strong style={{ color: "#a65f45" }}>{frag.family} · </strong>
-                          )}
                           {frag.scentNotes &&
                           (frag.scentNotes.top ||
                             frag.scentNotes.middle ||
@@ -726,10 +744,10 @@ export default function Home() {
           <div className="section-inner video-showcase-grid">
             <div className="video-showcase-media">
               <video
-                key={VIDEO_SLIDES[videoSlide].src}
+                key={(t.videoSlides || VIDEO_SLIDES)[videoSlide].src}
                 ref={videoRef}
-                src={VIDEO_SLIDES[videoSlide].src}
-                poster={VIDEO_SLIDES[videoSlide].poster || undefined}
+                src={(t.videoSlides || VIDEO_SLIDES)[videoSlide].src}
+                poster={(t.videoSlides || VIDEO_SLIDES)[videoSlide].poster || undefined}
                 controls
                 playsInline
                 preload="metadata"
@@ -755,11 +773,11 @@ export default function Home() {
               )}
             </div>
             <div className="video-showcase-content">
-              <h2>{VIDEO_SLIDES[videoSlide].title}</h2>
-              <p>{VIDEO_SLIDES[videoSlide].desc}</p>
+              <h2>{(t.videoSlides || VIDEO_SLIDES)[videoSlide].title}</h2>
+              <p>{(t.videoSlides || VIDEO_SLIDES)[videoSlide].desc}</p>
               <div className="video-showcase-actions">
                 <Link href="/car-diffusers" className="video-showcase-shop-btn">
-                  Shop Diffusers
+                  {t.sections.shopDiffusers}
                 </Link>
                 <button
                   type="button"
@@ -770,11 +788,11 @@ export default function Home() {
                       videoRef.current.currentTime = 0;
                     }
                     setIsVideoPlaying(false);
-                    setVideoSlide((prev) => (prev + 1) % VIDEO_SLIDES.length);
+                    setVideoSlide((prev) => (prev + 1) % (t.videoSlides || VIDEO_SLIDES).length);
                   }}
                 >
                   {videoSlide > 0 && <FiArrowLeft size={16} />}
-                  <span>{VIDEO_SLIDES[videoSlide].nextLabel}</span>
+                  <span>{(t.videoSlides || VIDEO_SLIDES)[videoSlide].nextLabel}</span>
                   {videoSlide === 0 && <FiArrowRight size={16} />}
                 </button>
               </div>
@@ -786,32 +804,20 @@ export default function Home() {
         <section className="app-control-section" aria-label="Scent Lab App Control">
           <div className="app-control-inner">
             <div>
-              <p className="app-control-eyebrow">SCENT LAB MOBILE APP</p>
-              <h2>Control Your Diffuser From Your Phone</h2>
-              <p className="app-control-desc">
-                Connect your Nexo or Onyx diffuser via Bluetooth to the Scent Lab app (iOS &amp; Android) for effortless, personalised fragrance control in your car or home.
-              </p>
+              <p className="app-control-eyebrow">{t.appControl.eyebrow}</p>
+              <h2>{t.appControl.title}</h2>
+              <p className="app-control-desc">{t.appControl.desc}</p>
               <Link href="/products-info" className="video-showcase-shop-btn">
-                View Full Products Info
+                {t.appControl.cta}
               </Link>
             </div>
             <div className="app-control-cards">
-              <div className="app-control-card">
-                <h3>One-Tap Start &amp; Standby</h3>
-                <p>Start, pause, or rename your diffuser directly from your phone.</p>
-              </div>
-              <div className="app-control-card">
-                <h3>Custom Schedules &amp; Timers</h3>
-                <p>Set running time (5–60 s), pause intervals (90–600 s), and Home Mode timers.</p>
-              </div>
-              <div className="app-control-card">
-                <h3>3 Intensity Levels</h3>
-                <p>Switch between Low (0.02 g/h), Medium (0.05 g/h), and High (0.13 g/h).</p>
-              </div>
-              <div className="app-control-card">
-                <h3>Ambient Breathing Light</h3>
-                <p>Cycle through white, yellow, and blue lighting effects or turn them off.</p>
-              </div>
+              {(t.appControl.cards || []).map((card) => (
+                <div key={card.title} className="app-control-card">
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -819,34 +825,9 @@ export default function Home() {
         {/* Care & Safety FAQ Section */}
         <section className="light-section care-faq-section" aria-label="Care and Safety FAQ">
           <div className="section-inner">
-            <h2 className="section-heading centered-heading">Care &amp; Safety FAQ</h2>
+            <h2 className="section-heading centered-heading">{t.sections.faqTitle}</h2>
             <div className="care-faq-list">
-              {[
-                {
-                  q: "How should I position the diffuser after filling?",
-                  a: "Keep the device upright after filling. Do not tilt or invert it.",
-                },
-                {
-                  q: "What should I do before transporting the diffuser?",
-                  a: "Empty the oil bottle before transport to prevent leakage.",
-                },
-                {
-                  q: "Can I cover the device or place adapters near the mist outlet?",
-                  a: "Do not cover the device while running, and keep power sockets and adapters away from the mist outlet.",
-                },
-                {
-                  q: "Where should I store the diffuser and aroma oils?",
-                  a: "Keep out of reach of children and pets, and store in a dry, cool place.",
-                },
-                {
-                  q: "What if the oil is ingested or contacts eyes?",
-                  a: "Do not ingest the oil. If it contacts eyes, rinse with water and seek medical help if irritation persists.",
-                },
-                {
-                  q: "How do I clean the diffuser if unused for a long time?",
-                  a: "Put 95% industrial alcohol in the empty bottle and run the device for 10–15 minutes, then turn off and pour the alcohol out. Repeat every 1–2 months.",
-                },
-              ].map((faq, idx) => (
+              {(t.faqs || []).map((faq, idx) => (
                 <div key={faq.q} className="care-faq-item">
                   <button
                     type="button"

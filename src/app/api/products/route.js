@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readDataJson, saveUploadedImage, writeDataJson } from "@/lib/storage";
 import { requireAdmin } from "@/lib/adminAuth";
+import { buildProductArabicFields } from "@/lib/translateAr";
 
 async function readProducts() {
   const parsed = await readDataJson("products.json", []);
@@ -130,6 +131,9 @@ export async function POST(req) {
       reviews: [],
     };
 
+    const arFields = await buildProductArabicFields(newProduct);
+    Object.assign(newProduct, arFields);
+
     const updated = [newProduct, ...products];
     await writeProducts(updated);
     return NextResponse.json({ product: newProduct }, { status: 201 });
@@ -230,6 +234,9 @@ export async function PATCH(req) {
       image: mainImage,
       gallery: Array.from(new Set(gallery.filter(Boolean))),
     };
+
+    const arFields = await buildProductArabicFields(updatedItem);
+    Object.assign(updatedItem, arFields);
 
     const next = products.map((p) => (p.id === id ? updatedItem : p));
     await writeProducts(next);

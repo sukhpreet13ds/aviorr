@@ -25,6 +25,7 @@ export const TRANSLATIONS = {
       subtitle:
         "Elevated automotive & personal fragrances engineered for unforgettable journeys.",
       cta: "Aviorr Products",
+      discoverCta: "Explore Products",
     },
     sections: {
       shop: "Shop",
@@ -50,7 +51,58 @@ export const TRANSLATIONS = {
       securePayment: "SECURE PAYMENT",
       securePaymentDesc:
         "Your payment information is processed through secure payment gateway",
+      elevateEveryMile: "Elevate Every Mile",
+      theMachines: "THE MACHINES",
+      chooseDiffuser: "Choose your diffuser",
+      everyDiffuserArrives: "Every diffuser arrives with a fragrance already",
+      aromaOilSubtitle: "AROMA OIL · 20ML · MADE IN DUBAI",
+      shopDiffusers: "Shop Diffusers",
+      next: "Next",
+      previous: "Previous",
+      faqTitle: "Care & Safety FAQ",
     },
+    videoSlides: [
+      {
+        src: "/assets/video1.mp4",
+        poster: "/assets/video1thumnail.jpg",
+        title: "Open the box",
+        desc: "See what arrives at your door: your diffuser, your first fragrance and everything you need to start.",
+        nextLabel: "Next",
+      },
+      {
+        src: "/assets/video2.mp4",
+        poster: "",
+        title: "Precision Diffusion",
+        desc: "Micro-mist technology delivers pure, consistent aroma throughout your cabin with whisper-quiet elegance.",
+        nextLabel: "Previous",
+      },
+    ],
+    faqs: [
+      {
+        q: "How should I position the diffuser after filling?",
+        a: "Keep the device upright after filling. Do not tilt or invert it.",
+      },
+      {
+        q: "What should I do before transporting the diffuser?",
+        a: "Empty the oil bottle before transport to prevent leakage.",
+      },
+      {
+        q: "Can I cover the device or place adapters near the mist outlet?",
+        a: "Do not cover the device while running, and keep power sockets and adapters away from the mist outlet.",
+      },
+      {
+        q: "Where should I store the diffuser and aroma oils?",
+        a: "Keep out of reach of children and pets, and store in a dry, cool place.",
+      },
+      {
+        q: "What if the oil is ingested or contacts eyes?",
+        a: "Do not ingest the oil. If it contacts eyes, rinse with water and seek medical help if irritation persists.",
+      },
+      {
+        q: "How do I clean the diffuser if unused for a long time?",
+        a: "Put 95% industrial alcohol in the empty bottle and run the device for 10–15 minutes, then turn off and pour the alcohol out. Repeat every 1–2 months.",
+      },
+    ],
     howItWorks: [
       {
         step: "01",
@@ -102,6 +154,40 @@ export const TRANSLATIONS = {
       relatedProducts: "RELATED PRODUCTS",
       viewProduct: "View Product",
       exploreMore: "Explore More",
+      showNotes: "Show Notes",
+      hideNotes: "Hide Notes",
+      top: "Top",
+      middle: "Middle",
+      base: "Base",
+      customerReviews: "Customer Ratings & Reviews",
+      rateAs: "Rate this product as",
+      reviewPlaceholder: "Write a review message (optional)...",
+      submitRating: "Submit Rating",
+      submitting: "Submitting...",
+    },
+    appControl: {
+      eyebrow: "SCENT LAB MOBILE APP",
+      title: "Control Your Diffuser From Your Phone",
+      desc: "Connect your Nexo or Onyx diffuser via Bluetooth to the Scent Lab app (iOS & Android) for effortless, personalised fragrance control in your car or home.",
+      cta: "View Full Products Info",
+      cards: [
+        {
+          title: "One-Tap Start & Standby",
+          desc: "Start, pause, or rename your diffuser directly from your phone.",
+        },
+        {
+          title: "Custom Schedules & Timers",
+          desc: "Set running time (5–60 s), pause intervals (90–600 s), and Home Mode timers.",
+        },
+        {
+          title: "3 Intensity Levels",
+          desc: "Switch between Low (0.02 g/h), Medium (0.05 g/h), and High (0.13 g/h).",
+        },
+        {
+          title: "Ambient Breathing Light",
+          desc: "Cycle through white, yellow, and blue lighting effects or turn them off.",
+        },
+      ],
     },
     footer: {
       companyInfo: "Company Info",
@@ -132,7 +218,7 @@ export const TRANSLATIONS = {
       carDiffusers: "معطرات السيارات",
       fragrances: "العطور",
       featuredProducts: "المنتجات المميزة",
-      aboutAviorr: "عن AVIORR",
+      aboutAviorr: "عن Aviorr",
       contactUs: "اتصل بنا",
       offers: "العروض",
     },
@@ -143,10 +229,11 @@ export const TRANSLATIONS = {
       empty: "لم يتم العثور على منتجات مطابقة لـ",
     },
     hero: {
-      eyebrow: "مجموعة AVIORR",
+      eyebrow: "مجموعة Aviorr",
       title: "صُممت للطريق",
       subtitle: "عطور سيارات وشخصية فاخرة مصممة لرحلات لا تُنسى.",
       cta: "اكتشف المزيد",
+      discoverCta: "استكشف المنتجات",
     },
     sections: {
       shop: "تسوق",
@@ -163,15 +250,66 @@ export const TRANSLATIONS = {
       storesTitleSuffix: "في جميع أنحاء الإمارات",
       locateStores: "حدد مواقع فروعنا",
       storesDesc:
-        "AVIORR هي دار العطور الرائدة في الإمارات التي تقدم روائح عالية الجودة وقيمة استثنائية بخبرة متميزة في فن وعلم صناعة العطور.",
+        "Aviorr هي دار العطور الرائدة في الإمارات التي تقدم روائح عالية الجودة وقيمة استثنائية بخبرة متميزة في فن وعلم صناعة العطور.",
       storesTagline: "أول بار عطور في الإمارات",
       freeShipping: "شحن مجاني",
       freeShippingDesc: "توصيل خلال 24 ساعة في الإمارات للطلبات فوق 199 درهم",
       warranty: "ضمان 12 شهراً",
-      warrantyDesc: "ضمان لمدة 12 شهراً على جميع منتجات AVIORR",
+      warrantyDesc: "ضمان لمدة 12 شهراً على جميع منتجات Aviorr",
       securePayment: "دفع آمن",
       securePaymentDesc: "تتم معالجة معلومات الدفع الخاصة بك عبر بوابة دفع آمنة",
+      elevateEveryMile: "ارتقِ بكل ميل",
+      theMachines: "الأجهزة",
+      chooseDiffuser: "اختر معطرك",
+      everyDiffuserArrives: "كل معطر يصل مع عطر جاهز مسبقاً",
+      aromaOilSubtitle: "زيت عطري · 20 مل · صُنع في دبي",
+      shopDiffusers: "تسوق المعطرات",
+      next: "التالي",
+      previous: "السابق",
+      faqTitle: "الأسئلة الشائعة للعناية والسلامة",
     },
+    videoSlides: [
+      {
+        src: "/assets/video1.mp4",
+        poster: "/assets/video1thumnail.jpg",
+        title: "افتح الصندوق",
+        desc: "شاهد ما يصل إلى باب منزلك: معطرك، عطرك الأول وكل ما تحتاجه لتبدأ.",
+        nextLabel: "التالي",
+      },
+      {
+        src: "/assets/video2.mp4",
+        poster: "",
+        title: "توزيع دقيق للعطر",
+        desc: "تقنية الرذاذ الدقيق توفر عطراً نقياً ومتوازناً في مقصورة سيارتك بهدوء وأناقة.",
+        nextLabel: "السابق",
+      },
+    ],
+    faqs: [
+      {
+        q: "كيف أضع المعطر بعد تعبئته؟",
+        a: "أبقِ الجهاز في وضع مستقيم بعد التعبئة. لا تقم بإمالته أو قلبه.",
+      },
+      {
+        q: "ماذا أفعل قبل نقل المعطر؟",
+        a: "أفرغ زجاجة الزيت العطري قبل النقل لمنع التسرب.",
+      },
+      {
+        q: "هل يمكنني تغطية الجهاز أو وضع محولات بالقرب من مخرج الرذاذ؟",
+        a: "لا تقم بتغطية الجهاز أثناء التشغيل، وأبعد مقابس الطاقة والمحولات عن مخرج الرذاذ.",
+      },
+      {
+        q: "أين يجب أن أخزن المعطر والزيوت العطرية؟",
+        a: "يُحفظ بعيداً عن متناول الأطفال والحيوانات الأليفة، ويُخزن في مكان بارد وجاف.",
+      },
+      {
+        q: "ماذا لو تم ابتلاع الزيت أو لامس العينين؟",
+        a: "لا تبتلع الزيت. إذا لامس العينين، اشطفهما بالماء واطلب المساعدة الطبية إذا استمر التهيج.",
+      },
+      {
+        q: "كيف أنظف المعطر إذا لم يُستخدم لفترة طويلة؟",
+        a: "ضع كحولاً صناعياً بنسبة 95% في الزجاجة الفارغة وشغّل الجهاز لمدة 10–15 دقيقة، ثم أطفئه واسكب الكحول. كرر ذلك كل شهر إلى شهرين.",
+      },
+    ],
     howItWorks: [
       {
         step: "01",
@@ -223,6 +361,40 @@ export const TRANSLATIONS = {
       relatedProducts: "منتجات ذات صلة",
       viewProduct: "عرض المنتج",
       exploreMore: "استكشف المزيد",
+      showNotes: "عرض النوتات العطرية",
+      hideNotes: "إخفاء النوتات العطرية",
+      top: "الافتتاحية",
+      middle: "قلب العطر",
+      base: "القاعدة",
+      customerReviews: "تقييمات ومراجعات العملاء",
+      rateAs: "قيّم هذا المنتج بصفتك",
+      reviewPlaceholder: "اكتب تعليقك عن المنتج (اختياري)...",
+      submitRating: "إرسال التقييم",
+      submitting: "جارٍ الإرسال...",
+    },
+    appControl: {
+      eyebrow: "تطبيق Scent Lab للهواتف",
+      title: "تحكّم بمعطرك من هاتفك",
+      desc: "اربط جهاز Nexo أو Onyx عبر البلوتوث بتطبيق Scent Lab (iOS و Android) لتحكم سهل ومخصص بالعطر في سيارتك أو منزلك.",
+      cta: "عرض معلومات المنتجات الكاملة",
+      cards: [
+        {
+          title: "تشغيل وإيقاف بلمسة واحدة",
+          desc: "شغّل المعطر أو أوقفه مؤقتاً أو غيّر اسمه مباشرة من هاتفك.",
+        },
+        {
+          title: "جداول ومؤقتات مخصصة",
+          desc: "اضبط مدة التشغيل (5–60 ثانية) وفترات التوقف (90–600 ثانية) ومؤقتات وضع المنزل.",
+        },
+        {
+          title: "3 مستويات للتركيز",
+          desc: "بدّل بين المنخفض (0.02 جم/ساعة) والمتوسط (0.05 جم/ساعة) والعالي (0.13 جم/ساعة).",
+        },
+        {
+          title: "إضاءة محيطية متدرجة",
+          desc: "تنقّل بين الإضاءة البيضاء والصفراء والزرقاء أو أطفئها بسهولة.",
+        },
+      ],
     },
     footer: {
       companyInfo: "معلومات الشركة",
@@ -239,7 +411,7 @@ export const TRANSLATIONS = {
       returnRefund: "سياسة الاسترجاع والاسترداد",
       newsletter: "اشترك في نشرتنا البريدية لأحدث الإصدارات والعروض الحصرية",
       emailPlaceholder: "أدخل بريدك الإلكتروني",
-      copyright: "© 2026 AVIORR. جميع الحقوق محفوظة.",
+      copyright: "© 2026 Aviorr. جميع الحقوق محفوظة.",
     },
   },
 };

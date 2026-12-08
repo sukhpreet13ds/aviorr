@@ -246,9 +246,6 @@ export default function CategoryProductsView({ title, categoryKey }) {
                         )}
                       </div>
                       <p className="best-seller-notes">
-                        {item.family && (
-                          <strong style={{ color: "#a65f45" }}>{item.family} · </strong>
-                        )}
                         {item.scentNotes &&
                         (item.scentNotes.top ||
                           item.scentNotes.middle ||

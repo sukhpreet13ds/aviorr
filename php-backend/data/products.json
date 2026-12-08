@@ -5,16 +5,22 @@
     "name": "NEXO BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 333,
     "originalPrice": 333,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796387893918_50151.webp",
+    "image": "/uploads/prod_1796753027234_0vi1e.webp",
     "gallery": [
-      "/uploads/prod_1796387893918_50151.webp",
-      "/uploads/prod_1796455278995_yh7y4.webp"
+      "/uploads/prod_1796753027234_0vi1e.webp",
+      "/uploads/prod_1796753684633_rltqe.webp",
+      "/uploads/prod_1796753684658_82zy5.webp",
+      "/uploads/prod_1796753684667_8z01o.webp",
+      "/uploads/prod_1796753684674_q14cd.webp",
+      "/uploads/prod_1796753684681_wizjr.webp",
+      "/uploads/prod_1796753684686_zdse6.webp",
+      "/uploads/prod_1796753684708_vkx9i.webp"
     ],
     "sizes": [
       {
@@ -82,7 +88,58 @@
     "reviews": [],
     "showInMegaMenu": true,
     "showInEightFragrances": false,
-    "family": "Smart Car Diffuser"
+    "family": "Smart Car Diffuser",
+    "descriptionAr": "استمتع بأجواء عطرية راقية مع موزع رائحة السيارة الذكية Aviorr Nexo Black. تم تصميمه باستخدام التحكم الذكي في التطبيق، وكثافة العطر القابلة للتعديل والإضاءة المحيطة، فهو يوفر تجربة رائحة مخصصة لسيارتك أو منزلك.\r\n\r\nإن Aviorr Nexo Black عبارة عن موزع روائح ذكي مصمم لتوزيع العطر بشكل مريح ومحكم. قم بتوصيل الناشر بتطبيق Scent Lab على الهاتف المحمول من خلال البلوتوث لإدارة تشغيله وضبط فترات الرذاذ وتخصيص تجربة العطر الخاصة بك.",
+    "bulletsAr": [
+      "التحكم الذكي بالتطبيقات من خلال Scent Lab (البلوتوث)",
+      "كثافة العطر قابلة للتعديل بثلاثة مستويات (منخفض، متوسط، مرتفع)",
+      "جداول تشغيل قابلة للتخصيص وفترات التغشية/الإيقاف المؤقت",
+      "الإضاءة المحيطة مع تأثيرات التنفس ووضع السيارة ووضع المنزل",
+      "زجاجة زيت سعة 20 مل قابلة لإعادة التعبئة بسهولة وتشغيل بالطاقة من النوع C",
+      "يشتمل على: موزع روائح نيكسو بلاك، وزجاجة توسكان سموك 20 مل، وكابل من النوع C، وبطاقة ضمان ودليل الاستخدام."
+    ],
+    "specsAr": [
+      {
+        "label": "نموذج",
+        "value": "نيكسو"
+      },
+      {
+        "label": "لون",
+        "value": "أسود"
+      },
+      {
+        "label": "أبعاد",
+        "value": "73 × 73 × 151 ملم"
+      },
+      {
+        "label": "وزن",
+        "value": "0.3 كجم"
+      },
+      {
+        "label": "الطاقة والمدخلات",
+        "value": "5 وات · النوع C، 5 فولت"
+      },
+      {
+        "label": "سعة الزيت",
+        "value": "20 مل"
+      },
+      {
+        "label": "التغطية",
+        "value": "10-50 متر مربع"
+      },
+      {
+        "label": "الاتصال والتطبيق",
+        "value": "بلوتوث · مختبر الرائحة"
+      },
+      {
+        "label": "العطر متضمن",
+        "value": "دخان توسكان"
+      },
+      {
+        "label": "ضمان",
+        "value": "12 شهرا"
+      }
+    ]
   },
   {
     "id": "av-nexo-white",
@@ -90,16 +147,23 @@
     "name": "NEXO WHITE",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 333,
     "originalPrice": 333,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796386700679_swo01.webp",
+    "image": "/uploads/prod_1796752253435_cf5sm.png",
     "gallery": [
-      "/uploads/prod_1796386700679_swo01.webp",
-      "/uploads/prod_1796455756341_8siwi.webp"
+      "/uploads/prod_1796752253435_cf5sm.png",
+      "/uploads/prod_1796752253486_pp6ki.png",
+      "/uploads/prod_1796752868428_oxhvq.webp",
+      "/uploads/prod_1796752868445_w425i.webp",
+      "/uploads/prod_1796752868450_tdh2n.webp",
+      "/uploads/prod_1796752868463_amuhj.webp",
+      "/uploads/prod_1796752868470_87nl4.webp",
+      "/uploads/prod_1796752868478_4rw97.webp",
+      "/uploads/prod_1796752868485_lh0f4.webp"
     ],
     "sizes": [
       {
@@ -167,7 +231,58 @@
     "reviews": [],
     "showInMegaMenu": true,
     "showInEightFragrances": false,
-    "family": "Smart Car Diffuser"
+    "family": "Smart Car Diffuser",
+    "descriptionAr": "استمتع بتجربة عطر نظيفة وأنيقة في محيطك مع موزع رائحة السيارة الذكية Aviorr Nexo White. يتميز باتصال تطبيق بلوتوث وشدة رائحة قابلة للتعديل وإضاءة محيطة، فهو يجمع بين التصميم الحديث والتحكم المريح في العطر.\r\n\r\nيجمع Aviorr Nexo White بين اللون الأبيض البسيط وتقنية العطور الذكية. باستخدام تطبيق Scent Lab، يمكنك إدارة الناشر وتخصيص جدول تشغيله وتبديل تأثيرات الإضاءة واختيار كثافة العطر المفضلة لديك.",
+    "bulletsAr": [
+      "اتصال بلوتوث مع تطبيق Scent Lab",
+      "ثلاثة مستويات لكثافة العطر قابلة للتعديل (منخفض، متوسط، مرتفع)",
+      "جداول عطرية مخصصة وفترات رذاذ/إيقاف مؤقت قابلة للتعديل",
+      "تأثيرات ضوئية للتنفس المحيط، وضع السيارة ووضع المنزل",
+      "زجاجة عطر قابلة لإعادة التعبئة سعة 20 مل ووصلة طاقة من النوع C",
+      "يشتمل على: موزع روائح عطر Nexo White، وزجاجة White Haven سعة 20 مل، وكابل من النوع C، وبطاقة ضمان ودليل الاستخدام."
+    ],
+    "specsAr": [
+      {
+        "label": "نموذج",
+        "value": "نيكسو"
+      },
+      {
+        "label": "لون",
+        "value": "أبيض"
+      },
+      {
+        "label": "أبعاد",
+        "value": "73 × 73 × 151 ملم"
+      },
+      {
+        "label": "وزن",
+        "value": "0.3 كجم"
+      },
+      {
+        "label": "الطاقة والمدخلات",
+        "value": "5 وات · النوع C، 5 فولت"
+      },
+      {
+        "label": "سعة الزيت",
+        "value": "20 مل"
+      },
+      {
+        "label": "التغطية",
+        "value": "10-50 متر مربع"
+      },
+      {
+        "label": "الاتصال والتطبيق",
+        "value": "بلوتوث · مختبر الرائحة"
+      },
+      {
+        "label": "العطر متضمن",
+        "value": "وايت هافن"
+      },
+      {
+        "label": "ضمان",
+        "value": "12 شهرا"
+      }
+    ]
   },
   {
     "id": "av-onyx-black",
@@ -175,16 +290,19 @@
     "name": "ONYX BLACK",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 288,
     "originalPrice": 288,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796388216481_tvxlk.webp",
+    "image": "/uploads/prod_1796754738674_3gqe4.webp",
     "gallery": [
-      "/uploads/prod_1796388216481_tvxlk.webp",
-      "/uploads/prod_1796456008640_7ef28.webp"
+      "/uploads/prod_1796754738674_3gqe4.webp",
+      "/uploads/prod_1796755045957_tynjp.webp",
+      "/uploads/prod_1796755045966_gce8g.webp",
+      "/uploads/prod_1796755045978_3r4zx.webp",
+      "/uploads/prod_1796755045987_acy1r.webp"
     ],
     "sizes": [
       {
@@ -252,7 +370,58 @@
     "reviews": [],
     "showInMegaMenu": true,
     "showInEightFragrances": false,
-    "family": "Smart Car Diffuser"
+    "family": "Smart Car Diffuser",
+    "descriptionAr": "استمتع بتجربة عطر شخصية مع موزع رائحة السيارة الذكي Aviorr Onyx Black. تصميمه المدمج وتحكمه الذكي عبر البلوتوث وإعدادات الرائحة القابلة للتعديل يجعله إضافة عملية لسيارتك أو منزلك.\r\n\r\nاتصل عبر تطبيق Scent Lab للتحكم في الجهاز وضبط كثافة العطر وجدولة التشغيل وإدارة تأثيرات الإضاءة. بفضل الزجاجة القابلة لإعادة التعبئة سعة 20 مل ووصلة الطاقة المريحة من النوع C، يوفر Onyx Black حلاً عطريًا سهل الإدارة.",
+    "bulletsAr": [
+      "اتصال ذكي بتطبيقات Bluetooth عبر Scent Lab",
+      "ثلاثة مستويات كثافة العطر قابلة للتعديل",
+      "جداول تشغيل قابلة للتخصيص وأوقات التغشية/الإيقاف المؤقت",
+      "الإضاءة المحيطة مع تأثيرات التنفس ووضع السيارة ووضع المنزل",
+      "زجاجة زيت 20 مل سهلة الملء وتشغيل بالطاقة من النوع C",
+      "يشتمل على: موزع عطور أونيكس بلاك، وزجاجة Apex Prime سعة 20 مل، وكابل من النوع C، وبطاقة ضمان ودليل الاستخدام."
+    ],
+    "specsAr": [
+      {
+        "label": "نموذج",
+        "value": "الجزع"
+      },
+      {
+        "label": "لون",
+        "value": "أسود"
+      },
+      {
+        "label": "أبعاد",
+        "value": "73 × 73 × 151 ملم"
+      },
+      {
+        "label": "وزن",
+        "value": "0.33 كجم"
+      },
+      {
+        "label": "الطاقة والمدخلات",
+        "value": "5 وات · النوع C، 5 فولت"
+      },
+      {
+        "label": "سعة الزيت",
+        "value": "20 مل"
+      },
+      {
+        "label": "التغطية",
+        "value": "10-50 متر مربع"
+      },
+      {
+        "label": "الاتصال والتطبيق",
+        "value": "بلوتوث · مختبر الرائحة"
+      },
+      {
+        "label": "العطر متضمن",
+        "value": "أبيكس برايم"
+      },
+      {
+        "label": "ضمان",
+        "value": "12 شهرا"
+      }
+    ]
   },
   {
     "id": "av-onyx-silver",
@@ -260,16 +429,20 @@
     "name": "ONYX SILVER",
     "category": "Car Diffusers",
     "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
-    "rating": "0",
+    "rating": "1",
     "reviewCount": 0,
     "price": 288,
     "originalPrice": 288,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796388091868_ld022.webp",
+    "image": "/uploads/prod_1796755151899_lu73v.webp",
     "gallery": [
-      "/uploads/prod_1796388091868_ld022.webp",
-      "/uploads/prod_1796456346217_mbxr6.webp"
+      "/uploads/prod_1796755151899_lu73v.webp",
+      "/uploads/prod_1796755398457_sx7ei.webp",
+      "/uploads/prod_1796755398465_zpz9t.webp",
+      "/uploads/prod_1796755398478_m5v9k.webp",
+      "/uploads/prod_1796755398481_ck4ps.webp",
+      "/uploads/prod_1796755398493_2yfgh.webp"
     ],
     "sizes": [
       {
@@ -337,7 +510,58 @@
     "reviews": [],
     "showInMegaMenu": true,
     "showInEightFragrances": false,
-    "family": "Smart Car Diffuser"
+    "family": "Smart Car Diffuser",
+    "descriptionAr": "أضف لمسة راقية إلى سيارتك أو منزلك مع موزع روائح السيارات الذكية Aviorr Onyx Silver. يتميز بالتحكم الذكي في الرائحة، وكثافة العطر القابلة للتعديل والإضاءة المحيطة الأنيقة، ويوفر تجربة عطرية مخصصة.\r\n\r\nمن خلال اتصال Bluetooth وتطبيق Scent Lab للهاتف المحمول، يمكنك إدارة الناشر والتبديل بين أوضاع التشغيل والتحكم في الإضاءة المحيطة.",
+    "bulletsAr": [
+      "التحكم في تطبيق البلوتوث من خلال Scent Lab",
+      "ثلاثة مستويات كثافة العطر قابلة للتعديل",
+      "جداول تشغيل قابلة للتخصيص وفترات التغشية/الإيقاف المؤقت القابلة للتعديل",
+      "تأثيرات الإضاءة المحيطة، وضع السيارة ووضع المنزل",
+      "زجاجة عطر قابلة لإعادة التعبئة سعة 20 مل ووصلة طاقة من النوع C",
+      "يشتمل على: موزع عطور أونيكس فضي، وزجاجة Midnight Ember سعة 20 مل، وكابل من النوع C، وبطاقة ضمان ودليل الاستخدام."
+    ],
+    "specsAr": [
+      {
+        "label": "نموذج",
+        "value": "الجزع"
+      },
+      {
+        "label": "لون",
+        "value": "فضي"
+      },
+      {
+        "label": "أبعاد",
+        "value": "73 × 73 × 151 ملم"
+      },
+      {
+        "label": "وزن",
+        "value": "0.33 كجم"
+      },
+      {
+        "label": "الطاقة والمدخلات",
+        "value": "5 وات · النوع C، 5 فولت"
+      },
+      {
+        "label": "سعة الزيت",
+        "value": "20 مل"
+      },
+      {
+        "label": "التغطية",
+        "value": "10-50 متر مربع"
+      },
+      {
+        "label": "الاتصال والتطبيق",
+        "value": "بلوتوث · مختبر الرائحة"
+      },
+      {
+        "label": "العطر متضمن",
+        "value": "منتصف الليل امبر"
+      },
+      {
+        "label": "ضمان",
+        "value": "12 شهرا"
+      }
+    ]
   },
   {
     "id": "av-white-haven",
@@ -400,11 +624,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "White tea, Bergamot, Crisp apple, Cucumber",
-      "middle": "White rose, Jasmine, Aloe, Fig",
-      "base": "Cedarwood, Sandalwood, Musk"
+      "top": "White Tea",
+      "middle": "Jasmine",
+      "base": "Sandalwood"
     },
-    "family": "Fresh Floral"
+    "family": "Fresh Floral",
+    "descriptionAr": "عطر منعش وأنيق يمزج بين الشاي الأبيض المنعش والحمضيات المنعشة ونفحات الأزهار الرقيقة للحصول على رائحة نظيفة ومهدئة.\r\n\r\nيبدأ العطر بالشاي الأبيض المنعش والبرغموت والتفاح والخيار، ويتطور إلى مزيج زهري ناعم من الورد الأبيض والياسمين والصبار والتين، وينتهي بدفء مع خشب الأرز وخشب الصندل والمسك.",
+    "bulletsAr": [
+      "المكونات العليا: الشاي الأبيض، البرغموت، التفاح المقرمش، الخيار",
+      "المكونات الوسطى: الورد الأبيض، الياسمين، الصبار، التين",
+      "قاعدة العطر: خشب الأرز، خشب الصندل، المسك"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "الشاي الأبيض",
+      "middle": "الياسمين",
+      "base": "خشب الصندل"
+    }
   },
   {
     "id": "av-tuscan-smoke",
@@ -467,11 +724,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Raspberry, Saffron, Thyme",
-      "middle": "Frankincense, Jasmine",
-      "base": "Leather, Suede, Woody notes"
+      "top": "Saffron",
+      "middle": "Frankincense",
+      "base": "Leather"
     },
-    "family": "Leather Spicy"
+    "family": "Leather Spicy",
+    "descriptionAr": "عطر جريء ومميز يجمع بين عصير التوت والزعفران الدافئ والزعتر العطري مع لمسات جلدية وخشبية غنية.\r\n\r\nيخلق اللبان والياسمين قلبًا زهريًا عطريًا، بينما توفر المكونات الجلدية والجلد المدبوغ والخشب طابعًا غنيًا ودافئًا ودائمًا.",
+    "bulletsAr": [
+      "المكونات العليا: توت العليق، الزعفران، الزعتر",
+      "المكونات الوسطى: اللبان، الياسمين",
+      "روائح قاعدة العطر: جلد، جلد سويدي، روائح خشبية"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "زعفران",
+      "middle": "اللبان",
+      "base": "جلد"
+    }
   },
   {
     "id": "av-midnight-ember",
@@ -543,11 +833,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Rose, Apricot, Patchouli",
-      "middle": "Frankincense, Raspberry, Leather",
-      "base": "Amber, Vanilla, Musk, Oud"
+      "top": "Rose",
+      "middle": "Frankincense",
+      "base": "Oud"
     },
-    "family": "Amber Oud"
+    "family": "Amber Oud",
+    "descriptionAr": "عطر دافئ وفاخر يتميز بالورد الرقيق والمشمش العصير والباتشولي، ويكمله العنبر الغني والفانيليا والمسك والعود.\r\n\r\nيمزج قلبه بين اللبان والتوت والجلد، بينما تضيف قاعدة العنبر والفانيليا والمسك والعود الدفء والعمق والرقي.",
+    "bulletsAr": [
+      "النفحات العليا: الورد، المشمش، الباتشولي",
+      "المكونات الوسطى: اللبان، التوت، الجلد",
+      "قاعدة العطر: العنبر، الفانيليا، المسك، العود"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "وَردَة",
+      "middle": "اللبان",
+      "base": "عود"
+    }
   },
   {
     "id": "av-apex-prime",
@@ -615,11 +938,45 @@
     "offerTime": "15:00",
     "offerEndsAt": "2026-12-09T04:23:12.956Z",
     "scentNotes": {
-      "top": "Bergamot, Black Currant, Apple, Lemon, Pink Pepper",
-      "middle": "Pineapple, Patchouli, Moroccan Jasmine",
-      "base": "Birch, Musk, Oak moss, Cedarwood"
+      "top": "Bergamot",
+      "middle": "Pineapple",
+      "base": "Birch"
     },
-    "family": "Woody Fruity"
+    "family": "Woody Fruity",
+    "descriptionAr": "عطر جريء وعصري يمزج بين البرغموت الطازج والكشمش الأسود والتفاح المنعش مع الأخشاب الدافئة والباتشولي والمسك.\r\n\r\nيشكل الأناناس والباتشولي والياسمين المغربي قلب العطر، ويستقر في قاعدة دافئة من خشب البتولا والمسك وطحلب البلوط وخشب الأرز.",
+    "offerLineAr": "خصم 34%",
+    "bulletsAr": [
+      "المكونات العليا: البرغموت، الكشمش الأسود، التفاح، الليمون، الفلفل الوردي",
+      "المكونات الوسطى: الأناناس، الباتشولي، الياسمين المغربي",
+      "قاعدة العطر: خشب البتولا، المسك، طحلب البلوط، خشب الأرز"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "البرغموت",
+      "middle": "أناناس",
+      "base": "البتولا"
+    }
   },
   {
     "id": "av-velvet-dawn",
@@ -682,11 +1039,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Green apple, Bergamot, Mandarin, Ivy",
-      "middle": "Jasmine Sambac, Magnolia, Rose, Hyacinth",
-      "base": "Musk, Vanilla, Patchouli, Vetiver"
+      "top": "Mandarin",
+      "middle": "Magnolia",
+      "base": "Vanilla"
     },
-    "family": "Floral Musk"
+    "family": "Floral Musk",
+    "descriptionAr": "عطر منعش ورقيق يجمع بين التفاح الأخضر والبرغموت واليوسفي مع الأزهار الناعمة والمسك الدافئ ونجيل الهند الأنيق.\r\n\r\nياسمين السامباك والمغنوليا والورد والصفير يخلقان قلبًا زهريًا، بينما يوفر المسك والفانيليا والباتشولي ونجيل الهند لمسة نهائية ناعمة ودافئة.",
+    "bulletsAr": [
+      "المكونات العليا: التفاح الأخضر، البرغموت، اليوسفي، اللبلاب",
+      "المكونات الوسطى: ياسمين السامباك، الماغنوليا، الورد، الصفير",
+      "قاعدة العطر: المسك، الفانيليا، الباتشولي، نجيل الهند"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "الماندرين",
+      "middle": "ماغنوليا",
+      "base": "الفانيليا"
+    }
   },
   {
     "id": "av-spiced-silk",
@@ -749,11 +1139,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Plum, Neroli, Star anise, Cardamom, Green notes",
-      "middle": "Jasmine, Rose, Orange blossom, Cashmere, Ylang",
-      "base": "Amber, Musk"
+      "top": "Plum",
+      "middle": "Jasmine",
+      "base": "Amber"
     },
-    "family": "Oriental Floral"
+    "family": "Oriental Floral",
+    "descriptionAr": "عطر غني ومعبر يجمع بين البرقوق العصير وزهر البرتقال واليانسون مع الأزهار الرقيقة والعنبر والمسك.\r\n\r\nيتميز قلبه بالياسمين والورد وزهر البرتقال والكشمير، بينما يشكل العنبر والمسك لمسة نهائية دافئة وأنيقة.",
+    "bulletsAr": [
+      "النفحات العليا: البرقوق، زهر البرتقال، اليانسون النجمي، الهيل، النوتات الخضراء",
+      "المكونات الوسطى: الياسمين، الورد، زهر البرتقال، الكشمير",
+      "قاعدة العطر: العنبر، المسك"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "البرقوق",
+      "middle": "الياسمين",
+      "base": "العنبر"
+    }
   },
   {
     "id": "av-golden-noir",
@@ -816,11 +1239,44 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Saffron, Jasmine",
-      "middle": "Amberwood, Ambergris, Hedione",
-      "base": "Fir resin, Cedar, Sugar, Oakmoss"
+      "top": "Saffron",
+      "middle": "Amberwood",
+      "base": "Cedar"
     },
-    "family": "Amber Woody"
+    "family": "Amber Woody",
+    "descriptionAr": "عطر دافئ وفاخر يضم الزعفران والياسمين، غني بخشب العنبر والعنبر والهيديون.\r\n\r\nتم بناء Golden Noir حول روائح العنبر الدافئة والنفحات العطرية الأنيقة، وينتهي براتنج التنوب والأرز والسكر وطحلب البلوط.",
+    "bulletsAr": [
+      "المكونات العليا: الزعفران، الياسمين",
+      "النفحات الوسطى: خشب العنبر، العنبر، الهديون",
+      "قاعدة العطر: راتينج التنوب، الأرز، السكر، طحلب البلوط"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "زعفران",
+      "middle": "العنبر",
+      "base": "الارز"
+    }
   },
   {
     "id": "av-desert-rain",
@@ -883,10 +1339,43 @@
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
-      "top": "Bergamot, Pink pepper, Davana",
-      "middle": "Agarwood, Rosemary, White amber",
-      "base": "Leather, Haitian Vetiver, Musk"
+      "top": "Bergamot",
+      "middle": "Agarwood",
+      "base": "Vetiver"
     },
-    "family": "Woody Aromatic"
+    "family": "Woody Aromatic",
+    "descriptionAr": "عطر منعش ترابي يمزج البرغموت والفلفل الوردي والدافانا مع الأخشاب العطرية وإكليل الجبل والمسك الدافئ.\r\n\r\nيضيف قلب العود وإكليل الجبل والعنبر الأبيض عمقًا عطريًا ودفئًا، وينتهي بالجلد ونجيل الهند الهايتي والمسك.",
+    "bulletsAr": [
+      "المكونات العليا: البرغموت، الفلفل الوردي، الدافانا",
+      "قلب العطر: خشب العود، إكليل الجبل، العنبر الأبيض",
+      "قاعدة العطر: الجلد، نجيل الهند الهايتي، المسك"
+    ],
+    "specsAr": [
+      {
+        "label": "ماركة",
+        "value": "Aviorr"
+      },
+      {
+        "label": "يكتب",
+        "value": "عبوة زيت عطري"
+      },
+      {
+        "label": "مقدار",
+        "value": "20 مل"
+      },
+      {
+        "label": "أصل",
+        "value": "صنع في دبي"
+      },
+      {
+        "label": "مناسبة ل",
+        "value": "موزعات الروائح المتوافقة مع Aviorr"
+      }
+    ],
+    "scentNotesAr": {
+      "top": "البرغموت",
+      "middle": "العود",
+      "base": "نجيل الهند"
+    }
   }
 ]
