@@ -515,7 +515,7 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
 
               {/* Super Saver Deal - only when Admin added an offerLine */}
               {product.offerLine && product.offerLine.trim() !== "" && (
-                <div className="pd-saver-wrap">
+                <div className="pd-saver-wrap" >
                   <p className="pd-saver-heading">{t.productDetail.superSaver}</p>
                   <div className="pd-saver-box">
                     <div className="pd-saver-left">
@@ -711,12 +711,21 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                         </span>
                       )}
                     </div>
-                    <p className="best-seller-notes">{item.notes}</p>
+                    <p className="best-seller-notes">
+                      {item.scentNotes &&
+                      (item.scentNotes.top || item.scentNotes.middle || item.scentNotes.base)
+                        ? [item.scentNotes.top, item.scentNotes.middle, item.scentNotes.base]
+                            .filter(Boolean)
+                            .join(" · ")
+                        : item.notes}
+                    </p>
                     <div className="best-seller-price-row">
                       <span className="best-seller-price">{formatINR(item.price, lang)}</span>
-                      <span className="best-seller-original">
-                        {formatINR(item.originalPrice, lang)}
-                      </span>
+                      {Number(item.originalPrice) > Number(item.price) && (
+                        <span className="best-seller-original">
+                          {formatINR(item.originalPrice, lang)}
+                        </span>
+                      )}
                       <span className="best-seller-discount">{item.discountLabel}</span>
                     </div>
                     <Link href={`/products/${item.slug}`} className="quick-add-btn pd-card-link-btn">

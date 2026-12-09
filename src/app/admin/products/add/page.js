@@ -74,7 +74,9 @@ function AddOrEditProductForm() {
       setOfferLine(found.offerLine || "");
       setPrice(found.price != null ? String(found.price) : "");
       setOriginalPrice(
-        found.originalPrice != null ? String(found.originalPrice) : ""
+        found.originalPrice != null && Number(found.originalPrice) > Number(found.price)
+          ? String(found.originalPrice)
+          : ""
       );
       setParagraph(found.description || "");
       setScentNotes({
@@ -160,7 +162,7 @@ function AddOrEditProductForm() {
       fd.append("status", status);
       fd.append("offerLine", offerLine);
       fd.append("price", String(numPrice));
-      fd.append("originalPrice", String(numOrig || numPrice));
+      fd.append("originalPrice", String(numOrig));
       fd.append("description", paragraph);
       if (category === "Fragrances") {
         fd.append("scentNotes", JSON.stringify(scentNotes));

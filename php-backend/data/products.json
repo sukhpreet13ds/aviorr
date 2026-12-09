@@ -4,7 +4,7 @@
     "slug": "aviorr-nexo-black-smart-car-diffuser",
     "name": "NEXO BLACK",
     "category": "Car Diffusers",
-    "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
+    "notes": "CAR DIFFUSER",
     "rating": "1",
     "reviewCount": 0,
     "price": 333,
@@ -139,14 +139,15 @@
         "label": "ضمان",
         "value": "12 شهرا"
       }
-    ]
+    ],
+    "notesAr": "معطر سيارة"
   },
   {
     "id": "av-nexo-white",
     "slug": "aviorr-nexo-white-smart-car-diffuser",
     "name": "NEXO WHITE",
     "category": "Car Diffusers",
-    "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
+    "notes": "CAR DIFFUSER",
     "rating": "1",
     "reviewCount": 0,
     "price": 333,
@@ -282,14 +283,15 @@
         "label": "ضمان",
         "value": "12 شهرا"
       }
-    ]
+    ],
+    "notesAr": "معطر سيارة"
   },
   {
     "id": "av-onyx-black",
     "slug": "aviorr-onyx-black-smart-car-diffuser",
     "name": "ONYX BLACK",
     "category": "Car Diffusers",
-    "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
+    "notes": "CAR DIFFUSER",
     "rating": "1",
     "reviewCount": 0,
     "price": 288,
@@ -421,14 +423,15 @@
         "label": "ضمان",
         "value": "12 شهرا"
       }
-    ]
+    ],
+    "notesAr": "معطر سيارة"
   },
   {
     "id": "av-onyx-silver",
     "slug": "aviorr-onyx-silver-smart-car-diffuser",
     "name": "ONYX SILVER",
     "category": "Car Diffusers",
-    "notes": "CAR DIFFUSERS | ALLDAY | UNISEX",
+    "notes": "CAR DIFFUSER",
     "rating": "1",
     "reviewCount": 0,
     "price": 288,
@@ -561,7 +564,8 @@
         "label": "ضمان",
         "value": "12 شهرا"
       }
-    ]
+    ],
+    "notesAr": "معطر سيارة"
   },
   {
     "id": "av-white-haven",
@@ -769,8 +773,8 @@
     "name": "MIDNIGHT EMBER",
     "category": "Fragrances",
     "notes": "FRAGRANCES | ALLDAY | UNISEX",
-    "rating": "4",
-    "reviewCount": 1,
+    "rating": "0",
+    "reviewCount": 0,
     "price": 99,
     "originalPrice": 99,
     "discountLabel": "",
@@ -820,16 +824,7 @@
     "isFeatured": false,
     "isPopular": false,
     "status": "Active",
-    "reviews": [
-      {
-        "id": "REV-1796711440340",
-        "userName": "sukhpreet13ds@gmail.com",
-        "userEmail": "sukhpreet13ds@gmail.com",
-        "stars": 4,
-        "message": "Nice",
-        "date": "08 Dec 2026"
-      }
-    ],
+    "reviews": [],
     "showInEightFragrances": true,
     "showInMegaMenu": false,
     "scentNotes": {
@@ -881,9 +876,9 @@
     "rating": "1",
     "reviewCount": 0,
     "price": 99,
-    "originalPrice": 149,
-    "discountLabel": "34% OFF",
-    "offerLine": "34% OFF",
+    "originalPrice": 99,
+    "discountLabel": "",
+    "offerLine": "",
     "image": "/uploads/prod_1796728888235_zdnvu.webp",
     "gallery": [
       "/uploads/prod_1796728888235_zdnvu.webp",

@@ -301,7 +301,6 @@ export default function Header() {
                                 <li><Link href="/all-products" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.allProducts}</Link></li>
                                 <li><Link href="/car-diffusers" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.carDiffusers}</Link></li>
                                 <li><Link href="/fragrances" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.fragrances}</Link></li>
-                                <li><Link href="/#featured-products" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.featuredProducts}</Link></li>
                                 <li><Link href="/about-us" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.aboutAviorr}</Link></li>
                                 <li><Link href="/customer-services" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.contactUs}</Link></li>
                                 <li>
@@ -314,25 +313,6 @@ export default function Header() {
                                     </Link>
                                 </li>
                             </ul>
-
-                            <div className="mega-menu-lang">
-                                <FiGlobe size={20} />
-                                <button
-                                    type="button"
-                                    className={lang === "EN" ? "is-active" : ""}
-                                    onClick={() => setLang("EN")}
-                                >
-                                    English
-                                </button>
-                                <span>/</span>
-                                <button
-                                    type="button"
-                                    className={lang === "AR" ? "is-active" : ""}
-                                    onClick={() => setLang("AR")}
-                                >
-                                    العربية
-                                </button>
-                            </div>
                         </div>
                     </div>
 
@@ -437,11 +417,26 @@ export default function Header() {
                                         />
                                         <div className="search-suggestion-meta">
                                             <h4>{item.name}</h4>
-                                            <p>{item.notes}</p>
+                                            <p>
+                                                {item.scentNotes &&
+                                                (item.scentNotes.top ||
+                                                    item.scentNotes.middle ||
+                                                    item.scentNotes.base)
+                                                    ? [
+                                                          item.scentNotes.top,
+                                                          item.scentNotes.middle,
+                                                          item.scentNotes.base,
+                                                      ]
+                                                          .filter(Boolean)
+                                                          .join(" · ")
+                                                    : item.notes}
+                                            </p>
                                         </div>
                                         <div className="search-suggestion-price">
                                             <span>{formatINR(item.price, lang)}</span>
-                                            <small>{formatINR(item.originalPrice, lang)}</small>
+                                            {Number(item.originalPrice) > Number(item.price) && (
+                                                <small>{formatINR(item.originalPrice, lang)}</small>
+                                            )}
                                         </div>
                                     </Link>
                                     );

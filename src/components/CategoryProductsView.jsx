@@ -10,12 +10,15 @@ import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 
 export default function CategoryProductsView({ title, categoryKey }) {
+  const [loading, setLoading] = useState(true);
   const [liveProducts, setLiveProducts] = useState([]);
 
   useEffect(() => {
-    fetchProducts().then((list) =>
-      setLiveProducts(list.filter((p) => (p.status || "Active") === "Active"))
-    );
+    fetchProducts()
+      .then((list) =>
+        setLiveProducts(list.filter((p) => (p.status || "Active") === "Active"))
+      )
+      .finally(() => setLoading(false));
   }, []);
   const [selectedFamilies, setSelectedFamilies] = useState([]);
   const [maxPrice, setMaxPrice] = useState(500);
@@ -207,21 +210,23 @@ export default function CategoryProductsView({ title, categoryKey }) {
         <div className="all-products-container">
           <h1 className="ap-page-title">{title}</h1>
 
-          <div className="ap-mobile-filter-bar">
-            <button
-              type="button"
-              className="ap-mobile-filter-btn"
-              onClick={() => setMobileFilterOpen(true)}
-            >
-              <FiSliders size={16} />
-              <span>Filter &amp; Sort</span>
-            </button>
-          </div>
-
-          <div className="ap-main-layout">
-            <aside className="ap-desktop-sidebar">{filterPanelContent}</aside>
-
+          <div className="ap-main-layout" style={{ display: "block", maxWidth: "1200px", margin: "0 auto" }}>
             <div className="ap-right-content">
+              {loading ? (
+                <div className="ap-grid-3">
+                  {Array.from({ length: 6 }).map((_, idx) => (
+                    <div key={idx} className="ap-skeleton-card">
+                      <div className="ap-skeleton-img ap-skeleton-shimmer" />
+                      <div className="ap-skeleton-body">
+                        <div className="ap-skeleton-line ap-skeleton-shimmer" style={{ width: "70%" }} />
+                        <div className="ap-skeleton-line ap-skeleton-shimmer" style={{ width: "90%" }} />
+                        <div className="ap-skeleton-line ap-skeleton-shimmer" style={{ width: "45%" }} />
+                        <div className="ap-skeleton-btn ap-skeleton-shimmer" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
               <div className="ap-grid-3">
                 {filtered.map((item) => (
                   <div key={item.id} className="best-seller-card">
@@ -261,9 +266,11 @@ export default function CategoryProductsView({ title, categoryKey }) {
                       </p>
                       <div className="best-seller-price-row">
                         <span className="best-seller-price">{formatINR(item.price)}</span>
-                        <span className="best-seller-original">
-                          {formatINR(item.originalPrice)}
-                        </span>
+                        {Number(item.originalPrice) > Number(item.price) && (
+                          <span className="best-seller-original">
+                            {formatINR(item.originalPrice)}
+                          </span>
+                        )}
                         <span className="best-seller-discount">{item.discountLabel}</span>
                       </div>
                       <button
@@ -280,6 +287,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
                   </div>
                 ))}
               </div>
+              )}
             </div>
           </div>
         </div>

@@ -1,12 +1,138 @@
 "use client";
 
 import PolicyPageLayout from "@/components/PolicyPageLayout";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ProductsInfoPage() {
+  const { lang } = useLanguage();
+
+  if (lang === "AR") {
+    return (
+      <PolicyPageLayout
+        title="معلومات المنتجات"
+        updatedAt="علامة عطور السيارات · الإمارات · الأسعار بالدرهم الإماراتي · توصيل خلال 24 ساعة في الإمارات"
+      >
+        <h2>1. فئات المنتجات</h2>
+        <ul>
+          <li>
+            <strong>أجهزة التعطير</strong> — Nexo و Onyx (4 معطرات سيارات ذكية إجمالاً)
+          </li>
+          <li>
+            <strong>عبوات العطور</strong> — عطور مميزة، زيت عطري 20 مل، صُنع في دبي
+          </li>
+        </ul>
+
+        <h2>2. أجهزة التعطير</h2>
+        <div className="admin-table-wrap" style={{ marginBottom: 16 }}>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>المنتج</th>
+                <th>اللون</th>
+                <th>العطر المرفق</th>
+                <th>الضمان</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nexo Black</strong></td><td>أسود</td><td>Tuscan Smoke</td><td>12 شهراً</td></tr>
+              <tr><td><strong>Nexo White</strong></td><td>أبيض</td><td>White Haven</td><td>12 شهراً</td></tr>
+              <tr><td><strong>Onyx Black</strong></td><td>أسود</td><td>Apex Prime</td><td>12 شهراً</td></tr>
+              <tr><td><strong>Onyx Silver</strong></td><td>فضي</td><td>Midnight Ember</td><td>12 شهراً</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>يشمل كل جهاز عطراً واحداً. وتُباع العطور السبعة الأخرى بشكل منفصل كعبوات إعادة تعبئة.</p>
+
+        <h2>3. المواصفات التقنية</h2>
+        <div className="admin-table-wrap" style={{ marginBottom: 16 }}>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>المواصفة</th>
+                <th>Nexo</th>
+                <th>Onyx</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الأبعاد</strong></td><td>73 × 73 × 151 مم</td><td>73 × 73 × 151 مم</td></tr>
+              <tr><td><strong>الوزن</strong></td><td>0.3 كجم</td><td>0.33 كجم</td></tr>
+              <tr><td><strong>الطاقة</strong></td><td>5 واط</td><td>5 واط</td></tr>
+              <tr><td><strong>المدخل</strong></td><td>Type-C، 5 فولت</td><td>Type-C، 5 فولت</td></tr>
+              <tr><td><strong>سعة الزيت</strong></td><td>زجاجة 20 مل</td><td>زجاجة 20 مل</td></tr>
+              <tr><td><strong>التغطية</strong></td><td>10–50 م²</td><td>10–50 م²</td></tr>
+              <tr><td><strong>التحكم</strong></td><td>أزرار على الجهاز وتطبيق Scent Lab (iOS و Android، بلوتوث)</td><td>أزرار على الجهاز وتطبيق Scent Lab (iOS و Android، بلوتوث)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. محتويات الصندوق</h2>
+        <ul>
+          <li>معطر سيارة مع زجاجة (يتضمن العطر المختار)</li>
+          <li>كابل Type-C USB × 1</li>
+          <li>بطاقة ما بعد البيع × 1</li>
+          <li>دليل المستخدم × 1</li>
+        </ul>
+
+        <h2>5. الميزات ومستويات التركيز</h2>
+        <ul>
+          <li><strong>تحكم ذكي عبر التطبيق</strong> — يتيح تطبيق Scent Lab التشغيل والوضع الاحتياطي بلمسة واحدة، وتغيير لون الإضاءة المحيطية، والجدول المخصص، وضبط وقت التشغيل (5–60 ثانية) ووقت التوقف (90–600 ثانية)، وإعادة تسمية جهازك.</li>
+          <li><strong>ثلاثة مستويات لتركيز العطر</strong> — منخفض، متوسط، وعالي، يتم التبديل بينها بزر واحد.</li>
+          <li><strong>إضاءة محيطية</strong> — تتنقل بين الأبيض والأصفر والأزرق مع تأثيرات تنفس، أو يتم إطفاؤها.</li>
+          <li><strong>وضعان للتشغيل</strong> — وضع السيارة (إضاءة زرقاء قيد التشغيل) ووضع المنزل (مؤقت إيقاف تلقائي لمدة ساعة أو ساعتين أو 4 ساعات أو تشغيل مستمر).</li>
+          <li><strong>إعادة تعبئة سهلة</strong> — اسحب رأس البخاخ لأعلى، وفك الزجاجة، واملأها بالزيت، وأعد تركيبها.</li>
+          <li><strong>استهلاك منخفض جداً للزيت</strong> — حوالي 0.02 جم/ساعة على المنخفض، و0.05 جم/ساعة على المتوسط، و0.13 جم/ساعة على العالي.</li>
+          <li><strong>يعمل بالزيوت العطرية/الأساسية النقية فقط</strong> — ليس للترطيب؛ لا تضف الماء.</li>
+          <li><strong>يعمل بمنفذ Type-C</strong> — مع تنبيهات صوتية وخيار إعادة ضبط المصنع.</li>
+        </ul>
+
+        <div className="admin-table-wrap" style={{ marginBottom: 16 }}>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>المستوى</th>
+                <th>مدة الرذاذ</th>
+                <th>التوقف</th>
+                <th>استهلاك الزيت (جم/ساعة)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>منخفض</strong></td><td>5 ثوانٍ</td><td>300 ثانية</td><td>0.02</td></tr>
+              <tr><td><strong>متوسط</strong></td><td>10 ثوانٍ</td><td>260 ثانية</td><td>0.05</td></tr>
+              <tr><td><strong>عالي</strong></td><td>20 ثانية</td><td>180 ثانية</td><td>0.13</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>6. تجربة العطور</h2>
+        <p>
+          صُممت كل عبوة إعادة تعبئة بحجم 20 مل من Aviorr في دبي لتقديم تجربة عطرية متوازنة وثابتة داخل سيارتك أو مساحتك الخاصة. بفضل تقنية الرذاذ الدقيق، ينتشر العطر بنعومة وانتظام دون إثقال الحواس، ليمنح كل رحلة طابعاً فاخراً يدوم طويلاً.
+        </p>
+
+        <h2>7. التوصيل والضمان</h2>
+        <ul>
+          <li><strong>التوصيل:</strong> توصيل خلال 24 ساعة في جميع أنحاء الإمارات.</li>
+          <li><strong>الضمان:</strong> 12 شهراً على أجهزة Nexo و Onyx من تاريخ الشراء. ينطبق على الأجهزة الجديدة فقط ويشمل الإصلاح وقطع الغيار المجانية (لا يشمل الزيوت العطرية).</li>
+          <li>مطلوب بطاقة الضمان والفاتورة لطلبات الصيانة.</li>
+          <li><strong>ما لا يشمله الضمان:</strong> الحوادث، سوء الاستخدام، الإصلاحات أو التعديلات غير المصرح بها، أضرار الشحن، فقدان بطاقة الضمان، وعدم التنظيف المنتظم.</li>
+        </ul>
+
+        <h2>8. العناية والسلامة</h2>
+        <ul>
+          <li>أبقِ الجهاز في وضع مستقيم بعد التعبئة. لا تقم بإمالته أو قلبه.</li>
+          <li>أفرغ زجاجة الزيت قبل النقل لمنع التسرب.</li>
+          <li>لا تقم بتغطية الجهاز أثناء التشغيل. أبعد مقابس الطاقة والمحولات عن مخرج الرذاذ.</li>
+          <li>يُحفظ بعيداً عن متناول الأطفال والحيوانات الأليفة. يُخزن في مكان بارد وجاف.</li>
+          <li>لا تبتلع الزيت. إذا لامس العينين، اشطفهما بالماء واطلب المساعدة الطبية إذا استمر التهيج.</li>
+          <li><strong>التنظيف:</strong> إذا لم يُستخدم لفترة طويلة، ضع كحولاً صناعياً بنسبة 95% في الزجاجة الفارغة وشغّل الجهاز لمدة 10–15 دقيقة، ثم أطفئه واسكب الكحول. كرر ذلك كل 1–2 شهر.</li>
+        </ul>
+      </PolicyPageLayout>
+    );
+  }
+
   return (
     <PolicyPageLayout
       title="Products Info"
-      updatedAt="Car Perfume Brand · UAE · Prices in AED · 24-Hour UAE Delivery"
+      updatedAt="Automotive fragrance brand · UAE · Prices in AED · 24-Hour UAE Delivery"
     >
       <h2>1. Product Categories</h2>
       <ul>
@@ -14,7 +140,7 @@ export default function ProductsInfoPage() {
           <strong>Diffuser Machines</strong> — Nexo and Onyx (4 smart car scent diffusers in total)
         </li>
         <li>
-          <strong>Fragrance Refills</strong> — 8 signature fragrances, 20ml aroma oil, made in Dubai
+          <strong>Fragrance Refills</strong> — Signature fragrances, 20ml aroma oil, made in Dubai
         </li>
       </ul>
 
@@ -99,30 +225,10 @@ export default function ProductsInfoPage() {
         </table>
       </div>
 
-      <h2>6. Fragrances and Refill Pricing</h2>
-      <p>Every refill is a 20ml aroma oil box, made in Dubai. Price: <strong>AED 99</strong> each.</p>
-      <div className="admin-table-wrap" style={{ marginBottom: 16 }}>
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Fragrance</th>
-              <th>Top Notes</th>
-              <th>Middle Notes</th>
-              <th>Base Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>White Haven</strong></td><td>White tea, bergamot, crisp apple, cucumber</td><td>White rose, jasmine, aloe, fig</td><td>Cedarwood, sandalwood, musk</td></tr>
-            <tr><td><strong>Tuscan Smoke</strong></td><td>Raspberry, saffron, thyme</td><td>Frankincense, jasmine</td><td>Leather, suede, woody notes</td></tr>
-            <tr><td><strong>Midnight Ember</strong></td><td>Rose, apricot, patchouli</td><td>Frankincense, raspberry, leather</td><td>Amber, vanilla, musk, oud</td></tr>
-            <tr><td><strong>Apex Prime</strong></td><td>Bergamot, black currant, apple, lemon, pink pepper</td><td>Pineapple, patchouli, Moroccan jasmine</td><td>Birch, musk, oak moss, cedarwood</td></tr>
-            <tr><td><strong>Velvet Dawn</strong></td><td>Green apple, bergamot, mandarin, ivy</td><td>Jasmine sambac, magnolia, rose, hyacinth</td><td>Musk, vanilla, patchouli, vetiver</td></tr>
-            <tr><td><strong>Spiced Silk</strong></td><td>Plum, neroli, star anise, cardamom, green notes</td><td>Jasmine, rose, orange blossom, cashmere, ylang</td><td>Amber, musk</td></tr>
-            <tr><td><strong>Golden Noir</strong></td><td>Saffron, jasmine</td><td>Amberwood, ambergris, hedione</td><td>Fir resin, cedar, sugar, oakmoss</td></tr>
-            <tr><td><strong>Desert Rain</strong></td><td>Bergamot, pink pepper, davana</td><td>Agarwood, rosemary, white amber</td><td>Leather, Haitian vetiver, musk</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>6. Fragrance Experience</h2>
+      <p>
+        Each 20ml Aviorr aroma oil refill is crafted in Dubai to deliver a balanced, long-lasting scent experience inside your vehicle or personal space. Paired with precision micro-mist diffusion, the fragrance disperses smoothly and evenly without overwhelming the senses - turning every drive into an effortless moment of luxury.
+      </p>
 
       <h2>7. Delivery and Warranty</h2>
       <ul>

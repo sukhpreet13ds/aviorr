@@ -81,7 +81,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/about-us">{t.footer.aboutUs}</Link></li>
               <li><Link href="/all-products">{t.nav.allProducts}</Link></li>
-              <li><Link href="/products-info">Products Info</Link></li>
+              <li><Link href="/products-info">{t.footer.productsInfo}</Link></li>
             </ul>
           </div>
 
@@ -144,7 +144,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom" >
-        <p>{t.footer.copyright} </p> <p>Designed &amp; Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
+        <p>{t.footer.copyright.replace("2026", String(new Date().getFullYear()))}</p> <p>Designed &amp; Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
       </div>
     </footer>
   );
