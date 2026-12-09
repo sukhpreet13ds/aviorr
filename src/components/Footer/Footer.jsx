@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiFacebook, FiInstagram, FiYoutube } from "react-icons/fi";
@@ -15,6 +15,14 @@ export default function Footer() {
   const [submitting, setSubmitting] = useState(false);
   const [newsletterMsg, setNewsletterMsg] = useState("");
   const [newsletterErr, setNewsletterErr] = useState(false);
+  const [year, setYear] = useState("2026");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setYear(String(new Date().getFullYear()));
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
@@ -144,7 +152,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-bottom" >
-        <p>{t.footer.copyright.replace("2026", String(new Date().getFullYear()))}</p> <p>Designed &amp; Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
+        <p>{t.footer.copyright.replace("2026", year)}</p> <p>Designed &amp; Developed by <a href="https://skullsolution.com" target="_blank" style={{color: "#DFA080"}}>Skull Solution</a></p>
       </div>
     </footer>
   );
