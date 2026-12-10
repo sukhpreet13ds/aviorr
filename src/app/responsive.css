@@ -746,7 +746,7 @@
   }
 
   .footer-logo {
-    height: 110px;
+    height: 82px;
   }
 
   .admin-brand-logo {
@@ -803,7 +803,12 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .video-center-play-btn{
+
+  .video-center-play-btn {
     display: none;
+  }
+
+  .best-seller-notes {
+    font-size: 9px;
   }
 }

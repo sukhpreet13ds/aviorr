@@ -60,6 +60,12 @@ export const TRANSLATIONS = {
       next: "Next",
       previous: "Previous",
       faqTitle: "Care & Safety FAQ",
+      appQrTitle: "Scent Lab App",
+      appQrDesc:
+        "Control your Nexo or Onyx diffuser via Bluetooth—one-tap start & standby, 3 intensity levels, custom schedules, and ambient breathing light.",
+      googlePlay: "Google Play",
+      appStore: "App Store",
+      scanToDownload: "Scan to download",
     },
     videoSlides: [
       {
@@ -145,7 +151,7 @@ export const TRANSLATIONS = {
       trustBadge: "Trust Badge",
       trust1: "Secure Payment",
       trust2: "24 Hour UAE Delivery",
-      trust3: "First automotive fragrance house",
+      trust3: "UAE's first automotive fragrance house",
       superSaver: "Super Saver Deal",
       packOf5: "PACK OF 5 AT 3999",
       productInfo: "PRODUCT INFORMATION",
@@ -196,7 +202,7 @@ export const TRANSLATIONS = {
       letsConnect: "Let's Connect",
       support: "Support",
       faqs: "FAQs",
-      customerServices: "Customer Services",
+      customerServices: "Customer Service",
       privacyPolicy: "Privacy Policy",
       termsConditions: "Terms & Conditions",
       shippingPolicy: "Shipping Policy",
@@ -266,6 +272,12 @@ export const TRANSLATIONS = {
       next: "التالي",
       previous: "السابق",
       faqTitle: "الأسئلة الشائعة للعناية والسلامة",
+      appQrTitle: "تطبيق Scent Lab",
+      appQrDesc:
+        "تحكّم بمعطر Nexo أو Onyx عبر البلوتوث—تشغيل وإيقاف بلمسة واحدة، 3 مستويات للتركيز، جداول مخصصة، وإضاءة محيطية متدرجة.",
+      googlePlay: "Google Play",
+      appStore: "App Store",
+      scanToDownload: "امسح للتحميل",
     },
     videoSlides: [
       {
@@ -353,7 +365,7 @@ export const TRANSLATIONS = {
       trustBadge: "شارة الثقة",
       trust1: "دفع آمن",
       trust2: "توصيل 24 ساعة بالإمارات",
-      trust3: "أول دار عطور للسيارات",
+      trust3: "أول دار للعطور المخصصة للسيارات في دولة الإمارات العربية المتحدة",
       superSaver: "عرض التوفير الفائق",
       packOf5: "باقة 5 عطور بـ 3999",
       productInfo: "معلومات المنتج",

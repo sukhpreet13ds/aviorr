@@ -139,7 +139,7 @@ export default function AccountPage() {
                 <span>All Products</span>
               </Link>
 
-              <Link href="/customer-services" className="account-side-btn">
+              <Link href="/customer-service" className="account-side-btn">
                 <FiHeadphones size={16} />
                 <span>Services</span>
               </Link>

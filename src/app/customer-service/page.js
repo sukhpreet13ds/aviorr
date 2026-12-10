@@ -10,7 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 const CS_COPY = {
   EN: {
     eyebrow: "WE'RE HERE TO HELP",
-    title: "Customer Services",
+    title: "Customer Service",
     lead: "Have a question about your order, fragrance",
     formTitle: "Send us a Message",
     success: "Thank you for reaching out. Our support team will get back to you shortly.",

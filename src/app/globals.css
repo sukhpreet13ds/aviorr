@@ -246,7 +246,7 @@ body {
 }
 
 .mega-menu-left {
-  background: #ffffff;
+  background: #faf6f0;
   padding: 44px 36px 32px;
   display: flex;
   flex-direction: column;
@@ -980,6 +980,18 @@ font-family: "Tangerine", cursive !important;
   height: 100%;
   object-fit: cover;
   transition: transform 0.35s ease;
+}
+
+.best-seller-img-wrap.is-diffuser {
+  background: #ffffff;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.best-seller-img-wrap.is-diffuser .best-seller-img {
+  object-fit: contain;
 }
 
 .best-seller-card:hover .best-seller-img {
@@ -4604,6 +4616,216 @@ font-family: "Tangerine", cursive !important;
   height: 38px;
   border-radius: 8px;
   margin-top: 6px;
+}
+
+/* Full-width FAQ + Scent Lab App QR Split */
+.care-faq-full-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.care-faq-split {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.app-qr-panel {
+  background: #faf8f5;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-qr-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--dark-copper);
+  text-transform: uppercase;
+}
+
+.app-qr-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #111111;
+  margin: 0;
+}
+
+.app-qr-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0 0 6px;
+}
+
+.app-qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-qr-card {
+  /* background: #ffffff; */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #111111;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-qr-card:hover {
+  transform: translateY(-2px);
+  /* box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); */
+}
+
+.app-qr-img {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.app-qr-card strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-qr-store-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.app-qr-store-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.app-qr-card span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+@media (max-width: 900px) {
+  .care-faq-full-wrap {
+    padding: 0 16px;
+  }
+
+  .care-faq-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* About Us Alternating Cards */
+.about-zig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.about-zig-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+  background: #ffffff;
+  /* border: 1px solid rgba(0, 0, 0, 0.08); */
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.about-zig-card.is-reversed .about-zig-media {
+  order: 2;
+}
+
+.about-zig-card.is-reversed .about-zig-body {
+  order: 1;
+}
+
+.about-zig-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about-zig-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-zig-body {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-zig-body h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #111111;
+  margin: 0;
+}
+
+.about-zig-sub {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark-copper);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.about-zig-extra {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #4b5563;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .about-zig-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+
+  .about-zig-card.is-reversed .about-zig-media {
+    order: -1;
+  }
+
+  .about-zig-card.is-reversed .about-zig-body {
+    order: 1;
+  }
+
+  .about-zig-body {
+    padding: 4px 4px 8px;
+  }
 }
 
 

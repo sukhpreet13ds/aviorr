@@ -53,7 +53,10 @@ export default function OffersPage() {
               const item = getLocalizedProduct(rawItem, lang);
               return (
                 <div key={item.id} className="best-seller-card">
-                  <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
+                  <Link
+                    href={`/products/${item.slug}`}
+                    className={`best-seller-img-wrap ${(item.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
+                  >
                     <img
                       src={item.image}
                       alt={item.name}

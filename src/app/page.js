@@ -822,32 +822,82 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Care & Safety FAQ Section */}
+        {/* Care & Safety FAQ + Scent Lab App QR Section */}
         <section className="light-section care-faq-section" aria-label="Care and Safety FAQ">
-          <div className="section-inner">
-            <h2 className="section-heading centered-heading">{t.sections.faqTitle}</h2>
-            <div className="care-faq-list">
-              {(t.faqs || []).map((faq, idx) => (
-                <div key={faq.q} className="care-faq-item">
-                  <button
-                    type="button"
-                    className="care-faq-btn"
-                    aria-expanded={openFaqIdx === idx}
-                    onClick={() => setOpenFaqIdx(openFaqIdx === idx ? -1 : idx)}
+          <div className="care-faq-full-wrap">
+            <div className="care-faq-split">
+              {/* Left: Scent Lab App + Two Horizontal QR Codes */}
+              <div className="app-qr-panel">
+                <span className="app-qr-eyebrow">iOS &amp; ANDROID</span>
+                <h2 className="app-qr-title">{t.sections.appQrTitle}</h2>
+                <p className="app-qr-desc">{t.sections.appQrDesc}</p>
+                <div className="app-qr-grid">
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.yooai.scent.lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="app-qr-card"
                   >
-                    <span>{faq.q}</span>
-                    <FiChevronRight
-                      size={17}
-                      style={{
-                        transform: openFaqIdx === idx ? "rotate(-90deg)" : "rotate(90deg)",
-                        transition: "transform 0.2s ease",
-                        flexShrink: 0,
-                      }}
+                    <img
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.yooai.scent.lab"
+                      alt="Scent Lab Google Play QR"
+                      className="app-qr-img"
                     />
-                  </button>
-                  {openFaqIdx === idx && <p className="care-faq-ans">{faq.a}</p>}
+                    <div className="app-qr-store-row">
+                      <img src="/assets/playstore.png" alt="Google Play" className="app-qr-store-logo" />
+                      <strong>{t.sections.googlePlay}</strong>
+                    </div>
+                    <span>{t.sections.scanToDownload}</span>
+                  </a>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.yooai.scent.lab"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="app-qr-card"
+                  >
+                    <img
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.yooai.scent.lab"
+                      alt="Scent Lab App Store QR"
+                      className="app-qr-img"
+                    />
+                    <div className="app-qr-store-row">
+                      <img src="/assets/appstore.png" alt="App Store" className="app-qr-store-logo" />
+                      <strong>{t.sections.appStore}</strong>
+                    </div>
+                    <span>{t.sections.scanToDownload}</span>
+                  </a>
                 </div>
-              ))}
+              </div>
+
+              {/* Right: Care & Safety FAQ */}
+              <div className="care-faq-right">
+                <h2 className="section-heading" style={{ marginBottom: 20 }}>
+                  {t.sections.faqTitle}
+                </h2>
+                <div className="care-faq-list">
+                  {(t.faqs || []).map((faq, idx) => (
+                    <div key={faq.q} className="care-faq-item">
+                      <button
+                        type="button"
+                        className="care-faq-btn"
+                        aria-expanded={openFaqIdx === idx}
+                        onClick={() => setOpenFaqIdx(openFaqIdx === idx ? -1 : idx)}
+                      >
+                        <span>{faq.q}</span>
+                        <FiChevronRight
+                          size={17}
+                          style={{
+                            transform: openFaqIdx === idx ? "rotate(-90deg)" : "rotate(90deg)",
+                            transition: "transform 0.2s ease",
+                            flexShrink: 0,
+                          }}
+                        />
+                      </button>
+                      {openFaqIdx === idx && <p className="care-faq-ans">{faq.a}</p>}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>

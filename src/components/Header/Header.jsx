@@ -46,7 +46,7 @@ const MENU_LINKS = [
     { label: "Fragrances", href: "/fragrances" },
     { label: "Featured Products", href: "/#featured-products" },
     { label: "About Aviorr", href: "/about-us" },
-    { label: "Contact Us", href: "/customer-services" },
+    { label: "Contact Us", href: "/customer-service" },
 ];
 
 export default function Header() {
@@ -302,7 +302,7 @@ export default function Header() {
                                 <li><Link href="/car-diffusers" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.carDiffusers}</Link></li>
                                 <li><Link href="/fragrances" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.fragrances}</Link></li>
                                 <li><Link href="/about-us" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.aboutAviorr}</Link></li>
-                                <li><Link href="/customer-services" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.contactUs}</Link></li>
+                                <li><Link href="/customer-service" className="mega-menu-link" onClick={() => setMenuOpen(false)}>{t.nav.contactUs}</Link></li>
                                 <li>
                                     <Link
                                         href="/offers"

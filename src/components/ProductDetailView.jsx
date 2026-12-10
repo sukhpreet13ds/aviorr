@@ -368,6 +368,15 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                 </div>
               </div>
 
+              {quantity > 1 && (
+                <p style={{ fontSize: 13, fontWeight: 600, color: "#4b5563", margin: "0 0 8px" }}>
+                  {lang === "AR" ? "الإجمالي لـ" : "Total for"} {quantity}:{" "}
+                  <strong style={{ color: "#111111" }}>
+                    {formatINR(currentPrice * quantity, lang)}
+                  </strong>
+                </p>
+              )}
+
               <div className="pd-cart-row">
                 <div className="pd-qty-box">
                   <button
@@ -691,7 +700,10 @@ export default function ProductDetailView({ product: rawProduct, allProducts = [
                 const item = getLocalizedProduct(rawItem, lang);
                 return (
                 <div key={item.id} className="best-seller-card">
-                  <Link href={`/products/${item.slug}`} className="best-seller-img-wrap">
+                  <Link
+                    href={`/products/${item.slug}`}
+                    className={`best-seller-img-wrap ${(rawItem.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
+                  >
                     <img
                       src={item.image}
                       alt={item.name}

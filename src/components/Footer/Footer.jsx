@@ -111,7 +111,7 @@ export default function Footer() {
           <h4>{t.footer.support}</h4>
           <ul>
             {/* <li><a href="#">{t.footer.faqs}</a></li> */}
-            <li><Link href="/customer-services">{t.footer.customerServices}</Link></li>
+            <li><Link href="/customer-service">{t.footer.customerServices}</Link></li>
             <li><Link href="/privacy-policy">{t.footer.privacyPolicy}</Link></li>
             <li><Link href="/terms-conditions">{t.footer.termsConditions}</Link></li>
             <li><Link href="/shipping-policy">{t.footer.shippingPolicy}</Link></li>
