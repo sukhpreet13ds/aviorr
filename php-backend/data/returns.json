@@ -1,0 +1,54 @@
+[
+  {
+    "id": "RET-3161",
+    "orderId": "ORD-8193",
+    "purchaseDate": "12 Dec 2026",
+    "amountSpent": 1152,
+    "customerId": "CUST-510",
+    "customerName": "John William",
+    "email": "service.identivo@gmail.com",
+    "phone": "+971 +9718988778899",
+    "productName": "ONYX BLACK (20ml) × 4",
+    "reason": "I need to exchange this",
+    "refundAccountDetails": "Original payment method",
+    "customerAccount": {
+      "id": "CUST-510",
+      "firstName": "John",
+      "lastName": "William",
+      "email": "service.identivo@gmail.com",
+      "phone": "+971 +9718988778899",
+      "country": "United Arab Emirates",
+      "city": "Dubai",
+      "zipCode": "787877",
+      "fullAddress": "Burj Khalifa, 349 Floor, Dubai , UAE"
+    },
+    "status": "Approved",
+    "requestedAt": "12 Dec 2026"
+  },
+  {
+    "id": "RET-5249",
+    "orderId": "ORD-5609",
+    "purchaseDate": "12 Dec 2026",
+    "amountSpent": 99,
+    "customerId": "CUST-510",
+    "customerName": "John William",
+    "email": "service.identivo@gmail.com",
+    "phone": "+971 +9718988778899",
+    "productName": "Refill",
+    "reason": "I have alergy issue",
+    "refundAccountDetails": "Original payment method",
+    "customerAccount": {
+      "id": "CUST-510",
+      "firstName": "John",
+      "lastName": "William",
+      "email": "service.identivo@gmail.com",
+      "phone": "+971 +9718988778899",
+      "country": "United Arab Emirates",
+      "city": "Dubai",
+      "zipCode": "787877",
+      "fullAddress": "Burj Khalifa, 349 Floor, Dubai , UAE"
+    },
+    "status": "Approved",
+    "requestedAt": "12 Dec 2026"
+  }
+]

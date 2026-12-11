@@ -494,11 +494,14 @@ export default function Home() {
                   : isAr && box.title === "Aroma Oil Refills"
                   ? "عبوات الزيوت العطرية"
                   : box.title;
+              const subLow = String(box.subtitle || "").trim().toLowerCase();
               const subtitle =
-                isAr && box.subtitle === "Nexo and Onyx. Each includes a fragrance."
-                  ? "نيكسو وأونيكس. كل جهاز يشمل عطراً."
-                  : isAr && box.subtitle === "Eight fragrances. 20ml. Made in Dubai."
+                isAr && subLow === "nexo and onyx. each includes a fragrance."
+                  ? "Nexo و Onyx. كل جهاز يشمل عطراً."
+                  : isAr && subLow === "eight fragrances. 20ml. made in dubai."
                   ? "ثمانية عطور. 20 مل. صُنع في دبي."
+                  : isAr && subLow === "fragrances. 20ml. made in dubai."
+                  ? "عطور مميزة. 20 مل. صُنع في دبي."
                   : box.subtitle;
               const linkText =
                 isAr && box.linkText === "SHOP DIFFUSER"
@@ -537,9 +540,9 @@ export default function Home() {
         {/* Next 100vh: Four Machines Section */}
         <section id="products" ref={productsSectionRef} className="products-section">
           <div className="machines-section-header">
-            <span className="machines-eyebrow">THE MACHINES</span>
-            <h2 className="machines-title">Choose your diffuser</h2>
-            <p className="machines-subtitle">Every diffuser comes with a fragrance.</p>
+            <span className="machines-eyebrow">{t.sections.theMachines}</span>
+            <h2 className="machines-title">{t.sections.chooseDiffuser}</h2>
+            <p className="machines-subtitle">{t.sections.everyDiffuserArrives}</p>
           </div>
 
           <div ref={showcaseRef} className="hero-products-showcase">
@@ -567,7 +570,15 @@ export default function Home() {
                 <div className="hero-product-meta">
                   <div>
                     <h3>{product.name}</h3>
-                    <p>{product.finish}</p>
+                    <p>
+                      {lang === "AR"
+                        ? String(product.finish || "")
+                            .replace(/\bBlack\b/gi, "أسود")
+                            .replace(/\bWhite\b/gi, "أبيض")
+                            .replace(/\bSilver\b/gi, "فضي")
+                            .replace(/\bSmart Car Diffuser\b/gi, "معطر سيارة ذكي")
+                        : product.finish}
+                    </p>
                   </div>
                 </div>
 
@@ -722,7 +733,7 @@ export default function Home() {
                           type="button"
                           className="quick-add-btn"
                           onClick={() => {
-                            addToCart(rawFrag, "100ml", 1);
+                            addToCart(rawFrag, rawFrag.sizes?.[0]?.label || "20ml", 1);
                             setCartOpen(true);
                           }}
                         >
@@ -850,13 +861,13 @@ export default function Home() {
                     <span>{t.sections.scanToDownload}</span>
                   </a>
                   <a
-                    href="https://play.google.com/store/apps/details?id=com.yooai.scent.lab"
+                    href="https://apps.apple.com/in/app/scent-lab/id6752229817"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="app-qr-card"
                   >
                     <img
-                      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.yooai.scent.lab"
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fapps.apple.com%2Fin%2Fapp%2Fscent-lab%2Fid6752229817"
                       alt="Scent Lab App Store QR"
                       className="app-qr-img"
                     />

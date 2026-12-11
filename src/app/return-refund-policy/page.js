@@ -10,7 +10,7 @@ export default function ReturnRefundPolicyPage() {
 
   if (lang === "AR") {
     return (
-      <PolicyPageLayout title="سياسة الاسترجاع والاسترداد" updatedAt="آخر تحديث: 27 نوفمبر 2026">
+      <PolicyPageLayout title="سياسة الاسترجاع والاسترداد">
         <p>
           في Aviorr، رضا العملاء مهم جداً لنا. نحرص على وصول منتجات عطور السيارات والزيوت العطرية والإكسسوارات إليك بحالة ممتازة.
         </p>
@@ -95,7 +95,6 @@ export default function ReturnRefundPolicyPage() {
   return (
     <PolicyPageLayout
       title="Return and Refund Policy"
-      updatedAt="Last Updated: November 27, 2026"
     >
       <p>
         At Aviorr, customer satisfaction is important to us. We take care to

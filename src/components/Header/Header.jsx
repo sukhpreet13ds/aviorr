@@ -59,6 +59,7 @@ export default function Header() {
     const [marqueeConfig, setMarqueeConfig] = useState({
         enabled: true,
         text: "",
+        textAr: "",
     });
     const searchInputRef = useRef(null);
     const { setCartOpen, totalCount } = useCart();
@@ -97,6 +98,7 @@ export default function Header() {
                     setMarqueeConfig((prev) => ({
                         enabled: typeof parsed.enabled === "boolean" ? parsed.enabled : prev.enabled,
                         text: parsed.text || prev.text,
+                        textAr: parsed.textAr || "",
                     }));
                 }
             } catch {
@@ -111,6 +113,31 @@ export default function Header() {
             window.removeEventListener("storage", loadMarquee);
         };
     }, []);
+
+    useEffect(() => {
+        if (lang !== "AR" || !marqueeConfig.text || marqueeConfig.textAr) return;
+        fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: marqueeConfig.text }),
+        })
+            .then((r) => r.json())
+            .then((d) => {
+                if (!d?.textAr) return;
+                setMarqueeConfig((prev) => ({ ...prev, textAr: d.textAr }));
+                try {
+                    const saved = localStorage.getItem("aviorr_marquee_config");
+                    const parsed = saved ? JSON.parse(saved) : {};
+                    localStorage.setItem(
+                        "aviorr_marquee_config",
+                        JSON.stringify({ ...parsed, textAr: d.textAr })
+                    );
+                } catch {
+                    // ignore
+                }
+            })
+            .catch(() => {});
+    }, [lang, marqueeConfig.text, marqueeConfig.textAr]);
 
     const filteredProducts = catalogProducts.filter((item) => {
         const q = searchQuery.trim().toLowerCase();
@@ -163,7 +190,11 @@ export default function Header() {
                 <Link href="/offers" className="top-marquee-bar" aria-label="Black Friday Sale">
                     <div className="top-marquee-track">
                         {Array.from({ length: 8 }).map((_, i) => (
-                            <span key={i}>{marqueeConfig.text || t.marqueeDefault}</span>
+                            <span key={i}>
+                                {lang === "AR"
+                                    ? marqueeConfig.textAr || marqueeConfig.text || t.marqueeDefault
+                                    : marqueeConfig.text || t.marqueeDefault}
+                            </span>
                         ))}
                     </div>
                 </Link>

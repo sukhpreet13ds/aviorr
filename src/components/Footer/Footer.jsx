@@ -98,6 +98,8 @@ export default function Footer() {
             <a
               href={`tel:${(siteSettings.phone || "+97141234567").replace(/\s+/g, "")}`}
               className="footer-contact-link"
+              dir="ltr"
+              style={{ direction: "ltr", unicodeBidi: "embed", display: "inline-block" }}
             >
               {siteSettings.phone}
             </a>

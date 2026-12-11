@@ -93,5 +93,24 @@
     "totalSpent": 333,
     "lastOrderId": "ORD-7149",
     "accountType": "Registered"
+  },
+  {
+    "id": "CUST-510",
+    "firstName": "John",
+    "lastName": "William",
+    "email": "service.identivo@gmail.com",
+    "countryCode": "+971",
+    "phone": "+9718988778899",
+    "country": "United Arab Emirates",
+    "city": "Dubai",
+    "zipCode": "787877",
+    "fullAddress": "Burj Khalifa, 349 Floor, Dubai , UAE",
+    "password": "John123$",
+    "verified": true,
+    "paymentStatus": "Paid",
+    "ordersCount": 2,
+    "totalSpent": 1251,
+    "lastOrderId": "ORD-8193",
+    "accountType": "Registered"
   }
 ]

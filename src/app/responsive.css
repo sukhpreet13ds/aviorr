@@ -84,12 +84,29 @@
   .header-logo-img {
     height: 60px;
   }
+
+  .site-header.is-scrolled {
+    height: 56px;
+  }
+
+  .site-header.is-scrolled .header-logo-img {
+    height: 42px;
+  }
 }
 
 /*  4. MOBILE (Separate) */
 @media (max-width: 576px) {
   .site-header {
     height: 66px;
+  }
+
+  .site-header.is-scrolled {
+    height: 50px !important;
+    min-height: 0 !important;
+  }
+
+  .site-header.is-scrolled .header-logo-img {
+    height: 36px !important;
   }
 
   .header-inner {
@@ -114,6 +131,14 @@
 
   .header-logo-img {
     height: 60px;
+  }
+
+  .site-header.is-scrolled {
+    height: 56px;
+  }
+
+  .site-header.is-scrolled .header-logo-img {
+    height: 42px;
   }
 
   .header-nav {
@@ -450,7 +475,7 @@
 
   .cart-item-img-wrap {
     width: 64px;
-    height: 64px;
+    height: 84px;
   }
 
   .auth-card {

@@ -10,7 +10,7 @@ export default function ShippingPolicyPage() {
 
   if (lang === "AR") {
     return (
-      <PolicyPageLayout title="سياسة الشحن" updatedAt="آخر تحديث: 27 نوفمبر 2026">
+      <PolicyPageLayout title="سياسة الشحن">
         <p>
           في Aviorr، نسعى لتوصيل عطور السيارات المفضلة لديك والزيوت العطرية والإكسسوارات بأمان وسهولة إلى باب منزلك.
         </p>
@@ -81,7 +81,7 @@ export default function ShippingPolicyPage() {
   }
 
   return (
-    <PolicyPageLayout title="Shipping Policy" updatedAt="Last Updated: November 27, 2026">
+    <PolicyPageLayout title="Shipping Policy">
       <p>
         At Aviorr, we aim to deliver your favourite automotive fragrances, car
         perfumes, aroma oils, and accessories safely and conveniently to your

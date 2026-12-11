@@ -12,6 +12,7 @@ import {
   FiLogOut,
   FiMail,
   FiMenu,
+  FiRotateCcw,
   FiSettings,
   FiShoppingCart,
   FiStar,
@@ -194,6 +195,17 @@ export default function AdminShell({ title, children }) {
           >
             <FiShoppingCart size={17} />
             <span>Orders</span>
+          </Link>
+
+          <Link
+            href="/admin/returns"
+            className={`admin-nav-item ${
+              pathname === "/admin/returns" ? "is-active" : ""
+            }`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <FiRotateCcw size={17} />
+            <span>Return Orders</span>
           </Link>
 
           <Link

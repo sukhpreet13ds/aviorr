@@ -113,12 +113,24 @@ export default function AdminOffersPage() {
     setTimeout(() => setToast(""), 3000);
   };
 
-  const saveMarquee = (e) => {
+  const saveMarquee = async (e) => {
     e.preventDefault();
+    let textAr = "";
+    try {
+      const tr = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: marqueeText }),
+      });
+      const trData = await tr.json();
+      if (trData?.textAr) textAr = trData.textAr;
+    } catch {
+      // ignore translation failure
+    }
     try {
       localStorage.setItem(
         "aviorr_marquee_config",
-        JSON.stringify({ enabled: marqueeEnabled, text: marqueeText })
+        JSON.stringify({ enabled: marqueeEnabled, text: marqueeText, textAr })
       );
       window.dispatchEvent(new Event("aviorr-marquee-update"));
     } catch {

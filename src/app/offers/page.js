@@ -108,7 +108,7 @@ export default function OffersPage() {
                       type="button"
                       className="quick-add-btn"
                       onClick={() => {
-                        addToCart(rawItem, "100ml", 1);
+                        addToCart(rawItem, rawItem.sizes?.[0]?.label || "20ml", 1);
                         setCartOpen(true);
                       }}
                     >

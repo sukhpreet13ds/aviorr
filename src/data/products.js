@@ -83,7 +83,7 @@ export function getLocalizedProduct(product, lang = "EN") {
   if (!product || lang !== "AR") return product;
   return {
     ...product,
-    name: product.nameAr || translateExactOrStructured(product.name),
+    name: product.name,
     category: product.categoryAr || translateExactOrStructured(product.category),
     notes: product.notesAr || translateExactOrStructured(product.notes),
     discountLabel:

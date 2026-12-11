@@ -10,7 +10,7 @@ export default function TermsConditionsPage() {
 
   if (lang === "AR") {
     return (
-      <PolicyPageLayout title="الشروط والأحكام" updatedAt="آخر تحديث: 27 نوفمبر 2026">
+      <PolicyPageLayout title="الشروط والأحكام">
         <p>
           مرحباً بك في Aviorr. تحكم هذه الشروط والأحكام وصولك إلى موقعنا الإلكتروني واستخدامه وشراء المنتجات المعروضة من خلاله.
         </p>
@@ -117,7 +117,7 @@ export default function TermsConditionsPage() {
   }
 
   return (
-    <PolicyPageLayout title="Terms & Conditions" updatedAt="Last Updated: November 27, 2026">
+    <PolicyPageLayout title="Terms & Conditions">
       <p>
         Welcome to Aviorr. These Terms &amp; Conditions govern your access to and
         use of our website and the purchase of products offered through it.

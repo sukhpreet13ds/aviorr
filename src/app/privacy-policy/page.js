@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
 
   if (lang === "AR") {
     return (
-      <PolicyPageLayout title="سياسة الخصوصية" updatedAt="آخر تحديث: 27 نوفمبر 2026">
+      <PolicyPageLayout title="سياسة الخصوصية">
         <p>
           مرحباً بك في Aviorr. خصوصيتك تهمنا. توضح سياسة الخصوصية هذه كيفية قيام Aviorr بجمع معلوماتك الشخصية واستخدامها وتخزينها وحمايتها عند زيارة موقعنا الإلكتروني أو تصفح منتجاتنا أو إجراء عملية شراء.
         </p>
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
   }
 
   return (
-    <PolicyPageLayout title="Privacy Policy" updatedAt="Last Updated: November 27, 2026">
+    <PolicyPageLayout title="Privacy Policy">
       <p>
         Welcome to Aviorr. Your privacy is important to us. This Privacy Policy
         explains how Aviorr collects, uses, stores, and protects your personal

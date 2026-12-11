@@ -249,3 +249,89 @@ export async function sendOrderStatusEmail({
     htmlContent,
   });
 }
+
+export async function sendReturnRequestAdminEmail(ret) {
+  const { adminEmail } = getBrevoConfig();
+  if (!adminEmail) {
+    return { skipped: true, reason: "Admin email missing" };
+  }
+
+  const htmlContent = `
+    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;border:1px solid #eee;border-radius:10px;color:#111;">
+      <p style="font-size:11px;letter-spacing:2px;color:#A65F45;margin:0 0 8px;">RETURN &amp; REFUND REQUEST</p>
+      <h2 style="margin:0 0 12px;font-size:20px;">Return Request ${ret.id} — ${ret.customerName}</h2>
+      <p style="font-size:14px;color:#444;line-height:1.6;">
+        A registered customer has requested to return a product and receive a refund.
+      </p>
+      <table style="width:100%;border-collapse:collapse;margin:18px 0;background:#faf8f5;border-radius:8px;font-size:13px;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Return ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.id}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Order ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.orderId}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Customer Name</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.customerName}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Email</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.email}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Contact Number</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.phone || "—"}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Purchase Date</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.purchaseDate || "—"}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Product to Return</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.productName}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Amount Spent</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">AED ${Number(ret.amountSpent || 0).toFixed(2)}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Reason</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.reason || "—"}</td></tr>
+        <tr><td style="padding:10px 14px;"><strong>Refund Account Details</strong></td><td style="padding:10px 14px;">${ret.refundAccountDetails || "Original payment method"}</td></tr>
+      </table>
+      <p style="font-size:12px;color:#777;">Please review this request in the Admin Return Orders panel.</p>
+    </div>
+  `;
+
+  return sendBrevoEmail({
+    to: [{ email: adminEmail, name: "Aviorr Admin" }],
+    subject: `Return Request ${ret.id} (${ret.orderId}) — ${ret.customerName}`,
+    htmlContent,
+  });
+}
+
+export async function sendReturnStatusCustomerEmail(ret, customMessage = "") {
+  if (!ret?.email) {
+    return { skipped: true, reason: "Customer email missing" };
+  }
+
+  const statusColor =
+    ret.status === "Approved"
+      ? "#15803d"
+      : ret.status === "Review"
+      ? "#1d4ed8"
+      : "#b45309";
+
+  const statusSummary =
+    ret.status === "Approved"
+      ? "Your return request has been approved and your refund is being processed."
+      : ret.status === "Review"
+      ? "Your return request is currently under review by our support team."
+      : "Your return request has been received and is pending review.";
+
+  const htmlContent = `
+    <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;padding:28px;border:1px solid #eee;border-radius:10px;color:#111;">
+      <p style="font-size:11px;letter-spacing:2px;color:#A65F45;margin:0 0 8px;">AVIORR RETURN &amp; REFUND UPDATE</p>
+      <h2 style="margin:0 0 12px;font-size:22px;">Return Status: <span style="color:${statusColor};">${ret.status}</span></h2>
+      <p style="font-size:14px;color:#444;line-height:1.6;">
+        Hello ${ret.customerName || "Customer"},<br/>
+        ${statusSummary}
+      </p>
+      ${
+        customMessage
+          ? `<div style="margin:14px 0;padding:12px 14px;background:#fff7ed;border-left:3px solid #A65F45;font-size:13px;color:#333;">${customMessage}</div>`
+          : ""
+      }
+      <table style="width:100%;border-collapse:collapse;margin:18px 0;background:#faf8f5;border-radius:8px;font-size:13px;">
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Return ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.id}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Order ID</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.orderId}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Product</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.productName}</td></tr>
+        <tr><td style="padding:10px 14px;border-bottom:1px solid #eee;"><strong>Purchase Date</strong></td><td style="padding:10px 14px;border-bottom:1px solid #eee;">${ret.purchaseDate || "—"}</td></tr>
+        <tr><td style="padding:10px 14px;"><strong>Refund Amount</strong></td><td style="padding:10px 14px;font-weight:600;">AED ${Number(ret.amountSpent || 0).toFixed(2)}</td></tr>
+      </table>
+      <p style="font-size:12px;color:#777;">Thank you for choosing Aviorr. If you have any questions, reply to this email.</p>
+    </div>
+  `;
+
+  return sendBrevoEmail({
+    to: [{ email: ret.email, name: ret.customerName || "Customer" }],
+    subject: `Aviorr Return ${ret.id} — Status: ${ret.status}`,
+    htmlContent,
+  });
+}

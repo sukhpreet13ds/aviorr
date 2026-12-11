@@ -5,9 +5,10 @@ import Link from "next/link";
 import { FiSliders, FiStar, FiX } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { formatINR } from "@/data/products";
+import { formatINR, getLocalizedProduct } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function CategoryProductsView({ title, categoryKey }) {
   const [loading, setLoading] = useState(true);
@@ -31,6 +32,13 @@ export default function CategoryProductsView({ title, categoryKey }) {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const { addToCart, setCartOpen } = useCart();
+  const { lang, t } = useLanguage();
+  const displayTitle =
+    lang === "AR"
+      ? categoryKey === "CAR_DIFFUSERS"
+        ? t.nav.carDiffusers
+        : t.nav.fragrances
+      : title;
 
   const baseList = liveProducts.filter((item) => {
     const cat = (item.category || "").toUpperCase();
@@ -208,7 +216,7 @@ export default function CategoryProductsView({ title, categoryKey }) {
       <Header />
       <main className="all-products-page">
         <div className="all-products-container">
-          <h1 className="ap-page-title">{title}</h1>
+          <h1 className="ap-page-title">{displayTitle}</h1>
 
           <div className="ap-main-layout" style={{ display: "block", maxWidth: "1200px", margin: "0 auto" }}>
             <div className="ap-right-content">
@@ -228,11 +236,13 @@ export default function CategoryProductsView({ title, categoryKey }) {
                 </div>
               ) : (
               <div className="ap-grid-3">
-                {filtered.map((item) => (
+                {filtered.map((rawItem) => {
+                  const item = getLocalizedProduct(rawItem, lang);
+                  return (
                   <div key={item.id} className="best-seller-card">
                     <Link
                       href={`/products/${item.slug}`}
-                      className={`best-seller-img-wrap ${(item.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
+                      className={`best-seller-img-wrap ${(rawItem.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
                     >
                       <img
                         src={item.image}
@@ -268,10 +278,10 @@ export default function CategoryProductsView({ title, categoryKey }) {
                           : item.notes}
                       </p>
                       <div className="best-seller-price-row">
-                        <span className="best-seller-price">{formatINR(item.price)}</span>
+                        <span className="best-seller-price">{formatINR(item.price, lang)}</span>
                         {Number(item.originalPrice) > Number(item.price) && (
                           <span className="best-seller-original">
-                            {formatINR(item.originalPrice)}
+                            {formatINR(item.originalPrice, lang)}
                           </span>
                         )}
                         <span className="best-seller-discount">{item.discountLabel}</span>
@@ -280,15 +290,16 @@ export default function CategoryProductsView({ title, categoryKey }) {
                         type="button"
                         className="quick-add-btn"
                         onClick={() => {
-                          addToCart(item, "100ml", 1);
+                          addToCart(rawItem, rawItem.sizes?.[0]?.label || "20ml", 1);
                           setCartOpen(true);
                         }}
                       >
-                        Quick Add
+                        {t.sections.quickAdd}
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
               )}
             </div>

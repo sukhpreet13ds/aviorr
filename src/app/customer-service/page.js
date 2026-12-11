@@ -11,7 +11,7 @@ const CS_COPY = {
   EN: {
     eyebrow: "WE'RE HERE TO HELP",
     title: "Customer Service",
-    lead: "Have a question about your order, fragrance",
+    lead: "Need assistance? Whether it's an order enquiry or a question about your fragrance, our team is here to help.",
     formTitle: "Send us a Message",
     success: "Thank you for reaching out. Our support team will get back to you shortly.",
     name: "Name",
@@ -32,7 +32,7 @@ const CS_COPY = {
   AR: {
     eyebrow: "نحن هنا لمساعدتك",
     title: "خدمة العملاء",
-    lead: "هل لديك سؤال حول طلبك أو العطور؟",
+    lead: "هل تحتاج إلى مساعدة؟ سواء كان استفساراً حول طلبية أو سؤالاً يتعلق بعطرك، فإن فريقنا هنا لمساعدتك.",
     formTitle: "أرسل لنا رسالة",
     success: "شكراً لتواصلك معنا. سيتواصل معك فريق الدعم قريباً.",
     name: "الاسم",
@@ -150,7 +150,11 @@ export default function CustomerServicesPage() {
                   <FiPhone className="cs-info-icon" />
                   <div>
                     <strong>{c.phoneLbl}</strong>
-                    <a href={`tel:${(siteSettings.phone || "+97141234567").replace(/\s+/g, "")}`}>
+                    <a
+                      href={`tel:${(siteSettings.phone || "+97141234567").replace(/\s+/g, "")}`}
+                      dir="ltr"
+                      style={{ direction: "ltr", unicodeBidi: "embed", display: "inline-block" }}
+                    >
                       {siteSettings.phone}
                     </a>
                   </div>
@@ -169,14 +173,6 @@ export default function CustomerServicesPage() {
                   <div>
                     <strong>{c.hoursLbl}</strong>
                     <span>{c.hoursVal}</span>
-                  </div>
-                </div>
-
-                <div className="cs-info-item">
-                  <FiMapPin className="cs-info-icon" />
-                  <div>
-                    <strong>{c.hqLbl}</strong>
-                    <span>{siteSettings.address}</span>
                   </div>
                 </div>
               </div>

@@ -298,9 +298,9 @@
     "originalPrice": 288,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796929625171_evekh.webp",
+    "image": "/uploads/prod_1797012415274_0q0ux.webp",
     "gallery": [
-      "/uploads/prod_1796929625171_evekh.webp",
+      "/uploads/prod_1797012415274_0q0ux.webp",
       "/uploads/prod_1796755045957_tynjp.webp",
       "/uploads/prod_1796755045978_3r4zx.webp",
       "/uploads/prod_1796755045987_acy1r.webp",
@@ -363,8 +363,8 @@
         "value": "12 months"
       }
     ],
-    "stock": 50,
-    "soldQty": 0,
+    "stock": 46,
+    "soldQty": 4,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
@@ -438,9 +438,9 @@
     "originalPrice": 288,
     "discountLabel": "",
     "offerLine": "",
-    "image": "/uploads/prod_1796929648280_mv2x7.webp",
+    "image": "/uploads/prod_1797012435557_f2rt9.webp",
     "gallery": [
-      "/uploads/prod_1796929648280_mv2x7.webp",
+      "/uploads/prod_1797012435557_f2rt9.webp",
       "/uploads/prod_1796755398457_sx7ei.webp",
       "/uploads/prod_1796755398465_zpz9t.webp",
       "/uploads/prod_1796755398481_ck4ps.webp",
@@ -718,8 +718,8 @@
         "value": "Compatible AVIORR scent diffusers"
       }
     ],
-    "stock": 50,
-    "soldQty": 0,
+    "stock": 49,
+    "soldQty": 1,
     "enableReview": true,
     "isFeatured": false,
     "isPopular": false,

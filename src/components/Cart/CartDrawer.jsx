@@ -168,7 +168,7 @@ export default function CartDrawer() {
                     <button
                       type="button"
                       className="cart-more-add-btn"
-                      onClick={() => addToCart(rawProd, "100ml", 1)}
+                      onClick={() => addToCart(rawProd, rawProd.sizes?.[0]?.label || "20ml", 1)}
                     >
                       {t.cart.add}
                     </button>

@@ -8,9 +8,11 @@ import {
   FiHeadphones,
   FiLogOut,
   FiPackage,
+  FiRotateCcw,
   FiShoppingBag,
   FiTag,
   FiUser,
+  FiX,
 } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
@@ -32,6 +34,14 @@ export default function AccountPage() {
   const [user, setUser] = useState(DEFAULT_USER);
   const [savedMsg, setSavedMsg] = useState("");
   const [orders, setOrders] = useState([]);
+  const [returns, setReturns] = useState([]);
+  const [returnModalOrder, setReturnModalOrder] = useState(null);
+  const [returnProduct, setReturnProduct] = useState("");
+  const [returnReason, setReturnReason] = useState("");
+  const [refundAccountDetails, setRefundAccountDetails] = useState("");
+  const [submittingReturn, setSubmittingReturn] = useState(false);
+  const [returnMsg, setReturnMsg] = useState("");
+  const [returnErr, setReturnErr] = useState("");
   const { setCartOpen, totalCount } = useCart();
 
   useEffect(() => {
@@ -57,6 +67,10 @@ export default function AccountPage() {
           setOrders(mine);
         })
         .catch(() => setOrders([]));
+      fetch(`/api/returns?email=${encodeURIComponent(parsed.email)}`, { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => setReturns(Array.isArray(d.returns) ? d.returns : []))
+        .catch(() => setReturns([]));
     } catch {
       window.location.href = "/login";
     }
@@ -70,6 +84,58 @@ export default function AccountPage() {
       // ignore
     }
     setSavedMsg("Your profile details have been updated.");
+  };
+
+  const formatRawItem = (i) => {
+    const label = i?.name || i?.title || i?.productName || "";
+    if (!label) return "";
+    return `${label}${i?.size ? ` (${i.size})` : ""}`;
+  };
+
+  const openReturnModal = (ord) => {
+    setReturnErr("");
+    setReturnMsg("");
+    const mapped = Array.isArray(ord.rawItems)
+      ? ord.rawItems.map(formatRawItem).filter(Boolean)
+      : [];
+    const defaultProd = mapped.length > 0 ? mapped.join(", ") : ord.items || "";
+    setReturnProduct(defaultProd);
+    setReturnReason("");
+    setRefundAccountDetails("");
+    setReturnModalOrder(ord);
+  };
+
+  const handleReturnSubmit = async (e) => {
+    e.preventDefault();
+    if (!returnModalOrder) return;
+    setReturnErr("");
+    setSubmittingReturn(true);
+    try {
+      const res = await fetch("/api/returns", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId: returnModalOrder.id,
+          email: user.email,
+          productName: returnProduct,
+          reason: returnReason,
+          refundAccountDetails,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to submit return request");
+      if (data.returnRequest) {
+        setReturns((prev) => [data.returnRequest, ...prev]);
+      }
+      setReturnMsg(
+        data.message || "Return request submitted! Admin has been notified via email."
+      );
+      setReturnModalOrder(null);
+    } catch (err) {
+      setReturnErr(err.message || "Failed to submit return request.");
+    } finally {
+      setSubmittingReturn(false);
+    }
   };
 
   const handleLogout = () => {
@@ -286,6 +352,11 @@ export default function AccountPage() {
                     </>
                   ) : (
                     <div className="admin-table-wrap" style={{ width: "100%", textAlign: "left" }}>
+                      {returnMsg && (
+                        <p className="auth-success" style={{ marginBottom: 14 }}>
+                          {returnMsg}
+                        </p>
+                      )}
                       <table className="admin-table">
                         <thead>
                           <tr>
@@ -295,45 +366,141 @@ export default function AccountPage() {
                             <th>Booking Date</th>
                             <th>Est. Delivery</th>
                             <th>Status</th>
+                            <th>Return / Refund</th>
                           </tr>
                         </thead>
                         <tbody>
-                          {orders.map((ord) => (
-                            <tr key={ord.id}>
-                              <td><strong>{ord.id}</strong></td>
-                              <td>{ord.items}</td>
-                              <td>AED {Number(ord.total || 0).toFixed(2)}</td>
-                              <td>{ord.date || "—"}</td>
-                              <td>{ord.estimatedDeliveryDate || "—"}</td>
-                              <td>
-                                <span
-                                  style={{
-                                    padding: "3px 10px",
-                                    borderRadius: "999px",
-                                    fontSize: "11px",
-                                    fontWeight: 600,
-                                    display: "inline-block",
-                                    background:
-                                      ord.status === "Delivered"
-                                        ? "#dcfce7"
-                                        : ord.status === "Cancelled"
-                                        ? "#fee2e2"
-                                        : "#fef3c7",
-                                    color:
-                                      ord.status === "Delivered"
-                                        ? "#15803d"
-                                        : ord.status === "Cancelled"
-                                        ? "#b91c1c"
-                                        : "#b45309",
-                                  }}
-                                >
-                                  {ord.status}
-                                </span>
-                              </td>
-                            </tr>
-                          ))}
+                          {orders.map((ord) => {
+                            const existingRet = returns.find((r) => r.orderId === ord.id);
+                            return (
+                              <tr key={ord.id}>
+                                <td><strong>{ord.id}</strong></td>
+                                <td>{ord.items}</td>
+                                <td>AED {Number(ord.total || 0).toFixed(2)}</td>
+                                <td>{ord.date || "—"}</td>
+                                <td>{ord.estimatedDeliveryDate || "—"}</td>
+                                <td>
+                                  <span
+                                    style={{
+                                      padding: "3px 10px",
+                                      borderRadius: "999px",
+                                      fontSize: "11px",
+                                      fontWeight: 600,
+                                      display: "inline-block",
+                                      background:
+                                        ord.status === "Delivered"
+                                          ? "#dcfce7"
+                                          : ord.status === "Cancelled"
+                                          ? "#fee2e2"
+                                          : "#fef3c7",
+                                      color:
+                                        ord.status === "Delivered"
+                                          ? "#15803d"
+                                          : ord.status === "Cancelled"
+                                          ? "#b91c1c"
+                                          : "#b45309",
+                                    }}
+                                  >
+                                    {ord.status}
+                                  </span>
+                                </td>
+                                <td>
+                                  {existingRet ? (
+                                    <span
+                                      style={{
+                                        padding: "3px 10px",
+                                        borderRadius: "999px",
+                                        fontSize: "11px",
+                                        fontWeight: 600,
+                                        display: "inline-block",
+                                        background:
+                                          existingRet.status === "Approved"
+                                            ? "#dcfce7"
+                                            : existingRet.status === "Review"
+                                            ? "#dbeafe"
+                                            : "#fef3c7",
+                                        color:
+                                          existingRet.status === "Approved"
+                                            ? "#15803d"
+                                            : existingRet.status === "Review"
+                                            ? "#1d4ed8"
+                                            : "#b45309",
+                                      }}
+                                    >
+                                      Return: {existingRet.status}
+                                    </span>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      className="admin-small-btn"
+                                      onClick={() => openReturnModal(ord)}
+                                    >
+                                      <FiRotateCcw size={12} style={{ marginRight: 4 }} />
+                                      Request Return
+                                    </button>
+                                  )}
+                                </td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
+
+                      {returns.length > 0 && (
+                        <div style={{ marginTop: 28 }}>
+                          <h3 style={{ fontSize: 16, marginBottom: 12 }}>
+                            Your Return &amp; Refund Requests
+                          </h3>
+                          <table className="admin-table">
+                            <thead>
+                              <tr>
+                                <th>Return ID</th>
+                                <th>Order ID</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Requested Date</th>
+                                <th>Status</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {returns.map((ret) => (
+                                <tr key={ret.id}>
+                                  <td><strong>{ret.id}</strong></td>
+                                  <td>{ret.orderId}</td>
+                                  <td>{ret.productName}</td>
+                                  <td>AED {Number(ret.amountSpent || 0).toFixed(2)}</td>
+                                  <td>{ret.requestedAt || "—"}</td>
+                                  <td>
+                                    <span
+                                      style={{
+                                        padding: "3px 10px",
+                                        borderRadius: "999px",
+                                        fontSize: "11px",
+                                        fontWeight: 600,
+                                        display: "inline-block",
+                                        background:
+                                          ret.status === "Approved"
+                                            ? "#dcfce7"
+                                            : ret.status === "Review"
+                                            ? "#dbeafe"
+                                            : "#fef3c7",
+                                        color:
+                                          ret.status === "Approved"
+                                            ? "#15803d"
+                                            : ret.status === "Review"
+                                            ? "#1d4ed8"
+                                            : "#b45309",
+                                      }}
+                                    >
+                                      {ret.status}
+                                    </span>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -343,6 +510,111 @@ export default function AccountPage() {
         </div>
       </main>
       <Footer />
+
+      {returnModalOrder && (
+        <div
+          className="admin-modal-backdrop"
+          onClick={() => setReturnModalOrder(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="admin-modal-card"
+            style={{ color: "#0f172a" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-modal-head">
+              <h3 style={{ color: "#0f172a" }}>Request Return &amp; Refund — {returnModalOrder.id}</h3>
+              <button
+                type="button"
+                className="admin-icon-btn"
+                onClick={() => setReturnModalOrder(null)}
+              >
+                <FiX size={16} />
+              </button>
+            </div>
+            <form onSubmit={handleReturnSubmit} className="auth-form">
+              {returnErr && <p className="auth-error">{returnErr}</p>}
+              <p style={{ fontSize: 13, color: "#475569", margin: 0 }}>
+                <strong>Purchase Date:</strong> {returnModalOrder.date || "—"} ·{" "}
+                <strong>Amount Paid:</strong> AED{" "}
+                {Number(returnModalOrder.total || 0).toFixed(2)}
+              </p>
+
+              <div className="auth-field">
+                <label htmlFor="ret-product">Product to Return</label>
+                {Array.isArray(returnModalOrder.rawItems) &&
+                returnModalOrder.rawItems.map(formatRawItem).filter(Boolean).length > 1 ? (
+                  <select
+                    id="ret-product"
+                    value={returnProduct}
+                    onChange={(e) => setReturnProduct(e.target.value)}
+                  >
+                    <option
+                      value={returnModalOrder.rawItems
+                        .map(formatRawItem)
+                        .filter(Boolean)
+                        .join(", ")}
+                    >
+                      All Items ({returnModalOrder.items})
+                    </option>
+                    {returnModalOrder.rawItems.map((it, idx) => {
+                      const label = formatRawItem(it);
+                      if (!label) return null;
+                      return (
+                        <option key={`${label}-${idx}`} value={label}>
+                          {label} × {it.quantity || 1}
+                        </option>
+                      );
+                    })}
+                  </select>
+                ) : (
+                  <input
+                    id="ret-product"
+                    type="text"
+                    required
+                    value={returnProduct}
+                    onChange={(e) => setReturnProduct(e.target.value)}
+                  />
+                )}
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="ret-reason">Reason for Return</label>
+                <textarea
+                  id="ret-reason"
+                  rows={3}
+                  required
+                  value={returnReason}
+                  onChange={(e) => setReturnReason(e.target.value)}
+                  placeholder="Describe the reason for your return request..."
+                />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="ret-account">
+                  Refund Account Details (Optional — defaults to original payment method)
+                </label>
+                <input
+                  id="ret-account"
+                  type="text"
+                  value={refundAccountDetails}
+                  onChange={(e) => setRefundAccountDetails(e.target.value)}
+                  placeholder="e.g. Bank IBAN / Account Holder Name"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submittingReturn}
+                className="auth-submit-btn"
+              >
+                {submittingReturn ? "Submitting..." : "Submit Return Request"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }

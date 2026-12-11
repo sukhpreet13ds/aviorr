@@ -5,9 +5,10 @@ import Link from "next/link";
 import { FiChevronLeft, FiChevronRight, FiSliders, FiStar, FiX } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
-import { formatINR } from "@/data/products";
+import { formatINR, getLocalizedProduct } from "@/data/products";
 import { fetchProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const DEFAULT_CATEGORIES = [
   { key: "ALL", label: "All Products", image: "/assets/allCategory.webp" },
@@ -58,6 +59,17 @@ export default function AllProductsPage() {
   const popularRef = useRef(null);
   const picksRef = useRef(null);
   const { addToCart, setCartOpen } = useCart();
+  const { lang, t } = useLanguage();
+  const isAr = lang === "AR";
+
+  const getCatLabel = (label) => {
+    if (!isAr) return label;
+    const low = String(label || "").toLowerCase();
+    if (low === "all products") return t.nav.allProducts;
+    if (low === "car diffusers") return t.nav.carDiffusers;
+    if (low === "fragrances") return t.nav.fragrances;
+    return label;
+  };
 
   const toggleFamily = (fam) => {
     setSelectedFamilies((prev) =>
@@ -135,11 +147,13 @@ export default function AllProductsPage() {
     el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
   };
 
-  const renderCard = (item, extraClass = "") => (
+  const renderCard = (rawItem, extraClass = "") => {
+    const item = getLocalizedProduct(rawItem, lang);
+    return (
     <div key={item.id} className={`best-seller-card ${extraClass}`}>
       <Link
         href={`/products/${item.slug}`}
-        className={`best-seller-img-wrap ${(item.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
+        className={`best-seller-img-wrap ${(rawItem.category || "").toLowerCase().includes("diffuser") ? "is-diffuser" : ""}`}
       >
         <img
           src={item.image}
@@ -169,9 +183,9 @@ export default function AllProductsPage() {
             : item.notes}
         </p>
         <div className="best-seller-price-row">
-          <span className="best-seller-price">{formatINR(item.price)}</span>
+          <span className="best-seller-price">{formatINR(item.price, lang)}</span>
           {Number(item.originalPrice) > Number(item.price) && (
-            <span className="best-seller-original">{formatINR(item.originalPrice)}</span>
+            <span className="best-seller-original">{formatINR(item.originalPrice, lang)}</span>
           )}
           <span className="best-seller-discount">{item.discountLabel}</span>
         </div>
@@ -179,15 +193,16 @@ export default function AllProductsPage() {
           type="button"
           className="quick-add-btn"
           onClick={() => {
-            addToCart(item, "100ml", 1);
+            addToCart(rawItem, rawItem.sizes?.[0]?.label || "20ml", 1);
             setCartOpen(true);
           }}
         >
-          Quick Add
+          {t.sections.quickAdd}
         </button>
       </div>
     </div>
-  );
+    );
+  };
 
   const filterPanelContent = (
     <div className="ap-filter-inner">
@@ -323,7 +338,7 @@ export default function AllProductsPage() {
         <div className="all-products-container">
           {/* 1. Categories in 4 Big Round Shapes */}
           <section className="ap-section">
-            <h1 className="ap-page-title">ALL PRODUCTS</h1>
+            <h1 className="ap-page-title">{t.nav.allProducts}</h1>
             <div className="ap-categories-row">
               {categoryTabs.map((cat) => (
                 <button
@@ -335,9 +350,9 @@ export default function AllProductsPage() {
                   onClick={() => setSelectedCat(cat.key)}
                 >
                   <span className="ap-cat-circle">
-                    <img src={cat.image} alt={cat.label} />
+                    <img src={cat.image} alt={getCatLabel(cat.label)} />
                   </span>
-                  <span className="ap-cat-label">{cat.label}</span>
+                  <span className="ap-cat-label">{getCatLabel(cat.label)}</span>
                 </button>
               ))}
             </div>
@@ -376,7 +391,7 @@ export default function AllProductsPage() {
                   <>
                     {diffusers.length > 0 && (
                       <section className="ap-section">
-                        <h2 className="section-heading">Car Diffusers</h2>
+                        <h2 className="section-heading">{t.nav.carDiffusers}</h2>
                         <div className="ap-grid-3">
                           {diffusers.map((item) => renderCard(item))}
                         </div>
@@ -385,7 +400,7 @@ export default function AllProductsPage() {
 
                     {fragrances.length > 0 && (
                       <section className="ap-section">
-                        <h2 className="section-heading">Fragrances</h2>
+                        <h2 className="section-heading">{t.nav.fragrances}</h2>
                         <div className="ap-grid-3">
                           {fragrances.map((item) => renderCard(item))}
                         </div>
@@ -394,7 +409,7 @@ export default function AllProductsPage() {
 
                     {others.length > 0 && (
                       <section className="ap-section">
-                        <h2 className="section-heading">Other Products</h2>
+                        <h2 className="section-heading">{isAr ? "منتجات أخرى" : "Other Products"}</h2>
                         <div className="ap-grid-3">
                           {others.map((item) => renderCard(item))}
                         </div>
@@ -404,7 +419,7 @@ export default function AllProductsPage() {
                     {filteredAll.length === 0 && (
                       <section className="ap-section">
                         <p style={{ padding: "24px 0", color: "#666" }}>
-                          No products match your selected filters.
+                          {isAr ? "لا توجد منتجات مطابقة." : "No products match your selected filters."}
                         </p>
                       </section>
                     )}
