@@ -12,6 +12,7 @@ import {
   FiLogOut,
   FiMail,
   FiMenu,
+  FiPercent,
   FiRotateCcw,
   FiSettings,
   FiShoppingCart,
@@ -239,6 +240,17 @@ export default function AdminShell({ title, children }) {
           >
             <FiTag size={17} />
             <span>Offers</span>
+          </Link>
+
+          <Link
+            href="/admin/promocodes"
+            className={`admin-nav-item ${
+              pathname === "/admin/promocodes" ? "is-active" : ""
+            }`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <FiPercent size={17} />
+            <span>Promocodes</span>
           </Link>
 
           <Link

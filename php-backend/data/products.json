@@ -363,8 +363,8 @@
         "value": "12 months"
       }
     ],
-    "stock": 46,
-    "soldQty": 4,
+    "stock": 45,
+    "soldQty": 5,
     "enableReview": true,
     "isFeatured": true,
     "isPopular": true,
@@ -718,8 +718,8 @@
         "value": "Compatible AVIORR scent diffusers"
       }
     ],
-    "stock": 49,
-    "soldQty": 1,
+    "stock": 48,
+    "soldQty": 2,
     "enableReview": true,
     "isFeatured": false,
     "isPopular": false,

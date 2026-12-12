@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Country, State } from "country-state-city";
-import { FiCreditCard, FiLock } from "react-icons/fi";
+import { FiCreditCard, FiLock, FiTag } from "react-icons/fi";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import { useCart } from "@/context/CartContext";
@@ -21,6 +21,18 @@ function CheckoutContent() {
   const [paymentMethod] = useState("stripe");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [promoEnabled, setPromoEnabled] = useState(false);
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState(null);
+  const [promoError, setPromoError] = useState("");
+  const [verifyingPromo, setVerifyingPromo] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/promocodes?public=1", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setPromoEnabled(Boolean(d?.enabled)))
+      .catch(() => setPromoEnabled(false));
+  }, []);
 
   const allCountries = useMemo(() => Country.getAllCountries(), []);
   const [countryCode, setCountryCode] = useState("AE");
@@ -120,6 +132,38 @@ function CheckoutContent() {
     (s, i) => s + (Number(i.price) || 0) * (Number(i.quantity) || 1),
     0
   );
+  const finalTotal = appliedPromo ? Number(appliedPromo.discountedTotal) : subtotal;
+
+  const handleVerifyPromo = async () => {
+    setPromoError("");
+    if (!promoCode.trim()) {
+      setPromoError("Please enter a promocode.");
+      return;
+    }
+    setVerifyingPromo(true);
+    try {
+      const res = await fetch("/api/promocodes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "verify",
+          code: promoCode.trim(),
+          items,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        setAppliedPromo(null);
+        throw new Error(data.error || "Invalid promocode.");
+      }
+      setAppliedPromo(data);
+      setPromoCode(data.code);
+    } catch (err) {
+      setPromoError(err.message || "Invalid promocode.");
+    } finally {
+      setVerifyingPromo(false);
+    }
+  };
 
   const handleCheckout = async (e) => {
     e.preventDefault();
@@ -129,7 +173,12 @@ function CheckoutContent() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customer, items, paymentMethod }),
+        body: JSON.stringify({
+          customer,
+          items,
+          paymentMethod,
+          promocode: appliedPromo?.code || "",
+        }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Checkout failed");
@@ -283,7 +332,7 @@ function CheckoutContent() {
                   <FiLock size={14} style={{ marginRight: 6 }} />
                   {loading
                     ? "Processing..."
-                    : `Pay ${formatINR(subtotal)} with Stripe`}
+                    : `Pay ${formatINR(finalTotal)} with Stripe`}
                 </button>
               </form>
 
@@ -307,9 +356,89 @@ function CheckoutContent() {
                     </div>
                   ))}
                 </div>
+                {promoEnabled && (
+                  <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #eee" }}>
+                    <label
+                      htmlFor="chk-promo"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 6,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        marginBottom: 8,
+                        color: "#111",
+                      }}
+                    >
+                      <FiTag size={14} />
+                      <span>Promocode</span>
+                    </label>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <input
+                        id="chk-promo"
+                        type="text"
+                        value={promoCode}
+                        disabled={Boolean(appliedPromo)}
+                        onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                        placeholder="Enter promocode (e.g. AVIORR50)"
+                        style={{
+                          flex: 1,
+                          padding: "9px 12px",
+                          border: "1px solid #d1d5db",
+                          borderRadius: 8,
+                          fontSize: 13,
+                        }}
+                      />
+                      {appliedPromo ? (
+                        <button
+                          type="button"
+                          className="admin-small-btn"
+                          onClick={() => {
+                            setAppliedPromo(null);
+                            setPromoCode("");
+                            setPromoError("");
+                          }}
+                        >
+                          Remove
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          className="admin-primary-btn"
+                          disabled={verifyingPromo}
+                          onClick={handleVerifyPromo}
+                          style={{ padding: "8px 16px" }}
+                        >
+                          {verifyingPromo ? "Checking..." : "Verify"}
+                        </button>
+                      )}
+                    </div>
+                    {promoError && (
+                      <p style={{ color: "#b91c1c", fontSize: 12, margin: "6px 0 0" }}>
+                        {promoError}
+                      </p>
+                    )}
+                    {appliedPromo && (
+                      <p style={{ color: "#15803d", fontSize: 12, fontWeight: 600, margin: "6px 0 0" }}>
+                        {appliedPromo.code} applied! You save {formatINR(appliedPromo.discountAmount)}.
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <div className="cart-total-row" style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #eee" }}>
+                  <span>Subtotal</span>
+                  <span>{formatINR(subtotal)}</span>
+                </div>
+                {appliedPromo && (
+                  <div className="cart-total-row" style={{ color: "#15803d", fontSize: 14 }}>
+                    <span>Discount ({appliedPromo.code})</span>
+                    <span>- {formatINR(appliedPromo.discountAmount)}</span>
+                  </div>
+                )}
+                <div className="cart-total-row" style={{ marginTop: 6 }}>
                   <span>Total</span>
-                  <strong>{formatINR(subtotal)}</strong>
+                  <strong>{formatINR(finalTotal)}</strong>
                 </div>
               </aside>
             </div>

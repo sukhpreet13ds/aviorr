@@ -33,6 +33,7 @@ export default function AdminDashboardPage() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [customers, setCustomers] = useState([]);
+  const [promocodes, setPromocodes] = useState([]);
 
   useEffect(() => {
     fetchProducts().then(setProducts);
@@ -43,6 +44,10 @@ export default function AdminDashboardPage() {
     fetch("/api/auth", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => setCustomers(d.customers || []))
+      .catch(() => {});
+    fetch("/api/promocodes", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setPromocodes(Array.isArray(d.promocodes) ? d.promocodes : []))
       .catch(() => {});
   }, []);
 
@@ -101,6 +106,35 @@ export default function AdminDashboardPage() {
       ),
     },
   ];
+
+  const promoOrdersCount = paidOrders.filter((o) => Boolean(o.promocode)).length;
+  const nonPromoOrdersCount = paidOrders.length - promoOrdersCount;
+  const promoUsersCount = customers.filter((c) => Boolean(c.promocodeUsed)).length;
+
+  const promoChartData =
+    promocodes.length > 0
+      ? promocodes.map((p) => ({
+          code: p.code,
+          usersUsed: Number(p.usedCount) || 0,
+          purchases: paidOrders.filter(
+            (o) => String(o.promocode || "").toUpperCase() === String(p.code || "").toUpperCase()
+          ).length,
+          limit: Number(p.maxUses) || 0,
+        }))
+      : [
+          {
+            code: "With Promo",
+            usersUsed: promoUsersCount,
+            purchases: promoOrdersCount,
+            limit: 0,
+          },
+          {
+            code: "No Promo",
+            usersUsed: Math.max(0, customers.length - promoUsersCount),
+            purchases: nonPromoOrdersCount,
+            limit: 0,
+          },
+        ];
 
   return (
     <AdminShell title="Dashboard">
@@ -279,6 +313,42 @@ export default function AdminDashboardPage() {
                   dataKey="inventoryValue"
                   name="Inventory Value"
                   fill="#111111"
+                  radius={[6, 6, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="admin-chart-card">
+          <h3>
+            Promocode Analytics ({promoUsersCount} Users · {promoOrdersCount} Promo /{" "}
+            {nonPromoOrdersCount} Regular Purchases)
+          </h3>
+          <div className="admin-chart-box">
+            <ResponsiveContainer width="100%" height={260} debounce={150}>
+              <BarChart data={promoChartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="code" stroke="#64748b" fontSize={12} />
+                <YAxis stroke="#64748b" fontSize={12} allowDecimals={false} />
+                <Tooltip />
+                <Legend />
+                <Bar
+                  dataKey="usersUsed"
+                  name="Customers Used"
+                  fill="#A65F45"
+                  radius={[6, 6, 0, 0]}
+                />
+                <Bar
+                  dataKey="purchases"
+                  name="Paid Purchases"
+                  fill="#16a34a"
+                  radius={[6, 6, 0, 0]}
+                />
+                <Bar
+                  dataKey="limit"
+                  name="Customer Limit"
+                  fill="#94a3b8"
                   radius={[6, 6, 0, 0]}
                 />
               </BarChart>

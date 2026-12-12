@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { readDataJson, writeDataJson } from "@/lib/storage";
 import { sendOrderEmails } from "@/lib/brevo";
+import { evaluatePromocode, recordPromocodeUsage } from "@/lib/promocodes";
 
 const USERS_FILE = "users.json";
 const ORDERS_FILE = "orders.json";
@@ -31,7 +32,7 @@ async function getStripeClient() {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { customer, items } = body;
+    const { customer, items, promocode } = body;
 
     if (
       !customer?.name ||
@@ -54,10 +55,27 @@ export async function POST(req) {
       );
     }
 
-    const total = items.reduce(
+    let checkoutItems = items;
+    let total = items.reduce(
       (sum, item) => sum + (Number(item.price) || 0) * (Number(item.quantity) || 1),
       0
     );
+    let appliedCode = "";
+    let discountAmount = 0;
+
+    if (promocode && String(promocode).trim()) {
+      const promoResult = await evaluatePromocode({ code: promocode, items });
+      if (!promoResult.valid) {
+        return NextResponse.json(
+          { error: promoResult.error || "Invalid promocode." },
+          { status: 400 }
+        );
+      }
+      checkoutItems = promoResult.adjustedItems;
+      total = promoResult.discountedTotal;
+      appliedCode = promoResult.code;
+      discountAmount = promoResult.discountAmount;
+    }
 
     const orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
     const itemsSummary = items
@@ -127,6 +145,7 @@ export async function POST(req) {
       rawItems: items.map((i) => ({ id: i.id, quantity: Number(i.quantity) || 1 })),
       stockUpdated: false,
       total,
+      ...(appliedCode ? { promocode: appliedCode, discountAmount } : {}),
       date: new Date().toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "short",
@@ -150,7 +169,7 @@ export async function POST(req) {
       mode: "payment",
       customer_email: emailLower,
       metadata: { orderId },
-      line_items: items.map((item) => ({
+      line_items: checkoutItems.map((item) => ({
         price_data: {
           currency: "aed",
           product_data: {
@@ -266,7 +285,7 @@ export async function PATCH(req) {
           await writeJson(PRODUCTS_FILE, updatedProducts);
         }
 
-        // Update customer ordersCount, totalSpent, and paymentStatus
+        // Update customer ordersCount, totalSpent, paymentStatus, and promocode usage
         const users = await readJson(USERS_FILE, []);
         const updatedUsers = users.map((u) => {
           if (
@@ -279,11 +298,27 @@ export async function PATCH(req) {
               ordersCount: (Number(u.ordersCount) || 0) + 1,
               totalSpent: (Number(u.totalSpent) || 0) + (Number(matchedOrder.total) || 0),
               paymentStatus: "Paid",
+              ...(matchedOrder.promocode
+                ? {
+                    promocodeUsed: true,
+                    promocode: matchedOrder.promocode,
+                  }
+                : {}),
             };
           }
           return u;
         });
         await writeJson(USERS_FILE, updatedUsers);
+
+        if (matchedOrder.promocode) {
+          await recordPromocodeUsage({
+            code: matchedOrder.promocode,
+            email: matchedOrder.email,
+            customerName: matchedOrder.customer,
+            orderId: resolvedOrderId,
+            discountAmount: matchedOrder.discountAmount || 0,
+          });
+        }
 
         // Send Brevo order confirmation to customer & alert to admin
         if (!matchedOrder.emailSent) {

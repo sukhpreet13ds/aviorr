@@ -20,8 +20,8 @@ const REG_COPY = {
     phonePh: "Phone number",
     country: "Country",
     city: "City",
-    zipCode: "Zip Code",
-    zipPh: "Zip code",
+    zipCode: "Zip Code (Optional)",
+    zipPh: "Zip code (optional)",
     fullAddress: "Full Address",
     addressPh: "House no., Street, Landmark",
     password: "Password",
@@ -57,8 +57,8 @@ const REG_COPY = {
     phonePh: "رقم الهاتف",
     country: "الدولة",
     city: "المدينة",
-    zipCode: "الرمز البريدي",
-    zipPh: "الرمز البريدي",
+    zipCode: "الرمز البريدي (اختياري)",
+    zipPh: "الرمز البريدي (اختياري)",
     fullAddress: "العنوان الكامل",
     addressPh: "رقم المنزل، الشارع، أقرب معلم",
     password: "كلمة المرور",
@@ -279,7 +279,6 @@ export default function RegisterPage() {
                 <input
                   id="reg-zip"
                   type="text"
-                  required
                   value={form.zipCode}
                   onChange={handleChange("zipCode")}
                   placeholder={c.zipPh}

@@ -108,9 +108,11 @@
     "password": "John123$",
     "verified": true,
     "paymentStatus": "Paid",
-    "ordersCount": 2,
-    "totalSpent": 1251,
-    "lastOrderId": "ORD-8193",
-    "accountType": "Registered"
+    "ordersCount": 4,
+    "totalSpent": 1330.5,
+    "lastOrderId": "ORD-8944",
+    "accountType": "Registered",
+    "promocodeUsed": true,
+    "promocode": "AVIORR2"
   }
 ]

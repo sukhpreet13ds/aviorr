@@ -1,0 +1,44 @@
+[
+  {
+    "id": "PROMO-2251",
+    "code": "AVIORR2",
+    "scope": "all",
+    "productIds": [],
+    "discountType": "fixed_price",
+    "discountValue": 30,
+    "maxUses": 1,
+    "usedCount": 1,
+    "usedBy": [
+      {
+        "orderId": "ORD-8944",
+        "email": "service.identivo@gmail.com",
+        "customerName": "John William",
+        "discountAmount": 258,
+        "usedAt": "12 Dec 2026"
+      }
+    ],
+    "active": true,
+    "createdAt": "12 Dec 2026"
+  },
+  {
+    "id": "PROMO-5329",
+    "code": "AVIORR80",
+    "scope": "all",
+    "productIds": [],
+    "discountType": "percent",
+    "discountValue": 50,
+    "maxUses": 80,
+    "usedCount": 1,
+    "usedBy": [
+      {
+        "orderId": "ORD-7597",
+        "email": "service.identivo@gmail.com",
+        "customerName": "John William",
+        "discountAmount": 49.5,
+        "usedAt": "12 Dec 2026"
+      }
+    ],
+    "active": false,
+    "createdAt": "12 Dec 2026"
+  }
+]

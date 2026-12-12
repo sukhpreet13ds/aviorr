@@ -290,7 +290,7 @@ export default function AccountPage() {
                       />
                     </div>
                     <div className="auth-field">
-                      <label htmlFor="acc-zip">Zip Code</label>
+                      <label htmlFor="acc-zip">Zip Code (Optional)</label>
                       <input
                         id="acc-zip"
                         type="text"

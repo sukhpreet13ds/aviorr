@@ -7,6 +7,7 @@ import { formatINR } from "@/data/products";
 
 export default function AdminCustomersPage() {
   const [customers, setCustomers] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
@@ -15,6 +16,10 @@ export default function AdminCustomersPage() {
       .then((r) => r.json())
       .then((d) => setCustomers(d.customers || []))
       .catch(() => setCustomers([]));
+    fetch("/api/orders", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setOrders(Array.isArray(d.orders) ? d.orders : []))
+      .catch(() => setOrders([]));
   }, []);
 
   const filtered = customers.filter(
@@ -49,6 +54,7 @@ export default function AdminCustomersPage() {
                 <th>Account Type</th>
                 <th>City</th>
                 <th>Orders</th>
+                <th>Promocode</th>
                 <th>Payment Status</th>
                 <th>Details</th>
               </tr>
@@ -56,7 +62,7 @@ export default function AdminCustomersPage() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: "center", padding: "28px" }}>
+                  <td colSpan={9} style={{ textAlign: "center", padding: "28px" }}>
                     No registered customers yet.
                   </td>
                 </tr>
@@ -105,6 +111,37 @@ export default function AdminCustomersPage() {
                       <td>{cust.city || "—"}</td>
                       <td>{cust.ordersCount ?? 0}</td>
                       <td>
+                        {cust.promocodeUsed && cust.promocode ? (
+                          <span
+                            style={{
+                              padding: "3px 10px",
+                              borderRadius: "999px",
+                              fontSize: "11px",
+                              fontWeight: 600,
+                              display: "inline-block",
+                              background: "#dcfce7",
+                              color: "#15803d",
+                            }}
+                          >
+                            Yes ({cust.promocode})
+                          </span>
+                        ) : (
+                          <span
+                            style={{
+                              padding: "3px 10px",
+                              borderRadius: "999px",
+                              fontSize: "11px",
+                              fontWeight: 600,
+                              display: "inline-block",
+                              background: "#f3f4f6",
+                              color: "#4b5563",
+                            }}
+                          >
+                            No
+                          </span>
+                        )}
+                      </td>
+                      <td>
                         <span
                           style={{
                             ...badgeStyle,
@@ -147,7 +184,11 @@ export default function AdminCustomersPage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="admin-modal-card"
+            style={{ maxWidth: "740px", width: "95%" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="admin-modal-head">
               <h3>
                 {selectedCustomer.firstName} {selectedCustomer.lastName}
@@ -173,7 +214,129 @@ export default function AdminCustomersPage() {
               <p><strong>Payment Status:</strong> {selectedCustomer.paymentStatus || "Registered"}</p>
               <p><strong>Total Orders:</strong> {selectedCustomer.ordersCount ?? 0}</p>
               <p><strong>Total Spent:</strong> {formatINR(selectedCustomer.totalSpent ?? 0)}</p>
+              <p>
+                <strong>Promocode:</strong>{" "}
+                {(() => {
+                  const custEmail = String(selectedCustomer.email || "").trim().toLowerCase();
+                  const usedCodes = Array.from(
+                    new Set(
+                      orders
+                        .filter(
+                          (o) =>
+                            String(o.email || "").trim().toLowerCase() === custEmail &&
+                            o.promocode
+                        )
+                        .map((o) => o.promocode)
+                    )
+                  );
+                  if (usedCodes.length > 0) return `Yes (${usedCodes.join(", ")})`;
+                  return selectedCustomer.promocodeUsed && selectedCustomer.promocode
+                    ? `Yes (${selectedCustomer.promocode})`
+                    : "No";
+                })()}
+              </p>
             </div>
+
+            {(() => {
+              const custEmail = String(selectedCustomer.email || "").trim().toLowerCase();
+              const custOrders = orders.filter(
+                (o) => String(o.email || "").trim().toLowerCase() === custEmail
+              );
+              const withPromo = custOrders.filter((o) => Boolean(o.promocode));
+              const withoutPromo = custOrders.filter((o) => !o.promocode);
+              return (
+                <div style={{ marginTop: 18, paddingTop: 14, borderTop: "1px solid #e2e8f0" }}>
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
+                    <span
+                      style={{
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        background: "#dcfce7",
+                        color: "#15803d",
+                      }}
+                    >
+                      With Promocode: {withPromo.length}
+                    </span>
+                    <span
+                      style={{
+                        padding: "4px 10px",
+                        borderRadius: "999px",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        background: "#f3f4f6",
+                        color: "#4b5563",
+                      }}
+                    >
+                      Without Promocode: {withoutPromo.length}
+                    </span>
+                  </div>
+
+                  {custOrders.length === 0 ? (
+                    <p style={{ fontSize: 13, color: "#64748b", margin: 0 }}>
+                      No orders placed by this customer yet.
+                    </p>
+                  ) : (
+                    <div className="admin-table-wrap" style={{ overflowX: "auto" }}>
+                      <table className="admin-table" style={{ minWidth: "580px" }}>
+                        <thead>
+                          <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Products</th>
+                            <th>Amount</th>
+                            <th>Promocode</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {custOrders.map((ord) => (
+                            <tr key={ord.id}>
+                              <td><strong>{ord.id}</strong></td>
+                              <td>{ord.date || "—"}</td>
+                              <td>{ord.items}</td>
+                              <td>{formatINR(ord.total || 0)}</td>
+                              <td>
+                                {ord.promocode ? (
+                                  <span
+                                    style={{
+                                      padding: "2px 8px",
+                                      borderRadius: "999px",
+                                      fontSize: 11,
+                                      fontWeight: 600,
+                                      background: "#dcfce7",
+                                      color: "#15803d",
+                                    }}
+                                  >
+                                    {ord.promocode}
+                                    {ord.discountAmount
+                                      ? ` (-${formatINR(ord.discountAmount)})`
+                                      : ""}
+                                  </span>
+                                ) : (
+                                  <span
+                                    style={{
+                                      padding: "2px 8px",
+                                      borderRadius: "999px",
+                                      fontSize: 11,
+                                      fontWeight: 600,
+                                      background: "#f3f4f6",
+                                      color: "#4b5563",
+                                    }}
+                                  >
+                                    No Promocode
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
